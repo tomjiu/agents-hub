@@ -1,0 +1,145 @@
+{
+ "schema": 1,
+ "at": "2026-11-25",
+ "task": "issue #4 复验: 全环境 skill 可用性+冲突检查, AGENTS.md 搭配正确性+流程缺口检查 (main 75a9d96, 复验起点 03560de)",
+ "availability": {
+  "validate": {
+   "status": "PASS",
+   "assets": 139,
+   "warnings": 25,
+   "warning_nature": "CRLF 导入基线历史信号 (PROVENANCE.md 保留策略, 诚实 local_modified)"
+  },
+  "skills_status": {
+   "total": 125,
+   "individual": 53,
+   "vendors": 71,
+   "management": 1,
+   "invalid": 0,
+   "incompatible_names": 8,
+   "note": "厂商原名保留, 大小写/中文名部署前需 client-safe 别名"
+  },
+  "audit_resources": {
+   "missing": 0,
+   "note": "G0-4 已逐项核对: 23 项非 FOUND 全部为迁移前也不存在/示例路径/原厂依赖/动态占位"
+  },
+  "audit_usability_dsh": {
+   "total": 139,
+   "content_ready": 50,
+   "conditional": 5,
+   "blocked": 84
+  },
+  "blocked_breakdown": {
+   "vendor-review": 71,
+   "mcp 宿主/配置": 9,
+   "license 受限(docx/pdf/pptx/xlsx)": 4,
+   "note": "全部为已知挂账 G0-6/法务, 无新增阻塞"
+  },
+  "audit_provenance": {
+   "upstream_unverified": 0,
+   "declared_restricted": 4,
+   "vendor_runtime_review": 71,
+   "exact_content_groups": 0
+  }
+ },
+ "conflicts": {
+  "full_semantic_scan": {
+   "skills_scanned": 125,
+   "unknowns": 0,
+   "candidates": 20,
+   "by_code": {
+    "subagent-mandate-vs-host-prohibition": 19,
+    "global-instruction-override": 1
+   }
+  },
+  "known_real_conflicts_individual": [
+   "pptx (1 处, BLOCKED 许可受限)",
+   "skill-creator (3 处, CONTENT_READY, 处置=遵守宿主禁止内联执行; 其中1处自带 inline 降级)"
+  ],
+  "vendor_candidates": "15 处全在 BLOCKED 厂商技能 (trae/workbuddy), 不可部署故不构成运行时冲突",
+  "content_ready_subset": {
+   "scanned": 50,
+   "candidates": 3,
+   "all_known": "skill-creator 已知子代理强制"
+  },
+  "expert_structural": {
+   "core": 0,
+   "document-engineering": 0,
+   "research": 0,
+   "reverse-engineering": 0
+  },
+  "preflight": {
+   "core": "CONTENT_READY",
+   "document-engineering": "BLOCKED(4项许可受限,已知)",
+   "research": "CONDITIONAL(search-core需构建,已构建)",
+   "reverse-engineering": "CONTENT_READY"
+  },
+  "verdict": "无新增冲突; 全部候选均为已登记已知项; 0 unknown"
+ },
+ "agents_md_pairing": {
+  "links_checked": {
+   "total": 71,
+   "broken": 0,
+   "files": [
+    "AGENTS.md",
+    "README.md",
+    "agents-md/README.md",
+    "REVIEW.md",
+    "PUBLIC-COMPARISON.md",
+    "base/AGENTS.md",
+    "templates/project.md",
+    "fragments/ui-acceptance.md"
+   ]
+  },
+  "cli_commands": {
+   "tested": 9,
+   "ok": 9,
+   "fail": 0,
+   "placeholder_skipped": 3,
+   "prose_commands_extra": [
+    "find-capability",
+    "capabilities --group office (均实测OK)"
+   ]
+  },
+  "mcp_tool_names": {
+   "mcp__search-core__search": true,
+   "mcp__search-core__fetch": true,
+   "mcp__search-core__tool_search": true
+  },
+  "compose_e2e": "实测 PASS: 填充模板→compose→来源哈希+review_required 诚实标记; 产物语义冒烟 0 命中",
+  "agents_md_semantic_smoke": {
+   "root": 0,
+   "base": 0,
+   "composed_candidate": 0,
+   "note": "无全局覆盖/子代理强制/相对指令矛盾模式"
+  }
+ },
+ "process_gaps": {
+  "stage_routing_7stages": {
+   "probes": 15,
+   "ok": 11,
+   "partial_known": 4,
+   "partial_detail": "docx/pptx/xlsx/pdf 许可受限(声明限制,不可绕过)",
+   "notes": "G0-1 业务访谈/G0-2 排期/G0-3 办公验收均已闭合命中"
+  },
+  "workflow_contracts": {
+   "total": 4,
+   "valid": 4
+  },
+  "root_tests": "175/175",
+  "host_acceptance_gap_closed": {
+   "found": "当前资产指纹(含 #2/#3/#4 全部合并)无 rc.5 真实宿主验收记录 → check-dsh NEEDS_ACCEPTANCE, dsh-bundle 被门禁阻止",
+   "root_cause": "PR #17 升级 lexical-evidence-v2 时漏更新验收夹具 v1 断言 (时间线: af7a532 引入 v1 断言 → 92d1c89 升级 v2 未同步)",
+   "fix": "PR #28 (fix/host-acceptance-lexical-v2): 夹具 v1→v2 + 完整链路复跑 PASS + 报告纳入登记(第53条)",
+   "result": "check-dsh VERIFIED (rc.5 d4268358 + 资产 b574a403); dsh-bundle research --memory 打包通过 (9 skills+mcp+memory); inspect VERIFIED"
+  }
+ },
+ "repro": [
+  "node asset-manager/cli.mjs validate / skills-status / audit-resources / audit-usability --client dsh / audit-provenance",
+  "node asset-manager/cli.mjs preflight --expert <core|document-engineering|research|reverse-engineering> --client dsh",
+  "check-conflicts 全量: 见 work/full-conflict-scan.json 方法 (checkSemanticConflicts explicit 全 125 skill)",
+  "HUB_DSH_INSTALLATION=<dsh安装包> node asset-manager/probe-memory-session-context.mjs (HUB_MEMORY_CACHE=1 HUB_MEMORY_CANDIDATES=1)",
+  "HUB_DSH_INSTALLATION=<dsh安装包> node asset-manager/probe-dsh-host.mjs",
+  "node asset-manager/cli.mjs check-dsh <dsh安装包> → VERIFIED"
+ ],
+ "honesty": "CONTENT_READY≠许可批准; 71 厂商复核(G0-6)与 4 项 Office 许可仍挂账需法务; compose 语义冲突自动检查仍未实现(README 已诚实标注); 本审计为候选级检查不保证穷举"
+}
