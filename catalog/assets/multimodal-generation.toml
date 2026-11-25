@@ -1,0 +1,30 @@
+id = "multimodal-generation"
+kind = "skills"
+path = "skills/individual/multimedia/multimodal-generation"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.buddy-multimodal-generation"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "2ac39fb9c7deae3c2a70c6a8c2755ed45c8dee5cc2462a22b6e61cc61e2c788c"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = ""
+aliases = [ "3D模型与视频特效" ]
+

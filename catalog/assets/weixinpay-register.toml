@@ -1,0 +1,30 @@
+id = "weixinpay-register"
+kind = "skills"
+path = "skills/individual/business/weixinpay-register"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.weixinpay.skills.weixinpay-register"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "070ce061cbc742ba9e3f1762fed550f448dde714af2479815daec95fb44cac85"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "【微信支付官方】用于用户开通/绑定微信AI支付或者AI专属卡功能，或查询开通/绑定状态。用于用户要开通、绑定、激活在 AI 对话中使用微信支付的能力。也用于回答用户\"我是否已开通、如何查看或管理微信AI支付\"等开通状态咨询。关键词：微信支付AI专属卡、微信AI支付、开通微信支付、绑定微信支付、激活AI支付、开通/绑定AI专属卡、绑定智能体钱包、是否开通AI支付、是否开通AI专属卡、查询开通状态、管"
+aliases = []
+

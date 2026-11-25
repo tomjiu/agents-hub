@@ -1,0 +1,30 @@
+id = "recommend-connectors"
+kind = "skills"
+path = "skills/individual/business/recommend-connectors"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.recommend-connectors"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "325f043632b3702dd2338f586d63ba7430dfd01ac929a0d10a941d83bb15e9c9"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "| When a user task requires an external app, service, API, MCP server, authorization, or third-party data and no connected tool covers it, search for real Connectors and recommend them with an inline "
+aliases = []
+

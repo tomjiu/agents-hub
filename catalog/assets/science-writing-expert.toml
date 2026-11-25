@@ -1,0 +1,26 @@
+id = "science-writing-expert"
+kind = "skills"
+path = "skills/individual/document/science-writing-expert"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx.experts.science-writing-expert"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "505e7063dbe31eacd2a0f495bb3c55048af0a7eead2cb620116a6e8b90b06cf6"
+local_modified = "unknown"
+enabled = false
+

@@ -1,0 +1,30 @@
+id = "tencent-saas-docs"
+kind = "skills"
+path = "skills/individual/document/tencent-saas-docs"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docs-plugin.skills.tencent-saas-docs"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "b3ad546d253ddb85f6bafe17fda6f26cef6973c40bac298f9167d22271b2e8d6"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "【仅企业版账号可用】腾讯文档企业版（saas.docs.qq.com）-在线云文档平台。适用前提：当前用户已开通腾讯文档企业版（SaaS / OneID）；个人 QQ / 微信账号请改用 tencent-docs skill，本 skill 会直接返回 ERROR:identity_mismatch。是企业账号下创建、编辑、管理文档的首选 skill。涉及\"新建/创建/编辑/读取/查看/搜索文档\""
+aliases = []
+

@@ -1,0 +1,26 @@
+id = "stock-research-report-expert"
+kind = "skills"
+path = "skills/individual/document/stock-research-report-expert"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx.experts.stock-research-report-expert"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "a3610db0a260e0b9d2b959e9e8dbc6f093a833cb8ce5a29273fd1765ab127e13"
+local_modified = "unknown"
+enabled = false
+

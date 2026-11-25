@@ -1,0 +1,27 @@
+id = "solo-design"
+kind = "skills"
+path = "skills/individual/design/solo-design"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.solo-design"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::solo_design::default::prod_20260810::solo-design/0.0.1/package.zip"
+version = "0.0.1"
+build = "solo_design::default::prod_20260810::solo-design"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.1"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "be4f5959e83927f6861e9e0b906b0db598596e326061adb8e1930a10fd22deaa"
+local_modified = "unknown"
+enabled = false
+

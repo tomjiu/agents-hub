@@ -1,0 +1,30 @@
+id = "ardot-design-to-code"
+kind = "skills"
+path = "skills/individual/design/ardot-design-to-code"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.ardot-design-to-code"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "85c0937ce6814c40a868c6b8ab1f5c985655a4846a64049295c338a9fe64b710"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "\"Use this skill for Ardot canvas tasks that convert a design into frontend code, or extract a design system / style guide from a website. Covers: design-to-code, design → HTML/CSS/JS, export as webpag"
+aliases = []
+

@@ -1,0 +1,13 @@
+{
+ "sha256": "8155227bba121888407c9b6d4d6387e5fe9e92aae3103a6e6edb873de3206a50",
+ "files": [
+  {
+   "path": "SKILL.md",
+   "bytes": 1715,
+   "sha256": "9ba033cbf0f89c48050d6175011c0693de4c2a54153f2cbccc5ab69aecc4700f"
+  }
+ ],
+ "former_id": "workbuddy.tencent-docx.skills.generate-fillable-contract-html",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

@@ -1,0 +1,31 @@
+id = "computer-use-windows"
+kind = "skills"
+path = "skills/individual/engineering/computer-use-windows"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.trae-computer-use-ptc"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::default::prod_20260609_kimi_windows::TRAE-computer-use-ptc/0.0.11/package.zip"
+version = "0.0.11"
+build = "default::prod_20260609_kimi_windows::TRAE-computer-use-ptc"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.11"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "719cfba95f85f1d318330c7bf589d86ec0e1a169334b41c9a881b7b2a1e0f5c7"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "Computer Use Guide for Windows. You MUST invoke the skill first and strictly follow its instructions when operate app UI, inspect app UI state, or perform desktop interactions through Computer Use; Pr"
+aliases = [ "TRAE-computer-use-ptc" ]
+

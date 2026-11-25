@@ -1,0 +1,30 @@
+id = "doc-design-token"
+kind = "skills"
+path = "skills/individual/document/doc-design-token"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx.skills.design-token"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "ada0a837d68e0ca5d5474d4ffdfa7bc2c6f53ae2ac569bc7899e33781c5d3077"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "| 按文档类型（genre）选择主题并输出标准化设计令牌（Design Tokens），驱动 doc-typeset skill 的所有样式决策。 支持公文、学术论文、商务报告、创意营销、通用五大场景，输出含 typography/color/spacing/layout 的 W3C DTCG 格式 JSON 和 CSS 变量映射。 当 doc-formatter 流水线需要确定排版风格、需要字体"
+aliases = []
+

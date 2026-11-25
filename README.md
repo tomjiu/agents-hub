@@ -78,7 +78,7 @@ node asset-manager/cli.mjs audit-usability --client dsh
 
 | 目录 | 作用 |
 |---|---|
-| [skills](skills/README.md) | individual 独立技能、collections 厂商集合及 asset-management 工作流，唯一维护源 |
+| [skills](skills/README.md) | individual 统一技能体系（工程/文档/安全/研究/设计/多媒体/业务/产品）、collections/archive 去重原件及 asset-management 工作流，唯一维护源 |
 | [experts](experts/README.md) | 组合配方，引用稳定 ID，不复制 Skill 内容 |
 | [asset-manager](asset-manager/README.md) | 来源检查、校验下载、三方差异、独立暂存、审核记录、显式启用、回滚和部署视图 |
 | [mcp 注册表](mcp/registry.toml) | 服务唯一运行配置；源码在 servers 中，保留 Search-core TS/Go 与 Zai-bridge |
@@ -87,7 +87,7 @@ node asset-manager/cli.mjs audit-usability --client dsh
 | [research/search-core](research/search-core/README.md) | Search-core 原有研究证据与工作记录；不是自动加载内容 |
 | [catalog](catalog/README.md) | 稳定资产 ID、来源、独立更新策略、版本锁、客户端 Profile 和迁移审计 |
 
-不建立 agents/、skill-packs/ 或通用 projects/。WorkBuddy 内部插件属于原始厂商集合，不自动认定为 DSH 插件；专家候选仍未审核。
+不建立 agents/、skill-packs/ 或通用 projects/。原 WorkBuddy 内部插件内容已于整合轮（2026-11-25）去标识迁入 individual 统一体系，其中平台绑定技能（products/ 组）不自动认定为 DSH 可执行能力；专家候选仍未审核。
 
 ## DSH构建前置
 
@@ -198,7 +198,7 @@ node asset-manager/cli.mjs compose <filled-project.md> <new-AGENTS-candidate.md>
 原本的61项commit误标已区分为本仓导入基线和上游提交；60项上游身份仍未核实，不虚构版本。DOCX/PDF/PPTX/XLSX原LICENSE.txt声明限制，当前默认阻止部署和激活，保留原件用于审核；已有仓库存留的授权问题仍需用户另行核查。详见 [来源治理说明](catalog/PROVENANCE.md)。
 
 - 原有文件按 SHA256 清单迁移，研究证据和许可证不因整理被删除；原始路径映射见 [迁移记录](catalog/audit/migration-2026-11.json)。Git 历史保留重命名来源。
-- 厂商集合默认不启用；存在于公开仓库不代表许可允许任意再分发或能跨宿主运行。
+- 整合轮后厂商集合车道已退役（内容去标识迁入 individual，许可统一 review-required）；存在于公开仓库不代表许可允许任意再分发或能跨宿主运行，部署前仍需逐项许可审阅。
 - catalog/audit/legacy 是历史记录，不是运行配置；其中旧机器路径和旧安装流程不可作为当前指令执行。
 - .asset-state、真实账户、密钥、用户配置和 node_modules 不入库。Console 固定 vendor dist 是已有运行依赖，明确保留。
 - 基线锁记录导入版本，实际启用选择位于运行时 active.json；export-locks 生成新的锁文件。备份新启用版本时还必须保存快照，不能只备份锁文件。

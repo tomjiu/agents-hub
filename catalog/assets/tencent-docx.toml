@@ -1,0 +1,30 @@
+id = "tencent-docx"
+kind = "skills"
+path = "skills/individual/document/tencent-docx"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "55a81da943bcd9e6220b1a5193b99e024117b63b08b33d8559618a962c55f1a9"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "\"专业 Word 文档（.docx）创作与美化助手。用于生成研报、论文、公文、合同等垂类专业 Word 文档，或对已有 .docx 进行排版美化。当用户需要写文档、生成 Word、排版或美化 .docx 时调用。\""
+aliases = []
+

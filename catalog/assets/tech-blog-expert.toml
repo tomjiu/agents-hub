@@ -1,0 +1,26 @@
+id = "tech-blog-expert"
+kind = "skills"
+path = "skills/individual/document/tech-blog-expert"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx.experts.tech-blog-expert"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "d180d90038040b9786760ddce2d0848db5a3b513d5f5d8ac17ee120b7c1c8de0"
+local_modified = "unknown"
+enabled = false
+

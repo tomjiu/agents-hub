@@ -1,0 +1,18 @@
+{
+ "sha256": "6d9afb09f56443fc945ce2697e9aa15ba25337521e8b17716860ce9441fac076",
+ "files": [
+  {
+   "path": ".codebuddy-plugin/plugin.json",
+   "bytes": 462,
+   "sha256": "e34e2f3fe8bfbf719d4c8505a28584510bed5637967eba21cd6f994cdbfd29d4"
+  },
+  {
+   "path": "SKILL.md",
+   "bytes": 16026,
+   "sha256": "d1224551954280216fe41bbc0ce7fddbf230dfdbe3267d4cb8e6f66a5c0e824f"
+  }
+ ],
+ "former_id": "workbuddy.sites",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

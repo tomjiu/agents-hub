@@ -1,0 +1,30 @@
+id = "marketplace-skill-installer"
+kind = "skills"
+path = "skills/individual/business/marketplace-skill-installer"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.marketplace-skill-installer"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "9368890bdb9a3ca0a7c99d1ed2ca2cb9ae3a690bf5ffe0f3d5c1051b7d0c7364"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "| 在 WorkBuddy 对话中通过一句话从推荐市场（BuiltinMarket）搜索并安装 Skill。 触发词：安装 skill、安装技能、install skill、添加技能、装个 X 技能、帮我安装 X、find skill、install marketplace skill、search skill。"
+aliases = []
+

@@ -1,0 +1,31 @@
+id = "browser-use"
+kind = "skills"
+path = "skills/individual/engineering/browser-use"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.trae-browseruse"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::default::prod_20260609::TRAE-browseruse/0.0.6/package.zip"
+version = "0.0.6"
+build = "default::prod_20260609::TRAE-browseruse"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.6"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "36b29e01edd95b2b4813fc6575fdfe24a69e03c8a2d4e7a952b723740b2a2228"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "\"Browser automation guide. Invoke when user wants to browse websites, access URLs, scrape web content, test frontend UI, perform any browser interaction, or navigate to a specific URL and perform mult"
+aliases = [ "TRAE-browseruse" ]
+

@@ -1,0 +1,13 @@
+{
+ "sha256": "023915f23c944b210850946ac752fcf9a0ef39e426f9926b5b3ea3f310346d65",
+ "files": [
+  {
+   "path": "SKILL.md",
+   "bytes": 5365,
+   "sha256": "d1baa0b99551693190830c794aed442588f3d4c8d5a0f29121bda93df09685bb"
+  }
+ ],
+ "former_id": "trae.trae-product-knowledge",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

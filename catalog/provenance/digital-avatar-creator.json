@@ -1,0 +1,13 @@
+{
+ "sha256": "d6f9a371480391791d21302b8f18a32726931e77caa7691b5e8c033405d96272",
+ "files": [
+  {
+   "path": "SKILL.md",
+   "bytes": 17994,
+   "sha256": "2f269d33aeeaa7d7acc7055d62185bf933849d6138575e7e49c0b3368b83fc49"
+  }
+ ],
+ "former_id": "trae.digital-avatar-creator",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

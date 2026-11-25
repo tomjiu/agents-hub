@@ -1,0 +1,27 @@
+id = "solo-graphic-generation"
+kind = "skills"
+path = "skills/individual/multimedia/solo-graphic-generation"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.solo-graphic-generation"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::solo_design::default::prod_20260810::solo-graphic-generation/0.0.1/package.zip"
+version = "0.0.1"
+build = "solo_design::default::prod_20260810::solo-graphic-generation"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.1"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "57f0d3af7b3cabb3aae7d2ca1baa458d1a796c30cc4c9f76ed12413b37e4f3f9"
+local_modified = "unknown"
+enabled = false
+

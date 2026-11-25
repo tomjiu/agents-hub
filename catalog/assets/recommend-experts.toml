@@ -1,0 +1,30 @@
+id = "recommend-experts"
+kind = "skills"
+path = "skills/individual/business/recommend-experts"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.recommend-experts"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "259c4d9f367b85c62c0e8b7e1eae319f64b0265919d5e2023d03904cce16e21f"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "| When a task needs professional judgment, deep research, a specialist role, or multi-role collaboration and no Expert is selected in the current session, search for real Experts or Expert Teams and r"
+aliases = []
+
