@@ -1,0 +1,31 @@
+id = "browser-use-external"
+kind = "skills"
+path = "skills/individual/engineering/browser-use-external"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.trae-browseruse-external"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::default::prod_20260609::TRAE-browseruse-external/0.0.6/package.zip"
+version = "0.0.6"
+build = "default::prod_20260609::TRAE-browseruse-external"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.6"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "d2fdc74abd0b093cb5201e9dfbfb236373d99082849e6b6c49e297dff2ef4c7c"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "\"Automate tasks in the user's own browser (Chrome on their machine). Invoke when the user says things like 'use my browser', 'open in my Chrome', 'use the browser on my computer', or wants to browse/i"
+aliases = [ "TRAE-browseruse-external" ]
+

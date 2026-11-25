@@ -1,0 +1,30 @@
+id = "html-to-docx"
+kind = "skills"
+path = "skills/individual/document/html-to-docx"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx.skills.html-to-docx"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "274d6b70a34f8d8a55297fb48bd0a505c1fc19c149700e6cd346bacff4ca7be9"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "| 将 HTML 字符串或文件高保真转换为 Microsoft Word (.docx) 文档。 支持 CSS 变量预处理、10+ 种 HTML 元素精确映射、14 种 CSS 属性映射、中文字体、4 种装饰组件、TOC 目录、页眉页脚、图片嵌入。 提供 CLI（subprocess）和 Python API 双模式调用；在需要将 HTML 文档转为可编辑 Word 文件时使用此 skill。"
+aliases = []
+

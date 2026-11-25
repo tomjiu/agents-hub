@@ -1,0 +1,18 @@
+{
+ "sha256": "1e982523d91841f0fc910f5b35fcd090a9af17f6b7f9b637369dce4f6fb86e96",
+ "files": [
+  {
+   "path": ".codebuddy-plugin/plugin.json",
+   "bytes": 532,
+   "sha256": "a49ef2aef5d41cc772b44de19c2d87e8628d0b6323f74d28e2125694f2d63c50"
+  },
+  {
+   "path": "SKILL.md",
+   "bytes": 4399,
+   "sha256": "49869ec71f30c03b9f40b568f03652389e7e8e84c5c11372b57f412d58848854"
+  }
+ ],
+ "former_id": "workbuddy.ardot-design-router",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

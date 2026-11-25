@@ -1,0 +1,31 @@
+id = "trae-feedback"
+kind = "skills"
+path = "skills/individual/products/trae-feedback"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.feedback"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::default::prod_20260609::feedback/0.0.1/package.zip"
+version = "0.0.1"
+build = "default::prod_20260609::feedback"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.1"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "a1ecda2c84cff5d384bb4c8e22f39bdc21088b490c459e75d62f375adbf8c1dd"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "\"Use only for explicit TRAE feedback submission intent: when the user explicitly invokes /feedback, the host injects Use Skill: feedback, or the user clearly asks to submit/send/record/report their ow"
+aliases = []
+

@@ -1,0 +1,13 @@
+{
+ "sha256": "070ce061cbc742ba9e3f1762fed550f448dde714af2479815daec95fb44cac85",
+ "files": [
+  {
+   "path": "SKILL.md",
+   "bytes": 8978,
+   "sha256": "02624173279ef5ef68910b3ee6903a97897c56b15ffe336df67e5c0eccd701a8"
+  }
+ ],
+ "former_id": "workbuddy.weixinpay.skills.weixinpay-register",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

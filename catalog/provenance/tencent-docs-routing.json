@@ -1,0 +1,18 @@
+{
+ "sha256": "4eadab880ff7c234ff12995fc949d7d02dfdab337a181feb91b69f1cf031cbf3",
+ "files": [
+  {
+   "path": ".codebuddy-plugin/plugin.json",
+   "bytes": 537,
+   "sha256": "0666b3f51a2f3ee6685a34ca56da1fd41c117aac345ef598ef96eb6f26b2792f"
+  },
+  {
+   "path": "SKILL.md",
+   "bytes": 19933,
+   "sha256": "b8794d1d12bc46a416f393e4bc7f8ddc44d78beaa0fe4a8c330b3a90061a4198"
+  }
+ ],
+ "former_id": "workbuddy.tencent-docs-routing",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

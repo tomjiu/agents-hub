@@ -1,0 +1,30 @@
+id = "ardot-ui-design"
+kind = "skills"
+path = "skills/individual/design/ardot-ui-design"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.ardot-ui-design"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "1170bd87e009c6fd1676baa8324285ac6343bc1d9959d324e2e602c68e63877d"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "\"Use this skill for Ardot canvas design tasks whose deliverable is a UI / interface design — web pages, web apps, dashboards, landing pages, marketing sites, official sites, homepages, mobile app scre"
+aliases = []
+

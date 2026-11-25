@@ -1,0 +1,27 @@
+id = "research-guide"
+kind = "skills"
+path = "skills/individual/research/research-guide"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.research-guide"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::solo_work::default::prod_20260609::research-guide/0.0.4/package.zip"
+version = "0.0.4"
+build = "solo_work::default::prod_20260609::research-guide"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.4"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "2ae15688792dc44a422bad67bf3bfd02646989d9fa0fd1f1840ea50718010afe"
+local_modified = "unknown"
+enabled = false
+

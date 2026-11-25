@@ -1,0 +1,23 @@
+{
+ "sha256": "4a54780f3f3d3cb981d6e947275b8bf586d810c00e2d966419123ae64a1fec02",
+ "files": [
+  {
+   "path": "SKILL.md",
+   "bytes": 8217,
+   "sha256": "c6ec37568caf008dd1891a861c8f53c4e732de33a7ac3cd6929d37e55dbd9cf2"
+  },
+  {
+   "path": "references/exec-patterns.md",
+   "bytes": 11436,
+   "sha256": "5449f8a1b63be4265dea0f3d340394fe81de369ea3ce166ab29e297b1ffcd77e"
+  },
+  {
+   "path": "references/usecase-patterns.md",
+   "bytes": 7265,
+   "sha256": "f04f8f88b762c462bbd98232fa7e8685fcdf1c48244405200384ffb82f03a4ae"
+  }
+ ],
+ "former_id": "trae.trae-code-mode-orchestrator",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

@@ -1,0 +1,30 @@
+id = "tencent-local-office-edit"
+kind = "skills"
+path = "skills/individual/document/tencent-local-office-edit"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-local-office-edit"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "7c994fb7792e8cb3b7f2c791329c5d13fd8c32722f609d716c4b8f5f455dcc4b"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "通过本地 editor_sdk 实时读写本机磁盘上的 Office/WPS 类型文件——文件打开后用户在编辑器中实时可见，编辑所见即所得，保存用 save_file 即可、不要主动 close_file。适用于本地 doc/docx/dot/wps/wpt、xls/xlsx/xlt/csv/tsv、ppt/pptx/pps/pot 等文件的打开、编辑、保存与新建；含宏格式可打开但宏不执行，et/e"
+aliases = []
+

@@ -1,0 +1,30 @@
+id = "weixinpay-pay"
+kind = "skills"
+path = "skills/individual/business/weixinpay-pay"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.weixinpay.skills.weixinpay-pay"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "12221d12f2567006f2748eea50298e1399d18acb378f563670ec30450a996afc"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "【微信支付官方】微信支付AI专属卡支付能力。普通支付在商户下单后由系统自动触发工程化支付卡片，无需智能体介入；本技能主要指导「重新支付」：用户取消/关闭支付后想对同一笔订单再付一次时，智能体须先询问并确认订单，再用上次相同凭据（payUrls 或 WeixinPay-Required 的值）调用 mcp__weixinpay__weixinpay_retry_pay 重新触发支付，无需重新下单。关"
+aliases = []
+

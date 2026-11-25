@@ -1,0 +1,31 @@
+id = "code-mode-orchestrator"
+kind = "skills"
+path = "skills/individual/engineering/code-mode-orchestrator"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.trae-code-mode-orchestrator"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::default::prod_20260609::TRAE-code-mode-orchestrator/0.0.2/package.zip"
+version = "0.0.2"
+build = "default::prod_20260609::TRAE-code-mode-orchestrator"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "4a54780f3f3d3cb981d6e947275b8bf586d810c00e2d966419123ae64a1fec02"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = ""
+aliases = [ "TRAE-code-mode-orchestrator" ]
+

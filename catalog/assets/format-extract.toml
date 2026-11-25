@@ -1,0 +1,30 @@
+id = "format-extract"
+kind = "skills"
+path = "skills/individual/document/format-extract"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx.skills.format-extract"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "0b4e5b076d3c406e39ab1e2917fd3234dd330aef0ee8f58d624911081b9b28cf"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "> 把 .docx 文档转为语义化 HTML + 提取内嵌图片（标题层级、表格样式、段落缩进、字体颜色等结构信息），供调用方做后续格式分析；也可独立评估 HTML 转换质量。适用场景（**技术性底层调用**）：\"docx 转 HTML\"、\"提取 docx 结构为 HTML\"、\"HTML 转换质量评估\"。本 Skill 是底层格式提取工具，**不自行判断是否应被触发**、**不猜测输出位置**——是"
+aliases = []
+

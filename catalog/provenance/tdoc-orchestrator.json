@@ -1,0 +1,23 @@
+{
+ "sha256": "b36a79fc24c7e33efe0d9ccd61f64efc20d782e928d2831a53bcd62bf8e7af46",
+ "files": [
+  {
+   "path": "SKILL.md",
+   "bytes": 19881,
+   "sha256": "4ba9fea7edf3805f3500cff92da0f6fbc70a9a1e684d2ed9b7a7c6e89b9c0336"
+  },
+  {
+   "path": "references/log-schema.md",
+   "bytes": 5293,
+   "sha256": "3ca78b09a0f0eaa177383da6c6f6460aa367e97a0cca44898e0de176b433a204"
+  },
+  {
+   "path": "references/pipeline-state-protocol.md",
+   "bytes": 10702,
+   "sha256": "aa0a3ac03d391d0a4992a7793f663f01e2ec9980b860673571503e8a90d62e60"
+  }
+ ],
+ "former_id": "workbuddy.tencent-docx.skills.tdoc-orchestrator",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

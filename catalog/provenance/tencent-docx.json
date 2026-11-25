@@ -1,0 +1,73 @@
+{
+ "sha256": "55a81da943bcd9e6220b1a5193b99e024117b63b08b33d8559618a962c55f1a9",
+ "files": [
+  {
+   "path": ".codebuddy-plugin/plugin.json",
+   "bytes": 886,
+   "sha256": "5ab9d755ece37c4308e7c7c1509fac6fb5d47285149b9be7fcfae4b3abdcdd58"
+  },
+  {
+   "path": "SKILL.md",
+   "bytes": 2978,
+   "sha256": "e440dab7f4a86dee4bb3529c532a00b8486a8900192cba918133dcbb31ecc206"
+  },
+  {
+   "path": "agents/doc-converter.md",
+   "bytes": 13313,
+   "sha256": "7a88924e14fd6e9404769baac987d4f7dabc704f5e5f3319130c9a3c39843b87"
+  },
+  {
+   "path": "agents/doc-formatter.md",
+   "bytes": 15024,
+   "sha256": "a6381b9cacdf20a606b0f7b8613018a217f9c92254cffdc4ef6c2962eb208f72"
+  },
+  {
+   "path": "agents/doc-writer.md",
+   "bytes": 25879,
+   "sha256": "f70f453a10e81556cc95ecb0caac7230a189bc4935ef5811e97b22928fadadc4"
+  },
+  {
+   "path": "core/engines/critic-generator/README.md",
+   "bytes": 5783,
+   "sha256": "8bf43d5c2321a17d0de4bb168fc618903d84a2aaeeac6eafdc1b155846299412"
+  },
+  {
+   "path": "core/engines/critic-generator/engine.md",
+   "bytes": 15761,
+   "sha256": "3586c25ad43a095477b11f439069a37bf45054e8b6ceee2381f031680df813aa"
+  },
+  {
+   "path": "core/engines/deep-research/README.md",
+   "bytes": 5045,
+   "sha256": "d7fa159c7ad9d4e6948c573f3a1e52464c162a97ca0b72b45646ed957ac4e27d"
+  },
+  {
+   "path": "core/engines/deep-research/engine.md",
+   "bytes": 11823,
+   "sha256": "7c9f1bd91466fbffc4177ba5c984af63abdc5560ecc904bad2a8e8da072e1e04"
+  },
+  {
+   "path": "hooks/hooks.json",
+   "bytes": 554,
+   "sha256": "4ebfa3683537f7e2c62c624b40e0cd4dab439d51595e810940c3e77a9a3b6b69"
+  },
+  {
+   "path": "scripts/wb/local/resolve_output_docx_path.py",
+   "bytes": 4423,
+   "sha256": "0b5de79489ca3ea0acea98cea42db7ea3e0eb90dce56ea0498c0563c945b9c0b"
+  },
+  {
+   "path": "scripts/wb/local/setup-html-to-docx.sh",
+   "bytes": 5865,
+   "sha256": "880c4f11a748af35c4773e28c2bfa62ce122dbdb64fa2cc8e2f97f9c3037169c"
+  },
+  {
+   "path": "scripts/wb/local/setup.sh",
+   "bytes": 6076,
+   "sha256": "ed9c5612c3ee02a30c1225fcfd6d6aaa10335b283dd557dfdf724a589c970e67"
+  }
+ ],
+ "former_id": "workbuddy.tencent-docx",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

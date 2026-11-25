@@ -1,0 +1,30 @@
+id = "finance-analysis"
+kind = "skills"
+path = "skills/individual/business/finance-analysis"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.wb-finance-skill"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "76de226b5ec3629851cd73dc99af2ef5e2a4028d80d04b469c1f570935787128"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = ">- 金融/投资/股票/基金/ETF/板块/指数/宏观/外汇/大宗商品/财报/估值/持仓/交易/量化/选股/期权/衍生品/投行建模/技术指标/行情等——金融场景总入口，优先级高于其他金融skill。涉及任一上述领域和相关金融场景时（包括字面未明说但本质相关），都务必**第一时间优先加载本skill**。"
+aliases = []
+

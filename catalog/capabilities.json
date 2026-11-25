@@ -299,7 +299,7 @@
      "reviewed_skill_sha256": "70044bbc8e4c21d23b8c8b864956aa1515c1c6cb2f9df14148dbb8c4af6187e5"
     },
     {
-     "id": "workbuddy.ardot-ui-design",
+     "id": "ardot-ui-design",
      "fit": "alternative",
      "reason": "Ardot画布UI/组件/设计系统领域指导。",
      "limitations": [
@@ -308,13 +308,13 @@
      "reviewed_skill_sha256": "0bf67f4855133137e6f2546b9318c7af80770704252c6f8efd5263ff964b78fa"
     },
     {
-     "id": "trae.solo-design",
+     "id": "solo-design",
      "fit": "alternative",
      "reason": "Trae原包的设计分路与画布工作流参考。",
      "limitations": [
       "依赖原设计工具/多代理流程与验证脚本，不是DSH可移植通用实现。"
      ],
-     "reviewed_skill_sha256": "5a8d8bc73e3158d6eba1b10094163686a4196095a0db421394bbabfa02fa9eb5"
+     "reviewed_skill_sha256": "9a82d75d1a814856295e91d9cc9fc6383d0c4f25c959a4ea4fcb901e8282960d"
     }
    ]
   },
@@ -339,7 +339,7 @@
    ],
    "providers": [
     {
-     "id": "workbuddy.ardot-ui-design",
+     "id": "ardot-ui-design",
      "fit": "alternative",
      "reason": "正文明确涵盖design tokens和组件库。",
      "limitations": [
@@ -504,6 +504,440 @@
       "需要确认后的需求记录（business-interviewing 产出）作为输入。"
      ],
      "reviewed_skill_sha256": "af5f113ac9be61c7169d2f47f292a6ec1f942f13e592b20867c5756b8c9b6a36"
+    }
+   ]
+  },
+  {
+   "id": "design-canvas",
+   "title": "画布设计与设计系统",
+   "group": "design",
+   "domains": [
+    "design"
+   ],
+   "stages": [
+    "design",
+    "execute"
+   ],
+   "aliases": [
+    "画布设计",
+    "设计系统",
+    "海报设计",
+    "design canvas"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "Ardot 画布技能链需要画布环境与注入的工具能力；在无画布宿主中作为方法参考。提供方是备选，不全部混装。"
+   ],
+   "providers": [
+    {
+     "id": "ardot-design-core",
+     "fit": "primary",
+     "reason": "画布设计工作流基础与硬规则（整合轮宿主适配重写）。",
+     "limitations": [
+      "需画布环境注入设计工具。"
+     ],
+     "reviewed_skill_sha256": "0735ea2aa01cb5b54090f0570f738aaeb072369a0ef717371fdb3edc778a7a08"
+    },
+    {
+     "id": "ardot-design-router",
+     "fit": "alternative",
+     "reason": "设计任务路由分发。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "49869ec71f30c03b9f40b568f03652389e7e8e84c5c11372b57f412d58848854"
+    },
+    {
+     "id": "ardot-ui-design",
+     "fit": "alternative",
+     "reason": "UI/界面交付画布任务。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "0bf67f4855133137e6f2546b9318c7af80770704252c6f8efd5263ff964b78fa"
+    },
+    {
+     "id": "ardot-poster",
+     "fit": "alternative",
+     "reason": "视觉海报画布任务。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "289bba15ae53e8aa68bf3ba6ed360b6ae8157c935a1553f6e0b5631f179b7e17"
+    },
+    {
+     "id": "ardot-slides",
+     "fit": "alternative",
+     "reason": "幻灯片画布任务。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "aa79c8797060124b71560d7f2c4d576535fb4c3d7e22918aa55dc0f8ccca8327"
+    },
+    {
+     "id": "ardot-design-to-code",
+     "fit": "alternative",
+     "reason": "设计转前端代码画布任务。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "231525b4ef7b7073fe2c69c2c933cc362035ee4d322d01111d024067ee0c1aac"
+    },
+    {
+     "id": "design-library-creator",
+     "fit": "alternative",
+     "reason": "设计库/设计系统创建与扩展。",
+     "limitations": [
+      "源自多代理编排语境，已按内联分批顺序执行适配。"
+     ],
+     "reviewed_skill_sha256": "86f0b5b2d0a0c165ce509f1e0c60cc1b42b12c2283a28aaa6875db9d7b7a5f64"
+    },
+    {
+     "id": "livestream-poster",
+     "fit": "alternative",
+     "reason": "直播宣传海报生成。",
+     "limitations": [
+      "需要图像生成工具。"
+     ],
+     "reviewed_skill_sha256": "d4e66088f7f82920a992b749941b6f8e3d635f143c367f8fc5238daa5b6ade85"
+    }
+   ]
+  },
+  {
+   "id": "html-deliverables",
+   "title": "HTML 交付物（演示/报告/可视化）",
+   "group": "design",
+   "domains": [
+    "design",
+    "document"
+   ],
+   "stages": [
+    "execute",
+    "accept"
+   ],
+   "aliases": [
+    "HTML演示文稿",
+    "HTML报告",
+    "白皮书",
+    "HTML交付"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "产物为自包含 HTML 文件，不依赖 Office 环境。"
+   ],
+   "providers": [
+    {
+     "id": "html-deck",
+     "fit": "primary",
+     "reason": "动画丰富的自包含 HTML 演示文稿。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "9741ca9c9fe67a066313be641c27c068d9e16e937247d80483b9f5d2eac27b2e"
+    },
+    {
+     "id": "html-report",
+     "fit": "primary",
+     "reason": "研究报告/白皮书等非幻灯 HTML 交付物。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "2f2dd1d9d8d6d59b74c2397b2df844e25fe064402f355454c17e4fe8f4b28d63"
+    },
+    {
+     "id": "dynamic-ui",
+     "fit": "alternative",
+     "reason": "文本回复内联图表/可视化。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "42480ce44c0cb605f355451d9fc5c9d707f423f31653ede69d3bc818cec451fc"
+    }
+   ]
+  },
+  {
+   "id": "visual-generation",
+   "title": "视觉与多模态生成",
+   "group": "design",
+   "domains": [
+    "design"
+   ],
+   "stages": [
+    "execute"
+   ],
+   "aliases": [
+    "海报生成",
+    "图像生成",
+    "图像编辑",
+    "3D模型",
+    "视觉素材"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "需要对应生成/编辑工具能力；无工具时仅作方法指导。"
+   ],
+   "providers": [
+    {
+     "id": "solo-graphic-generation",
+     "fit": "primary",
+     "reason": "位图优先静态视觉生成（海报/KV/横幅）。",
+     "limitations": [
+      "需要图像生成工具。"
+     ],
+     "reviewed_skill_sha256": "5edeeb14375851edc46c6e4b1444fcf4efa63567f8ae64c959c00dcf4c9ed884"
+    },
+    {
+     "id": "solo-image-edit",
+     "fit": "primary",
+     "reason": "图像编辑与保留区域放置。",
+     "limitations": [
+      "需要图生图工具。"
+     ],
+     "reviewed_skill_sha256": "586eb6276185b4e14a07d57c05d48b91a23f40582819f7fc2fde11ac339020d3"
+    },
+    {
+     "id": "multimodal-generation",
+     "fit": "alternative",
+     "reason": "3D 模型与视频特效（原名：3D模型与视频特效）。",
+     "limitations": [
+      "需要对应多模态生成工具。"
+     ],
+     "reviewed_skill_sha256": "6df4d62616b8eccf59d87a9ab5da580712a01c5bc0e7bec55752c0e6c0d2848a"
+    }
+   ]
+  },
+  {
+   "id": "professional-writing",
+   "title": "专业写作（垂类专家）",
+   "group": "office",
+   "domains": [
+    "document"
+   ],
+   "stages": [
+    "execute",
+    "accept"
+   ],
+   "aliases": [
+    "专业写作",
+    "公文写作",
+    "法律合同起草",
+    "研报撰写",
+    "学术论文写作",
+    "工作汇报"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "写作质量取决于输入材料；结构/引用规范按文中框架执行。"
+   ],
+   "providers": [
+    {
+     "id": "general-writer",
+     "fit": "primary",
+     "reason": "L1 通用写作兜底（7 维质量评分框架）。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "567043caf2cc03ce2a257b68f25b1a6c752df5695530365e03660011ffae65ba"
+    },
+    {
+     "id": "legal-contract-expert",
+     "fit": "alternative",
+     "reason": "L2 法律合同专家。",
+     "limitations": [
+      "不构成法律意见。"
+     ],
+     "reviewed_skill_sha256": "0552cd90f767925afe7700e41739a5f3f45c6ca79103a6c48db1a5e022c54595"
+    },
+    {
+     "id": "stock-research-report-expert",
+     "fit": "alternative",
+     "reason": "L2 证券/行业研究报告专家。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "d03b4a5fd9f6a21e4f128d1287fb77f26fc01c00c280c2c59270f50cf2efa34b"
+    },
+    {
+     "id": "business-copy-expert",
+     "fit": "alternative",
+     "reason": "商业文案专家。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "ceedcbc5df8c5cb7f35be2f2b994a7ab2901ead75173835894017c9c3d35e148"
+    },
+    {
+     "id": "tech-blog-expert",
+     "fit": "alternative",
+     "reason": "技术博客专家。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "5987d572cdc34d20e15b40c64530f6d915bc551c9766042a5be5383311725cb8"
+    },
+    {
+     "id": "work-report-expert",
+     "fit": "alternative",
+     "reason": "年终总结/述职/汇报专家。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "2aa230767e52a109abdcff7ace1750f39e39e67ca72cbe7895a4cf8a9c9ba2fa"
+    },
+    {
+     "id": "academic-paper-expert",
+     "fit": "alternative",
+     "reason": "学术论文专家。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "fa577860ec6e5c76bc1f871210e93d13fe25b1aa263e620c204c208e0ff95b46"
+    },
+    {
+     "id": "science-writing-expert",
+     "fit": "alternative",
+     "reason": "科普写作专家。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "0e1e94b0705a86c9fd75b42271ca382c14f8fc4a0c639fffa9efadd6572098f8"
+    },
+    {
+     "id": "poetry-prose-expert",
+     "fit": "alternative",
+     "reason": "诗歌散文专家。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "13d5fc29af28cc573f2ea7b7eee996c15bd63651d912897f5a88d33055f04b61"
+    }
+   ]
+  },
+  {
+   "id": "document-typesetting",
+   "title": "文档排版与格式转换链",
+   "group": "office",
+   "domains": [
+    "document"
+   ],
+   "stages": [
+    "execute"
+   ],
+   "aliases": [
+    "文档排版",
+    "排版美化",
+    "HTML转Word",
+    "格式提取"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "HTML→DOCX 链需要本地转换工具；排版质量按内置模板与质量门禁。"
+   ],
+   "providers": [
+    {
+     "id": "doc-typeset",
+     "fit": "primary",
+     "reason": "7 垂类模板排版美化（合同/论文/公文等）。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "8e8b7c4270bdfd08feb0573d8e6745ee4c2d9572f02a41131912292415e8e425"
+    },
+    {
+     "id": "html-to-docx",
+     "fit": "primary",
+     "reason": "HTML→DOCX 高保真转换。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "3a0001bf341c107284804555e01887ce8fda5102275453fd1c26eea4961493b5"
+    },
+    {
+     "id": "format-extract",
+     "fit": "alternative",
+     "reason": "DOCX→语义 HTML 结构提取。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "712f689b4fb1cdf1dd683cae784e8a0e2089da030a5a0055417bf94c15927e20"
+    },
+    {
+     "id": "doc-design-token",
+     "fit": "alternative",
+     "reason": "按文档类型输出设计令牌。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "19677edd28ca0a2adc9e6b2e7a5ebff5e77622e4345d4dcd5d3273a929957910"
+    },
+    {
+     "id": "brief-compose",
+     "fit": "alternative",
+     "reason": "短篇文档创作链。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "5ea36b278833f9d26da70b396b0877725c8146f22614aa2672ab3239e91a598c"
+    },
+    {
+     "id": "html-review",
+     "fit": "alternative",
+     "reason": "HTML 质量门禁。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "7eba67dbde710e82bf8be49fc0092ce18b5f7b0a2d6768cee40c348edcd4665b"
+    },
+    {
+     "id": "tdoc-orchestrator",
+     "fit": "alternative",
+     "reason": "文档创作统一编排（整合轮宿主适配重写）。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "4ba9fea7edf3805f3500cff92da0f6fbc70a9a1e684d2ed9b7a7c6e89b9c0336"
+    },
+    {
+     "id": "generate-fillable-contract-html",
+     "fit": "alternative",
+     "reason": "待填合同/报价单 HTML 模板。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "9ba033cbf0f89c48050d6175011c0693de4c2a54153f2cbccc5ab69aecc4700f"
+    }
+   ]
+  },
+  {
+   "id": "finance-analysis",
+   "title": "金融投资分析",
+   "group": "office",
+   "domains": [
+    "workflow"
+   ],
+   "stages": [
+    "research"
+   ],
+   "aliases": [
+    "金融分析",
+    "投资分析",
+    "股票研究",
+    "财报分析",
+    "估值"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "分析基于公开资料与输入数据，不构成投资建议。"
+   ],
+   "providers": [
+    {
+     "id": "finance-analysis",
+     "fit": "primary",
+     "reason": "金融/投资/股票/基金/宏观/估值/量化选股方法（原 wb-finance-skill）。",
+     "limitations": [
+      "数据源需另行接入。"
+     ],
+     "reviewed_skill_sha256": "a0441f732c75c1e6db49a21e3a0f840e261172cdb2721c64d8c7bc04bb59c41e"
     }
    ]
   }

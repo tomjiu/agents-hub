@@ -1,0 +1,30 @@
+id = "weixinpay-feedback"
+kind = "skills"
+path = "skills/individual/business/weixinpay-feedback"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.weixinpay.skills.weixinpay-feedback"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "fcbd17badcbb63b07ecfbb2569827470c9cc646f614442e57b3573b7a4b4a4a8"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "【微信支付官方】问题反馈。当用户使用微信AI支付/AI专属卡的开通/绑定或支付/管理过程遇到异常或错误（尤其是同一环节连续/反复报错、重试仍失败），主动引导用户上报问题。开通/绑定过程的问题通过反馈收集表链接反馈；支付/管理问题或用户直接想要反馈时通过工具反馈。关键词：微信AI支付反馈、Agent支付反馈、AI专属卡反馈、微信支付反馈。"
+aliases = []
+

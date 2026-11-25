@@ -1,0 +1,18 @@
+{
+ "sha256": "086d323bd51de4ea00ac7f84c72bbeba9c1640f83b35583bbd1a798f5455a022",
+ "files": [
+  {
+   "path": "SKILL.md",
+   "bytes": 3360,
+   "sha256": "87d4e9c0392e85c5361afdbedd6a80f4291dd971a64c71c4b4edf4ad104b84ea"
+  },
+  {
+   "path": "references/disk.md",
+   "bytes": 7086,
+   "sha256": "44f4a0c02a03fb1851a6624377cf3349d5712fb0c4120182739d98618687c9d7"
+  }
+ ],
+ "former_id": "trae.trae-doctor",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

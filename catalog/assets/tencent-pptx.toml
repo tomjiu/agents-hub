@@ -1,0 +1,30 @@
+id = "tencent-pptx"
+kind = "skills"
+path = "skills/individual/document/tencent-pptx"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-pptx.skills.tencent-pptx"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "672a9d8490033942e1e6106ccee6c7d967e4215f17cf40f9c42f25bfd9bf241d"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "创建专业的 PowerPoint 演示文稿。适用于根据主题、大纲、文档、数据或参考材料生成完整 .pptx；在新建演示文稿时参考上传PPTX 的视觉风格；也可基于材料或旧 PPT 内容重新生成一版演示文稿。"
+aliases = []
+

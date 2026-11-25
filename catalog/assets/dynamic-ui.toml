@@ -1,0 +1,31 @@
+id = "dynamic-ui"
+kind = "skills"
+path = "skills/individual/multimedia/dynamic-ui"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.dynamic-ui"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::default::prod_20260609::dynamic-ui/0.0.1/package.zip"
+version = "0.0.1"
+build = "default::prod_20260609::dynamic-ui"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.1"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "b51c882abe2cb22f0a567086a02f2534d40a1a23ada34058d2f632fde1cc3b36"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "\"Show visual content inline alongside your text response — diagrams, charts, interactive demos, comparisons. Use only when a compact visual makes the answer clearer. Not for websites, apps, reports, d"
+aliases = []
+

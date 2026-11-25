@@ -1,0 +1,30 @@
+id = "livestream-poster"
+kind = "skills"
+path = "skills/individual/design/livestream-poster"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.livestream-poster"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "857a616bdb9d9d58629d243e783b06a4976220123c97aaa3672734d9e23bc284"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "> 生成直播宣传海报：支持风格文件/视觉大类和用户风格参考图两种工作流，收集人物、Logo、文案与比例后，用 ImageGen 生成底图并在 Ardot 画布完成排版。 当用户提到「直播海报」「直播宣传图」「直播预告海报」「线上直播海报」「livestream poster」，或引用直播海报风格文件时使用。"
+aliases = []
+

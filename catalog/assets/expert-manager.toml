@@ -1,0 +1,26 @@
+id = "expert-manager"
+kind = "skills"
+path = "skills/individual/business/expert-manager"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.expert-manager"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "0bcf55f9d219728b44b53fa62c5bde7e4dc96e3ea0b026f01c0a137eb9c6eb96"
+local_modified = "unknown"
+enabled = false
+

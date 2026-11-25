@@ -1,0 +1,30 @@
+id = "tencent-docs-routing"
+kind = "skills"
+path = "skills/individual/document/tencent-docs-routing"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docs-routing"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "4eadab880ff7c234ff12995fc949d7d02dfdab337a181feb91b69f1cf031cbf3"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "Load this Skill before handling local Office/WPS files such as doc/docx/dot/wps/wpt, xls/xlsx/xlt/csv/tsv, or ppt/pptx/pps/pot, and before creating a new local document, spreadsheet, or presentation. "
+aliases = []
+

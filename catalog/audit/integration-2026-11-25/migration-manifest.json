@@ -1,0 +1,551 @@
+{
+ "schema": 1,
+ "generated": "2026-11-25",
+ "entries": [
+  {
+   "oldId": "workbuddy.tencent-docx.skills.generate-fillable-contract-html",
+   "newId": "generate-fillable-contract-html",
+   "disp": "M",
+   "dest": "skills/individual/document/generate-fillable-contract-html",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "待填合同/报价单 HTML（44 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.experts.stock-research-report-expert",
+   "newId": "stock-research-report-expert",
+   "disp": "M",
+   "dest": "skills/individual/document/stock-research-report-expert",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "证券研究报告专家（236 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docs-plugin.skills.tencent-saas-docs",
+   "newId": "tencent-saas-docs",
+   "disp": "M",
+   "dest": "skills/individual/document/tencent-saas-docs",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "腾讯文档企业版操作（产品绑定）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.experts.science-writing-expert",
+   "newId": "science-writing-expert",
+   "disp": "M",
+   "dest": "skills/individual/document/science-writing-expert",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "科普写作专家（71 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.experts.legal-contract-expert",
+   "newId": "legal-contract-expert",
+   "disp": "M",
+   "dest": "skills/individual/document/legal-contract-expert",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "法律合同专家（215 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.experts.academic-paper-expert",
+   "newId": "academic-paper-expert",
+   "disp": "M",
+   "dest": "skills/individual/document/academic-paper-expert",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "学术论文专家（76 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.experts.business-copy-expert",
+   "newId": "business-copy-expert",
+   "disp": "M",
+   "dest": "skills/individual/document/business-copy-expert",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "商业文案专家（98 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.experts.poetry-prose-expert",
+   "newId": "poetry-prose-expert",
+   "disp": "M",
+   "dest": "skills/individual/document/poetry-prose-expert",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "诗歌散文专家（84 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.experts.work-report-expert",
+   "newId": "work-report-expert",
+   "disp": "M",
+   "dest": "skills/individual/document/work-report-expert",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "工作汇报专家（80 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docs-plugin.skills.tencent-docs",
+   "newId": "tencent-docs",
+   "disp": "M",
+   "dest": "skills/individual/document/tencent-docs",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "腾讯文档个人版操作（产品绑定，如实标注）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.skills.tdoc-orchestrator",
+   "newId": "tdoc-orchestrator",
+   "disp": "M",
+   "dest": "skills/individual/document/tdoc-orchestrator",
+   "group": "document",
+   "rewrite": "conflict",
+   "rename": false,
+   "reason": "文档创作统一编排（218 行，本地通道）；重写 2 处子代理条款"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.experts.tech-blog-expert",
+   "newId": "tech-blog-expert",
+   "disp": "M",
+   "dest": "skills/individual/document/tech-blog-expert",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "技术博客专家（97 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.experts.general-writer",
+   "newId": "general-writer",
+   "disp": "M",
+   "dest": "skills/individual/document/general-writer",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "通用写作专家（157 行，7 维评分框架）"
+  },
+  {
+   "oldId": "workbuddy.weixinpay.skills.weixinpay-feedback",
+   "newId": "weixinpay-feedback",
+   "disp": "M",
+   "dest": "skills/individual/business/weixinpay-feedback",
+   "group": "business",
+   "rewrite": false,
+   "rename": false,
+   "reason": "微信支付问题反馈知识（172 行）"
+  },
+  {
+   "oldId": "workbuddy.weixinpay.skills.weixinpay-register",
+   "newId": "weixinpay-register",
+   "disp": "M",
+   "dest": "skills/individual/business/weixinpay-register",
+   "group": "business",
+   "rewrite": false,
+   "rename": false,
+   "reason": "微信支付开通绑定知识（158 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.skills.format-extract",
+   "newId": "format-extract",
+   "disp": "M",
+   "dest": "skills/individual/document/format-extract",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "DOCX→语义 HTML 结构提取（203 行）"
+  },
+  {
+   "oldId": "workbuddy.sheetagent.skills.excel-generation",
+   "newId": "excel-generation",
+   "disp": "M",
+   "dest": "skills/individual/document/excel-generation",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "Excel 从零生成（161 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.skills.brief-compose",
+   "newId": "brief-compose",
+   "disp": "M",
+   "dest": "skills/individual/document/brief-compose",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "短篇文档创作链（182 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.skills.html-to-docx",
+   "newId": "html-to-docx",
+   "disp": "M",
+   "dest": "skills/individual/document/html-to-docx",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "HTML→DOCX 高保真转换（328 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.skills.design-token",
+   "newId": "doc-design-token",
+   "disp": "M",
+   "dest": "skills/individual/document/doc-design-token",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "按文档类型输出设计令牌（102 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-pptx.skills.tencent-pptx",
+   "newId": "tencent-pptx",
+   "disp": "M",
+   "dest": "skills/individual/document/tencent-pptx",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "PPT 生成（57 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.skills.doc-typeset",
+   "newId": "doc-typeset",
+   "disp": "M",
+   "dest": "skills/individual/document/doc-typeset",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "排版美化（406 行，7 垂类模板）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx.skills.html-review",
+   "newId": "html-review",
+   "disp": "M",
+   "dest": "skills/individual/document/html-review",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "HTML 质量门禁（131 行）"
+  },
+  {
+   "oldId": "workbuddy.sheetagent.skills.excel-handler",
+   "newId": "excel-handler",
+   "disp": "M",
+   "dest": "skills/individual/document/excel-handler",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "Excel 读写/分析/透视（29 行）"
+  },
+  {
+   "oldId": "workbuddy.weixinpay.skills.weixinpay-pay",
+   "newId": "weixinpay-pay",
+   "disp": "M",
+   "dest": "skills/individual/business/weixinpay-pay",
+   "group": "business",
+   "rewrite": false,
+   "rename": false,
+   "reason": "微信支付官方知识（198 行）"
+  },
+  {
+   "oldId": "workbuddy.buddy-multimodal-generation",
+   "newId": "multimodal-generation",
+   "disp": "M",
+   "dest": "skills/individual/multimedia/multimodal-generation",
+   "group": "multimedia",
+   "rewrite": false,
+   "rename": "multimodal-generation",
+   "reason": "3D 模型与视频特效（408 行）；name 中文→slug"
+  },
+  {
+   "oldId": "workbuddy.marketplace-skill-installer",
+   "newId": "marketplace-skill-installer",
+   "disp": "M",
+   "dest": "skills/individual/business/marketplace-skill-installer",
+   "group": "business",
+   "rewrite": false,
+   "rename": false,
+   "reason": "市场技能安装（107 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-local-office-edit",
+   "newId": "tencent-local-office-edit",
+   "disp": "M",
+   "dest": "skills/individual/document/tencent-local-office-edit",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "本地 Office 编辑 SDK（143 行）"
+  },
+  {
+   "oldId": "workbuddy.geo-map-compliance-guard",
+   "newId": "geo-map-compliance-guard",
+   "disp": "M",
+   "dest": "skills/individual/business/geo-map-compliance-guard",
+   "group": "business",
+   "rewrite": false,
+   "rename": false,
+   "reason": "地图合规守卫（113 行）"
+  },
+  {
+   "oldId": "workbuddy.tencent-docx",
+   "newId": "tencent-docx",
+   "disp": "M",
+   "dest": "skills/individual/document/tencent-docx",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "Word 创作编排入口（42 行）；产品绑定事实在 description 保留"
+  },
+  {
+   "oldId": "workbuddy.tencent-docs-routing",
+   "newId": "tencent-docs-routing",
+   "disp": "M",
+   "dest": "skills/individual/document/tencent-docs-routing",
+   "group": "document",
+   "rewrite": "conflict",
+   "rename": false,
+   "reason": "本地 Office 路由；重写 2 处子代理条款"
+  },
+  {
+   "oldId": "workbuddy.recommend-connectors",
+   "newId": "recommend-connectors",
+   "disp": "M",
+   "dest": "skills/individual/business/recommend-connectors",
+   "group": "business",
+   "rewrite": false,
+   "rename": false,
+   "reason": "连接器推荐（39 行）"
+  },
+  {
+   "oldId": "workbuddy.recommend-experts",
+   "newId": "recommend-experts",
+   "disp": "M",
+   "dest": "skills/individual/business/recommend-experts",
+   "group": "business",
+   "rewrite": false,
+   "rename": false,
+   "reason": "专家推荐（67 行）"
+  },
+  {
+   "oldId": "workbuddy.wb-finance-skill",
+   "newId": "finance-analysis",
+   "disp": "M",
+   "dest": "skills/individual/business/finance-analysis",
+   "group": "business",
+   "rewrite": false,
+   "rename": "finance-analysis",
+   "reason": "金融投资分析（223 行）；id/name 去 wb 厂商前缀"
+  },
+  {
+   "oldId": "workbuddy.expert-manager",
+   "newId": "expert-manager",
+   "disp": "M",
+   "dest": "skills/individual/business/expert-manager",
+   "group": "business",
+   "rewrite": false,
+   "rename": false,
+   "reason": "专家包全生命周期运营（246 行）"
+  },
+  {
+   "oldId": "workbuddy.library",
+   "newId": "online-library",
+   "disp": "M",
+   "dest": "skills/individual/products/online-library",
+   "group": "products",
+   "rewrite": false,
+   "rename": "online-library",
+   "reason": "在线资料库（138 行）；name 中文→slug"
+  },
+  {
+   "oldId": "workbuddy.sites",
+   "newId": "site-publish",
+   "disp": "M",
+   "dest": "skills/individual/products/site-publish",
+   "group": "products",
+   "rewrite": false,
+   "rename": "site-publish",
+   "reason": "发布为应用（262 行）；name 中文→slug"
+  },
+  {
+   "oldId": "trae.trae-code-mode-orchestrator",
+   "newId": "code-mode-orchestrator",
+   "disp": "M",
+   "dest": "skills/individual/engineering/code-mode-orchestrator",
+   "group": "engineering",
+   "rewrite": false,
+   "rename": "code-mode-orchestrator",
+   "reason": "并行编排模式（165 行）"
+  },
+  {
+   "oldId": "trae.trae-browseruse-external",
+   "newId": "browser-use-external",
+   "disp": "M",
+   "dest": "skills/individual/engineering/browser-use-external",
+   "group": "engineering",
+   "rewrite": false,
+   "rename": "browser-use-external",
+   "reason": "用户本机浏览器自动化（692 行）"
+  },
+  {
+   "oldId": "trae.solo-graphic-generation",
+   "newId": "solo-graphic-generation",
+   "disp": "M",
+   "dest": "skills/individual/multimedia/solo-graphic-generation",
+   "group": "multimedia",
+   "rewrite": false,
+   "rename": false,
+   "reason": "位图视觉生成"
+  },
+  {
+   "oldId": "trae.trae-product-knowledge",
+   "newId": "trae-product-knowledge",
+   "disp": "M",
+   "dest": "skills/individual/products/trae-product-knowledge",
+   "group": "products",
+   "rewrite": false,
+   "rename": "trae-product-knowledge",
+   "reason": "TRAE 品牌与产品知识（71 行）"
+  },
+  {
+   "oldId": "trae.digital-avatar-creator",
+   "newId": "digital-avatar-creator",
+   "disp": "M",
+   "dest": "skills/individual/products/digital-avatar-creator",
+   "group": "products",
+   "rewrite": false,
+   "rename": "digital-avatar-creator",
+   "reason": "数字人创建（371 行）；name 修正，正文子代理强制条款随迁移重写标注"
+  },
+  {
+   "oldId": "trae.trae-computer-use-ptc",
+   "newId": "computer-use-windows",
+   "disp": "M",
+   "dest": "skills/individual/engineering/computer-use-windows",
+   "group": "engineering",
+   "rewrite": false,
+   "rename": "computer-use-windows",
+   "reason": "Windows 计算机使用指南（196 行）"
+  },
+  {
+   "oldId": "trae.doc-writing-guide",
+   "newId": "doc-writing-guide",
+   "disp": "M",
+   "dest": "skills/individual/document/doc-writing-guide",
+   "group": "document",
+   "rewrite": false,
+   "rename": false,
+   "reason": "文档写作主技能（277 行）"
+  },
+  {
+   "oldId": "trae.trae-computer-use",
+   "newId": "computer-use",
+   "disp": "M",
+   "dest": "skills/individual/engineering/computer-use",
+   "group": "engineering",
+   "rewrite": false,
+   "rename": "computer-use",
+   "reason": "本地应用控制方法（95 行）"
+  },
+  {
+   "oldId": "trae.solo-image-edit",
+   "newId": "solo-image-edit",
+   "disp": "M",
+   "dest": "skills/individual/multimedia/solo-image-edit",
+   "group": "multimedia",
+   "rewrite": false,
+   "rename": false,
+   "reason": "图像编辑"
+  },
+  {
+   "oldId": "trae.trae-browseruse",
+   "newId": "browser-use",
+   "disp": "M",
+   "dest": "skills/individual/engineering/browser-use",
+   "group": "engineering",
+   "rewrite": false,
+   "rename": "browser-use",
+   "reason": "浏览器自动化方法（692 行）；name TRAE- 大写→slug，去产品语境"
+  },
+  {
+   "oldId": "trae.research-guide",
+   "newId": "research-guide",
+   "disp": "M",
+   "dest": "skills/individual/research/research-guide",
+   "group": "research",
+   "rewrite": false,
+   "rename": false,
+   "reason": "研究分析主技能（137 行）"
+  },
+  {
+   "oldId": "trae.html-report",
+   "newId": "html-report",
+   "disp": "M",
+   "dest": "skills/individual/multimedia/html-report",
+   "group": "multimedia",
+   "rewrite": false,
+   "rename": false,
+   "reason": "HTML 报告/白皮书生成（672 行）"
+  },
+  {
+   "oldId": "trae.trae-doctor",
+   "newId": "trae-doctor",
+   "disp": "M",
+   "dest": "skills/individual/products/trae-doctor",
+   "group": "products",
+   "rewrite": false,
+   "rename": "trae-doctor",
+   "reason": "TRAE 产品手册（31 行）；产品知识保留"
+  },
+  {
+   "oldId": "trae.dynamic-ui",
+   "newId": "dynamic-ui",
+   "disp": "M",
+   "dest": "skills/individual/multimedia/dynamic-ui",
+   "group": "multimedia",
+   "rewrite": false,
+   "rename": false,
+   "reason": "内联可视化"
+  },
+  {
+   "oldId": "trae.html-deck",
+   "newId": "html-deck",
+   "disp": "M",
+   "dest": "skills/individual/multimedia/html-deck",
+   "group": "multimedia",
+   "rewrite": false,
+   "rename": false,
+   "reason": "HTML 演示文稿生成（426 行）"
+  },
+  {
+   "oldId": "trae.feedback",
+   "newId": "trae-feedback",
+   "disp": "M",
+   "dest": "skills/individual/products/trae-feedback",
+   "group": "products",
+   "rewrite": false,
+   "rename": false,
+   "reason": "TRAE 反馈提交（535 行）"
+  },
+  {
+   "oldId": "workbuddy.component-instance",
+   "disp": "I",
+   "reason": "ardot-design-core 内部资源（func-rule/），扫描器误登记为独立技能；内容已随主技能迁移，仅撤登记"
+  },
+  {
+   "oldId": "workbuddy.design-variables",
+   "disp": "I",
+   "reason": "同上"
+  },
+  {
+   "oldId": "workbuddy.shared-styles",
+   "disp": "I",
+   "reason": "同上"
+  }
+ ]
+}

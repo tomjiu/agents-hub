@@ -1,0 +1,26 @@
+id = "excel-generation"
+kind = "skills"
+path = "skills/individual/document/excel-generation"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.sheetagent.skills.excel-generation"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "7ee07c636002f1da8edb3b4733cea5d13309cf43cddb1665a2fd154b12606985"
+local_modified = "unknown"
+enabled = false
+

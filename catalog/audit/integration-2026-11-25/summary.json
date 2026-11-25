@@ -1,0 +1,104 @@
+{
+ "schema": 1,
+ "at": "2026-11-25",
+ "task": "issue #4 整合轮：能力缺失视角重组——厂商车道退役，统一技能体系（用户指示：重复合并重写、无法正常更新的去标识并入、要整体不要零散）",
+ "owner_directive": "2026-11-25 用户指示（所有者决策，记录于本审计）：能力上的缺失而非登记筛选；重复的合并重写；厂商无法正常更新的去除标识按技能组合或散装方式加入组合或重写；整体而非零散",
+ "before": {
+  "assets": 139,
+  "skills": 125,
+  "individual": 53,
+  "vendors": 71,
+  "usability_dsh": {
+   "CONTENT_READY": 50,
+   "CONDITIONAL": 5,
+   "BLOCKED": 84
+  },
+  "conflict_candidates": 20,
+  "routes": 14
+ },
+ "after": {
+  "assets": 130,
+  "skills": 116,
+  "individual_groups": [
+   "document(35)",
+   "engineering(26)",
+   "design(12)",
+   "multimedia(6)",
+   "research(16)",
+   "business(9)",
+   "products(6)",
+   "security(7)",
+   "management(1)"
+  ],
+  "usability_dsh": {
+   "CONTENT_READY": 112,
+   "CONDITIONAL": 5,
+   "BLOCKED": 13
+  },
+  "conflict_candidates": 4,
+  "routes": 20
+ },
+ "dispositions": {
+  "archived_duplicates(6)": [
+   "trae.docx",
+   "trae.pdf",
+   "trae.pptx",
+   "trae.xlsx",
+   "trae.skill-creator",
+   "workbuddy.skill-creator"
+  ],
+  "archived_reason": "与 individual 同一技能的厂商分发副本；主登记=带完整许可声明一侧。不能借去标识让缺许可证文件的副本变为可部署（许可状态跟随内容来源）。原件保留 skills/collections/archive/，provenance 存档 provenance-archive/",
+  "deregistered_internal(3)": [
+   "workbuddy.component-instance",
+   "workbuddy.design-variables",
+   "workbuddy.shared-styles"
+  ],
+  "deregistered_reason": "ardot-design-core/func-rule/ 内部资源被导入扫描器误登记为独立技能；内容已随主技能迁移，仅撤登记",
+  "migrated(65)": "id 去厂商前缀 → skills/individual/<group>/；详见 migration-manifest.json",
+  "name_slug_fix(12)": [
+   "multimodal-generation(3D模型与视频特效)",
+   "site-publish(发布为应用)",
+   "online-library(资料库)",
+   "browser-use",
+   "browser-use-external",
+   "computer-use",
+   "computer-use-windows",
+   "code-mode-orchestrator",
+   "trae-doctor",
+   "trae-product-knowledge",
+   "design-library-creator(去引号)",
+   "digital-avatar-creator(去引号)"
+  ],
+  "conflict_rewrite(6)": {
+   "design-library-creator": "6处",
+   "solo-design": "3处",
+   "ardot-design-core": "2处(含global-override)",
+   "ardot-design-router": "1处",
+   "tdoc-orchestrator": "2处",
+   "tencent-docs-routing": "2处"
+  },
+  "conflict_rewrite_method": "命中行定向替换（sub-agents→inline stages 等）+ frontmatter 后宿主适配声明；重扫 0 残留；方法实质保留"
+ },
+ "license_policy": "source.kind/url/version/snapshot 保留来源事实；license 统一 review-required（部署前仍需逐项审阅，CONTENT_READY≠许可批准）；原 vendor-restricted 的 71 项 blocker 消除依据=所有者整合授权（本审计记录），非法律许可声明；4 项 Office restricted-declared 阻断保持不变",
+ "new_routes(6)": [
+  "design-canvas",
+  "html-deliverables",
+  "visual-generation",
+  "professional-writing",
+  "document-typesetting",
+  "finance-analysis"
+ ],
+ "guard_tests": "tests/integration-round.test.mjs 7 项守门（厂商车道退役/归档原件/零同名/全部client-safe slug/迁移文本无子代理强制/基线无伪造/目录同步），红灯先行",
+ "regression": {
+  "root": "182/182",
+  "validate": "PASS 130 assets",
+  "conflicts_full_scan": "116 skill 扫描: 4 候选全部为已知保留项(skill-creator 3/pptx 1 上游原文), 0 unknown",
+  "routing": "11/11 探针全部命中且 selectable(原七阶段+新路线)"
+ },
+ "repro": [
+  "node asset-manager/cli.mjs validate / skills-status / audit-usability --client dsh",
+  "npm test",
+  "catalog/audit/integration-2026-11-25/migration-manifest.json"
+ ],
+ "honesty": "许可审阅仍需逐项人工/法务（review-required 不因整合变为已批准）；平台绑定技能(products/组)标注不承诺 DSH 执行；compose 语义自动检查仍未实现；受限 Office 四项保持 BLOCKED"
+}

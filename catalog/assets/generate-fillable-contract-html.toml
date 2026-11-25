@@ -1,0 +1,30 @@
+id = "generate-fillable-contract-html"
+kind = "skills"
+path = "skills/individual/document/generate-fillable-contract-html"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx.skills.generate-fillable-contract-html"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "8155227bba121888407c9b6d4d6387e5fe9e92aae3103a6e6edb873de3206a50"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "生成适于 HTML 转 DOCX 的中文待填合同、报价单和授权委托书 HTML。用户要求创建待填业务文档模板、合同填空或可按书签填写的 HTML 时使用。"
+aliases = []
+

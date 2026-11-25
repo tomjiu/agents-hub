@@ -1,0 +1,30 @@
+id = "online-library"
+kind = "skills"
+path = "skills/individual/products/online-library"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.library"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "b9b803abd477a3d52e28667fac01d31568310db10b08e27e8b4b04f61f17bc00"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "当要写/整理在线文档、建数据表增删改查、导入 CSV·Excel、做看板/dashboard/运营页/汇报页、md 转网页或演示 HTML 发布、建目录、上传下载网盘文件、审阅修订、分享协作，以及提到资料库/知识库/网盘/空间/workbuddy.cn/space 链接时使用。资料库是 WorkBuddy 原生的内容管理、分享协作与轻发布模块，覆盖在线文档（doc）、网页链接（link）、结构化数"
+aliases = [ "资料库" ]
+

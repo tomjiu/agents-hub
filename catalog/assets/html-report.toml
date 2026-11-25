@@ -1,0 +1,27 @@
+id = "html-report"
+kind = "skills"
+path = "skills/individual/multimedia/html-report"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "trae.html-report"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "trae-cdn"
+
+[source]
+kind = "trae-cdn"
+url = "https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/skills/1001/trae_agent::solo_work::default::prod_20260609::html-report/0.0.3/package.zip"
+version = "0.0.3"
+build = "solo_work::default::prod_20260609::html-report"
+license = "review-required"
+discovery = "restricted"
+snapshot = "2026-09-05"
+
+[version]
+upstream = "0.0.3"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "10017f684735b207c0a467fa714034bc9968a22a5ce58648db30e9233f49e5f9"
+local_modified = "unknown"
+enabled = false
+

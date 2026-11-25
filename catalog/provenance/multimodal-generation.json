@@ -1,0 +1,23 @@
+{
+ "sha256": "2ac39fb9c7deae3c2a70c6a8c2755ed45c8dee5cc2462a22b6e61cc61e2c788c",
+ "files": [
+  {
+   "path": ".codebuddy-plugin/plugin.json",
+   "bytes": 572,
+   "sha256": "88616704696f0f5de11865d5fe6269a25dee697b67fc40cbee2482b9cdac64f1"
+  },
+  {
+   "path": "SKILL.md",
+   "bytes": 21214,
+   "sha256": "6df4d62616b8eccf59d87a9ab5da580712a01c5bc0e7bec55752c0e6c0d2848a"
+  },
+  {
+   "path": "scripts/buddy-cloud.py",
+   "bytes": 30319,
+   "sha256": "88e01e3fa5443e4188ff93202bef240f53aad90f318b46cad82fed1cd6e0bf12"
+  }
+ ],
+ "former_id": "workbuddy.buddy-multimodal-generation",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

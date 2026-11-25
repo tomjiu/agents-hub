@@ -3,5 +3,5 @@ extends = [ "core" ]
 skills = [ "docx", "pdf", "xlsx", "pptx" ]
 mcp = []
 plugins = []
-optional_skills = [ "trae.docx", "trae.pdf", "trae.xlsx" ]
-notes = "Vendor skills are optional and require license/runtime review; choose one implementation per same-named skill."
+optional_skills = [ "doc-writing-guide", "doc-typeset", "html-to-docx", "format-extract", "brief-compose", "html-review", "doc-design-token", "generate-fillable-contract-html", "tdoc-orchestrator", "general-writer", "excel-generation", "excel-handler" ]
+notes = "Office 四件套本地许可受限（restricted-declared，部署仍阻断）；整合轮 2026-11-25 后厂商重复副本已归档去重，文档排版/写作/Excel 链技能作为可选候选加入，需逐项审查后选用。"

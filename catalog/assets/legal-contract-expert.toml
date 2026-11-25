@@ -1,0 +1,26 @@
+id = "legal-contract-expert"
+kind = "skills"
+path = "skills/individual/document/legal-contract-expert"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx.experts.legal-contract-expert"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "c2203450fae4fd493e9e69b65cf143ea6086fe099f1b858c347b2234fca2905a"
+local_modified = "unknown"
+enabled = false
+

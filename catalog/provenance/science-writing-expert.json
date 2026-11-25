@@ -1,0 +1,13 @@
+{
+ "sha256": "505e7063dbe31eacd2a0f495bb3c55048af0a7eead2cb620116a6e8b90b06cf6",
+ "files": [
+  {
+   "path": "SKILL.md",
+   "bytes": 2873,
+   "sha256": "0e1e94b0705a86c9fd75b42271ca382c14f8fc4a0c639fffa9efadd6572098f8"
+  }
+ ],
+ "former_id": "workbuddy.tencent-docx.experts.science-writing-expert",
+ "integrated": "2026-11-25",
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+}

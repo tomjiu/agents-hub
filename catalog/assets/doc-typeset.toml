@@ -1,0 +1,30 @@
+id = "doc-typeset"
+kind = "skills"
+path = "skills/individual/document/doc-typeset"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.tencent-docx.skills.doc-typeset"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "2238131759b52974821e17509c1201c8c5b53a9b7a558ff47e5afb163fc3dc80"
+local_modified = "unknown"
+enabled = false
+
+[discovery]
+description = "| 消费 design tokens + 文档内容，输出排版美化的 HTML。 内置 7 种垂类模板（合同/学术论文/公文/商务报告/会议纪要/研报/年报）和 4 个装饰组件，所有样式通过 CSS 变量引用 Token，禁止裸值。 在 doc-formatter 流水线中每当需要将文本内容转化为结构化美化 HTML 时，必须使用此 skill； 不要自己写 HTML 或内联 CSS——doc-ty"
+aliases = []
+

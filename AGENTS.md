@@ -34,7 +34,7 @@ node asset-manager/cli.mjs audit-resources
 search-assets搜索本地ID/name/description/path与登记discovery.aliases，中文长词按二字片段匹配、精确ID优先。支持skills、mcp、plugins、agents-md；结果含当前usability/blockers/requirements/next_step，不是语义搜索或远端安装。skills-status列出canonical文件、登记缺漏、坏frontmatter、同名提供方。一个name可有多个ID，例如docx与trae.docx，不一起混装。看到源码不能声称宿主已加载。preflight检查组合重名/依赖/声明冲突/MCP运行ID及许可、宿主障碍，BLOCKED返回非零、不写视图。audit-usability检查全部登记。CONTENT_READY只指内容可读，CONDITIONAL有额外步骤，BLOCKED有障碍；不是法务批准或任意指令无语义冲突保证。详见 [使用审核](asset-manager/USABILITY.md)。
 
 - 真相源：[catalog/assets](catalog/README.md)稳定ID → canonical path；[experts](experts/README.md)只引用ID；[MCP注册表](mcp/registry.toml)定义运行命令；版本选择在私有.asset-state/active.json。
-- [skills目录](skills/README.md)：individual按工程/文档/安全/研究分组；collections/vendors保留厂商内部结构；asset-management是通用管理入口。运行副本不能变成第二维护源。
+- [skills目录](skills/README.md)：individual按工程/文档/设计/多媒体/研究/业务/产品分组（2026-11-25整合轮后为统一技能体系，厂商车道已退役：65项去标识迁入individual，6项与individual重复的厂商分发副本去重归档于collections/archive，3项内部资源误登记撤档，来源事实保留在各资产source/integration字段与provenance存档）；asset-management是通用管理入口。运行副本不能变成第二维护源。
 - source.kind=local的URL通常是维护位置，不证明第三方真实来源；import.baseline_commit不是上游提交。[许可与来源](catalog/PROVENANCE.md)中未知项必须保留未知。
 
 ## 3. DSH加载、构建和升级

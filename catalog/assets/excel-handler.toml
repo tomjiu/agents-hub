@@ -1,0 +1,26 @@
+id = "excel-handler"
+kind = "skills"
+path = "skills/individual/document/excel-handler"
+
+[integration]
+integrated = "2026-11-25"
+former_id = "workbuddy.sheetagent.skills.excel-handler"
+directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+original_source_kind = "workbuddy-installer"
+
+[source]
+kind = "workbuddy-installer"
+url = ""
+version = "5.4.2"
+license = "review-required"
+discovery = "restricted"
+provenance = "skills/collections/vendors/workbuddy/README.md"
+
+[version]
+upstream = "5.4.2"
+commit = ""
+local = "integrated-2026-11-25"
+sha256 = "097415cf58ec111cf85bd54cce8825815c01aa14a721ade66fa7f40e6b876aa7"
+local_modified = "unknown"
+enabled = false
+
