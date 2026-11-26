@@ -43,7 +43,7 @@ risk_level: "high"                           # 法律合同默认 high
 
 法律合同**不存在"纯格式化跳过 Research"**的情形——即便是填空式模板，也必须核对条款合规性。因此本阶段**强制执行**。
 
-你需要先参考 **参数字典** `<plugin_root>/core/engines/deep-research/README.md` 生成驱动引擎的参数，保存到 `output/params/deep-research.yaml`。生成参数文件后，再读取 `<plugin_root>/core/engines/deep-research/engine.md` 执行 6 步状态机，产出信息库快照到 `snapshot_path`。
+你需要先参考 **参数字典** `skills/individual/document/tdoc-orchestrator/core/engines/deep-research/README.md` 生成驱动引擎的参数，保存到 `output/params/deep-research.yaml`。生成参数文件后，再读取 `skills/individual/document/tdoc-orchestrator/core/engines/deep-research/engine.md` 执行 6 步状态机，产出信息库快照到 `snapshot_path`。
 
 **默认 deep-research 参数**（L2 法律合同专用，区别于 L1 的关键点已高亮）：
 
@@ -93,7 +93,7 @@ force_mode: "per-section"        # ❌ L2 法律合同禁用 skip，短合同允
 rubrics_files:
   - "experts/legal-contract-expert/references/anti-patterns.md"
   - "experts/legal-contract-expert/references/terms-library.md"
-  - "experts/general-writer/references/quality-framework.md"
+  - "skills/individual/document/general-writer/references/quality-framework.md"
 pass_score: 85                   # 法律合同高标准（vs L1 的 75）
 max_loops: 3                     # 允许最多 2 次重写
 

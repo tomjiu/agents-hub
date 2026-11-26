@@ -1,10 +1,10 @@
 {
- "sha256": "c2203450fae4fd493e9e69b65cf143ea6086fe099f1b858c347b2234fca2905a",
+ "sha256": "6324c5729b978de07e3069f29b9d92b2fb36f04b61eb6c566447d35f92c0944a",
  "files": [
   {
    "path": "SKILL.md",
-   "bytes": 8755,
-   "sha256": "0552cd90f767925afe7700e41739a5f3f45c6ca79103a6c48db1a5e022c54595"
+   "bytes": 8836,
+   "sha256": "4867f478b268ce526773c4ad076d9ad0114defed503a596b7310d0c57c1986a3"
   },
   {
    "path": "assets/README.md",
@@ -29,5 +29,5 @@
  ],
  "former_id": "workbuddy.tencent-docx.experts.legal-contract-expert",
  "integrated": "2026-11-25",
- "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/ | family-merge 2026-11-26: cross-skill references re-anchored to unified repo-root layout; tdoc-orchestrator absorbed tencent-docx entry + brief-compose branch (aliases registered)."
 }

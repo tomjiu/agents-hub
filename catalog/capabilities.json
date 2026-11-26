@@ -737,7 +737,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "567043caf2cc03ce2a257b68f25b1a6c752df5695530365e03660011ffae65ba"
+     "reviewed_skill_sha256": "8e0b6697d4accdf4bed3b9880f4258c2306ed6353a73e2686e1c722b3e7c6ed2"
     },
     {
      "id": "legal-contract-expert",
@@ -746,7 +746,7 @@
      "limitations": [
       "不构成法律意见。"
      ],
-     "reviewed_skill_sha256": "0552cd90f767925afe7700e41739a5f3f45c6ca79103a6c48db1a5e022c54595"
+     "reviewed_skill_sha256": "4867f478b268ce526773c4ad076d9ad0114defed503a596b7310d0c57c1986a3"
     },
     {
      "id": "stock-research-report-expert",
@@ -755,7 +755,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "d03b4a5fd9f6a21e4f128d1287fb77f26fc01c00c280c2c59270f50cf2efa34b"
+     "reviewed_skill_sha256": "c520d567347ac979deceea1f3e43baec67655e3959e477efb1ce2d1d58a47832"
     },
     {
      "id": "business-copy-expert",
@@ -850,7 +850,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "3a0001bf341c107284804555e01887ce8fda5102275453fd1c26eea4961493b5"
+     "reviewed_skill_sha256": "49a993331f0834d4eb3a7122fe5b8345be2f0633fa78edc207ad3118c58447d3"
     },
     {
      "id": "format-extract",
@@ -871,15 +871,6 @@
      "reviewed_skill_sha256": "19677edd28ca0a2adc9e6b2e7a5ebff5e77622e4345d4dcd5d3273a929957910"
     },
     {
-     "id": "brief-compose",
-     "fit": "alternative",
-     "reason": "短篇文档创作链。",
-     "limitations": [
-      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
-     ],
-     "reviewed_skill_sha256": "5ea36b278833f9d26da70b396b0877725c8146f22614aa2672ab3239e91a598c"
-    },
-    {
      "id": "html-review",
      "fit": "alternative",
      "reason": "HTML 质量门禁。",
@@ -895,7 +886,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "4ba9fea7edf3805f3500cff92da0f6fbc70a9a1e684d2ed9b7a7c6e89b9c0336"
+     "reviewed_skill_sha256": "ac90b56d9cf43c84158ac2e4e32af5c1ad9304463e2463abce74da877aa6d5bf"
     },
     {
      "id": "generate-fillable-contract-html",

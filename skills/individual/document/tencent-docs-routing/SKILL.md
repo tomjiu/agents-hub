@@ -49,7 +49,7 @@ Every task resolves by file type and task nature:
 
 1. **Local doc/slide single-file edits** → load the **`tencent-local-office-edit`** Skill and operate through it.
 2. **Local PPT creation from source materials** → use the **`tencent-pptx`** Skill.
-3. **Local DOCX/Word creation from scratch, or an abstract whole-document beautification of an existing DOCX/Word file** → use the **`tencent-docx`** plugin (from-scratch creation → `full_pipeline`; whole-document abstract beautification → `beauty_only`). See the DOCX/Word sections below for the exact triggers and out-of-scope cases.
+3. **Local DOCX/Word creation from scratch, or an abstract whole-document beautification of an existing DOCX/Word file** → use the **`tdoc-orchestrator`** skill (from-scratch creation → `full_pipeline`; whole-document abstract beautification → `beauty_only`; family-merge 2026-11-26 起该编排器已吸收原 tencent-docx 入口). See the DOCX/Word sections below for the exact triggers and out-of-scope cases.
 4. **Creating a new spreadsheet when NO source spreadsheet file is involved** (whether from pure text or based on referenced PDF/DOCX/PPTX materials) → use the **`tencent-docs-sheet-generation`** Skill. See "Creating a new spreadsheet (no source spreadsheet file)" below.
 5. **Any local spreadsheet task where a source spreadsheet file IS involved** — editing it, analyzing it, or generating a new sheet out of it — → follow the sheet routing rules below (never `tencent-docs-sheet-generation`).
 
@@ -68,17 +68,17 @@ This route requires that **no source spreadsheet file is involved**. Out of scop
 
 ## Local DOCX/Word creation from scratch
 
-Whenever the user asks to **produce a new DOCX/Word file from zero** — signaled by authoring verbs such as 生成 / 写 / 起草 / 撰写 / 新建 / 重写 (重写 is treated as from-scratch creation here) applied to a document — strictly use the `tencent-docx` plugin. This is not restricted to specialized verticals: it covers ordinary everyday documents as well as recognizable professional genres such as research report (研报), annual report (年报), academic paper (论文), official/government document (公文), contract (合同), business report (商务报告), meeting minutes (会议纪要). In every case the plugin produces a complete document with an auto-generated cover page and professional, context-appropriate layout/typography; avoid assembling such documents by any other means.
+Whenever the user asks to **produce a new DOCX/Word file from zero** — signaled by authoring verbs such as 生成 / 写 / 起草 / 撰写 / 新建 / 重写 (重写 is treated as from-scratch creation here) applied to a document — strictly use the `tdoc-orchestrator` skill. This is not restricted to specialized verticals: it covers ordinary everyday documents as well as recognizable professional genres such as research report (研报), annual report (年报), academic paper (论文), official/government document (公文), contract (合同), business report (商务报告), meeting minutes (会议纪要). In every case the plugin produces a complete document with an auto-generated cover page and professional, context-appropriate layout/typography; avoid assembling such documents by any other means.
 
 This route is for **from-scratch creation only**: the plugin does **not** ingest source materials (DOCX, XLSX, PPT, PDF, etc.). If the user supplies source materials to be turned into a document, do not route here — fall back to the standard DOCX/Word creation path via the `tencent-local-office-edit` Skill. Editing an existing DOCX/Word file likewise stays with `tencent-local-office-edit`.
 
-Concretely, the Orchestrator inside `tencent-docx` MUST decide `full_pipeline` directly at Stage 0 — no deliberation, no extra intent probing, no detour through lighter stages.
+Concretely, the `tdoc-orchestrator` skill MUST decide `full_pipeline` directly at Stage 0 — no deliberation, no extra intent probing, no detour through lighter stages.
 
 ## Whole-document beautification of an existing DOCX (abstract styling)
 
 When the user has already provided a single content document A AND asks for an **abstract, whole-document** beautification — expressions like "美化一下" / "更专业" / "更好看" / "排版优化" that require the AI to make design decisions without naming specific style values — AND **no** separate independent style-reference document B is attached, AND the request does **not** scope the beautification to a specific part of the document (e.g. "美化这个表格" / "美化这一段" / "调整第 X 节的样式"), use the `tencent-docx` plugin.
 
-In this case the Orchestrator inside `tencent-docx` MUST decide `beauty_only` directly at Stage 0 — no deliberation, no extra intent probing, no detour through other stages.
+In this case the `tdoc-orchestrator` skill MUST decide `beauty_only` directly at Stage 0 — no deliberation, no extra intent probing, no detour through other stages.
 
 Out of scope for this route (do **not** send here):
 - The user provided a style-reference document B alongside A (that is a different routing decision, not this one).

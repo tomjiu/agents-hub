@@ -1,10 +1,12 @@
 ---
 name: tdoc-orchestrator
-description: "文档创作与美化的统一编排入口（本地通道）。当用户意图涉及文档写作或排版美化时调用。职责：识别意图 → 编排 stage 能力链（S1 创作 / S2 美化 / S3 HTML→DOCX 转换）→ 委派 doc-writer/doc-formatter/doc-converter 执行；S3 产出 .docx 后**强制 `present_files` 打开预览**，本 skill 调用结束。⚠️ 文档编辑不在本 skill 内承接，由 `tencent-docs-routing` skill 处理。不适用：纯代码文件、非文档类操作。"
+description: "专业 Word 文档（.docx）创作与美化的统一编排入口（本地通道）。当用户意图涉及文档写作或排版美化时调用（写文档、生成 Word、排版、美化 .docx，以及研报、论文、公文、合同、商务报告、会议纪要等垂类专业文档）。职责：识别意图 → 编排 stage 能力链（S1 创作 / S2 美化 / S3 HTML→DOCX 转换）→ 委派 doc-writer/doc-formatter/doc-converter 执行；短篇（目标篇幅 <1000 字）直接走内置 brief-compose 分支；S3 产出 .docx 后**强制 `present_files` 打开预览**，本 skill 调用结束。⚠️ 文档编辑不在本 skill 内承接，由 `tencent-docs-routing` skill 处理；空白文档例外转交 `tencent-local-office-edit`。不适用：纯代码文件、非文档类操作。本技能已吸收原 tencent-docx（插件入口）与 brief-compose（短篇分支）两个前身。"
 disable-user-invocation: true
 ---
 
 > **宿主适配声明（integration 2026-11-25）**：本技能源自多代理编排语境。在禁止派生子代理的宿主（含本仓 AGENTS.md）中，正文中的 spawn/派生/子代理表述一律按**单进程内联分批顺序执行**解释：每个"子代理"为一次独立的内联执行阶段，"角色切换"为阶段声明，阶段间以落盘产物交接。宿主规则与用户指令优先级高于本正文。
+
+> **家族合并说明（family-merge 2026-11-26）**：本技能由三部分合并——原 `tdoc-orchestrator`（编排大脑）+ 原 `tencent-docx` 技能（插件入口规则，MUST 条款见下方「入口强制规则」）+ 原 `brief-compose` 技能（短篇分支，正文完整保留于 `references/brief-compose.md`）。原 workbuddy 插件壳（hooks/plugin.json/聚合 setup 脚本）已退役，厂商原件存档于 skills/collections/vendors/workbuddy/。
 
 
 # Applied Writing Orchestrator
@@ -15,7 +17,18 @@ disable-user-invocation: true
 
 > 📌 **承接范围**：本 skill 只承接**文档创作 + 排版美化 + HTML→DOCX 转换**。**文档编辑（在既有 .docx 上改动/润色）由独立 skill `tencent-docs-routing` 承接，不在本文件的编排范围内。**
 
-> 📁 **子 Agent 路径约定**：`doc-writer` / `doc-formatter` / `doc-converter` 三份 Agent 定义位于 plugin 根的 `agents/` 目录下。引用时统一用 `<plugin_root>/agents/<name>.md` 绝对路径锚定（`<plugin_root>` = plugin 根目录的绝对路径），不依赖 cwd，不要用 `../../agents/<name>.md` 相对路径。
+> 📁 **子 Agent 路径约定**：`doc-writer` / `doc-formatter` / `doc-converter` 三份 Agent 定义位于**本技能目录**的 `agents/` 下。引用时统一用仓库根锚定路径 `skills/individual/document/tdoc-orchestrator/agents/<name>.md`，不依赖 cwd，不要用 `../../agents/<name>.md` 相对路径。
+
+---
+
+## 入口强制规则（继承自原 tencent-docx 入口；MUST — 不可跳过、不可简化、不可"觉得简单就直接做"）
+
+**空白文档例外**：若用户仅要求新建空白本地 Word/DOCX（无内容创作或排版需求），不进入本编排，转交 `tencent-local-office-edit` 使用 `create_doc` 创建空白模板。
+
+1. **禁止跳过 Stage 0 入口判断直接调用 MCP 编辑工具** — 无论任务多简单（哪怕只是"加粗一个字"）。唯一例外：`open_file`、`close_file`、`save_file`、`get_pool_status` 等纯文件管理操作可直接调用。
+2. **禁止自行判断"这个任务简单，不需要走流程"** — 简单/复杂由本文件内部的 Phase 2 Classify 决定，不是你决定。
+3. **禁止直接调用 `tencent-local-office-edit` skill / `Bash python-docx`** — 所有文档操作必须经本编排路由到正确的下游能力后才调用工具。
+4. **禁止"先调一下 MCP 看看再说"** — 任何试探性调用都违反流程。
 
 ---
 
@@ -23,7 +36,7 @@ disable-user-invocation: true
 下列 skill **命中条件时完整阅读并严格按步骤执行**；**命中后无需继续读本 SKILL.md 下文，也无需按本 skill 的子 Agent 委派流程操作**——该 skill 即本轮执行的唯一依据。未命中才继续下方「意图识别与编排」。
 | 优先级 | 何时加载 | 文件 |
 |--------|----------|------|
-| P0 | **短篇创作**（无文档 + 创作动词 + 模型判断目标篇幅 <1000 字） | **brief-compose**（路径：`<plugin_root>/skills/brief-compose/SKILL.md`） |
+| P0 | **短篇创作**（无文档 + 创作动词 + 模型判断目标篇幅 <1000 字） | **brief-compose 分支**（路径：`references/brief-compose.md`，本技能内置） |
 
 ---
 
@@ -112,7 +125,7 @@ Stage 0 识别到用户意图属"在既有 .docx 上改动/润色"时，**本 sk
 2. **S2 → S3 衔接（美化家族，恒 html）**：doc-formatter 输出 `formatted_output_path`（.html）→ 映射为 S3 的 `html_output_path` + `convert_options`，派发到 **doc-converter** 走 HTML→DOCX 转换；**`output_docx_path` 已在 Stage 0 写入 pipeline-state.yaml，派发时无需重复传参，doc-converter 启动时自读**。**formatter 输出恒为 `output_format: html`。**
 3. **S2 的 `intermediate_dir` 填参**：派发 doc-formatter 时必须传入 `intermediate_dir = <workspace>/output/<request_id>/stage2/intermediate/`（绝对路径），并**先建好该目录**。formatter 会往里写内部调用底层 skill 的中间产物（黑盒，编排层不关心具体结构）；不传该字段 → formatter 无法调 format-extract → `beautify_only` 直接失败。
 4. **S3 交付出口**：doc-converter 完成后强制 `present_files` 打开 .docx 预览（内部硬约束，见 `agents/doc-converter.md`），声明 `[Stage 3 转换完成]`、将 `stage_3.status` 置 `completed`，本 skill 调用结束（后续编辑处理见 §承接边界与出口）。
-5. **最终 .docx 路径（Stage 0 写入 `pipeline-state.yaml`）**：调用 `scripts/wb/local/resolve_output_docx_path.py`（见 `references/pipeline-state-protocol.md §输出路径规范`），将返回的 `output_docx_path` / `output_docx_user_specified` 写入 yaml。
+5. **最终 .docx 路径（Stage 0 写入 `pipeline-state.yaml`）**：调用 `scripts/resolve_output_docx_path.py`（见 `references/pipeline-state-protocol.md §输出路径规范`），将返回的 `output_docx_path` / `output_docx_user_specified` 写入 yaml。
    - 用户指令显式给出路径 → `--user-path "<路径>"`
    - 用户未指定 → `--filename "<主题>.docx"`（文件名根据主题决定）+ `--request-id <request_id>`
 

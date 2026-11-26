@@ -17,7 +17,10 @@ export async function auditSkillResources(root){
   };
   for(const part of text.split('](').slice(1)){const target=part.split(')')[0].split(/\s+["']/)[0];add(target,'markdown-link');}
   // Only known local resource prefixes and literal script names, not arbitrary prose file names.
-  for(const match of text.matchAll(/(?:scripts|references|examples|assets|agents|eval-viewer)\/[A-Za-z0-9_./-]+\.(?:py|sh|mjs|js|json|md|html|xml|txt)\b/g))add(match[0],'local-resource');
+  // Negative lookbehind: skip matches that are a suffix of a longer path literal (e.g. the
+  // "references/x.md" inside "skills/individual/g/references/x.md"); the longer repository
+  // reference is captured separately below and must not double-report as a skill-relative one.
+  for(const match of text.matchAll(/(?<![\w./-])(?:scripts|references|examples|assets|agents|eval-viewer)\/[A-Za-z0-9_./-]+\.(?:py|sh|mjs|js|json|md|html|xml|txt)\b/g))add(match[0],'local-resource');
   for(const match of text.matchAll(/skills\/skills\/[A-Za-z0-9_./-]+\.(?:py|sh|md)\b/g))add(match[0],'legacy-command');
   for(const match of text.matchAll(/skills[/](?:individual|collections)[/][A-Za-z0-9_./-]+[.](?:py|sh|md)\b/g))add(match[0],'repository-command');
   const references=[];

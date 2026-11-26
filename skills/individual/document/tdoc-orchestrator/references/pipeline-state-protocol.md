@@ -130,10 +130,10 @@ Pipeline 中间产物落在 `output/<request_id>/` 下；最终 .docx 交付路�
 
 ### 输出路径规范（`output_docx_path`）
 
-Stage 0 调用 `scripts/wb/local/resolve_output_docx_path.py`，将返回的 `output_docx_path` / `output_docx_user_specified` 写入 yaml；doc-converter 原样使用。
+Stage 0 调用 `scripts/resolve_output_docx_path.py`，将返回的 `output_docx_path` / `output_docx_user_specified` 写入 yaml；doc-converter 原样使用。
 
 ```bash
-python3 <plugin_root>/scripts/wb/local/resolve_output_docx_path.py \
+python3 skills/individual/document/tdoc-orchestrator/scripts/resolve_output_docx_path.py \
   --workspace <workspace> --request-id <request_id> \
   [--user-path "<路径>"] [--filename "<主题>.docx"]
 ```

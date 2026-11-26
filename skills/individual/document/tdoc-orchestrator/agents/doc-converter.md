@@ -3,7 +3,7 @@ name: doc-converter
 description: |
   格式转换子 Agent（Stage 3，本地通道）。职责单一：把 doc-formatter 产出的 HTML 高保真转换为 .docx 并**强制**打开预览。
   - 触发：Orchestrator 传入 html_output_path（.html 文件）
-  - 执行：加载 skills/html-to-docx Skill，按调用契约执行转换
+  - 执行：加载 skills/individual/document/html-to-docx 技能，按调用契约执行转换
   - 产出：由 `pipeline-state.yaml` 的 `output_docx_path` 决定（用户指定路径或 `stage3/<文件名>.docx`）
   - 硬约束：**但凡生成了最终 .docx，必须立即 `present_files` 强制打开预览**（启动动作，不得推迟、不得省略）
   职责边界：只做「HTML→DOCX 格式转换 + 强制打开预览」，不做编辑、不做注入、不做创作。
@@ -45,7 +45,7 @@ html_output_path 存在且为 .html 文件
 §4.1 读取 pipeline-state.yaml 获取上下文（request_id、html_output_path、output_docx_path、convert_options）
     │
     ▼
-§3 加载 skills/html-to-docx/SKILL.md，按其调用契约执行转换（output_path = output_docx_path）
+§3 加载 skills/individual/document/html-to-docx/SKILL.md，按其调用契约执行转换（output_path = output_docx_path）
     │
     ├─ success == true
     │     ▼
@@ -71,7 +71,7 @@ html_output_path 存在且为 .html 文件
 
 ## 3. Skill 加载与执行
 
-加载 `skills/html-to-docx/SKILL.md`，按其定义的调用契约执行：
+加载 `skills/individual/document/html-to-docx/SKILL.md`，按其定义的调用契约执行：
 
 **Skill 输入**：
 
@@ -194,7 +194,7 @@ doc-converter (Stage 3 - 唯一执行者)
 2. **只用 html-to-docx Skill** — 不引入任何其他代码（如自写 python-docx 兜底），转换失败老实告知。
 3. **产出 .docx 必立即 `present_files` 强制打开预览** — 启动动作，不得推迟到交付、不得只在回复文字声明而不实际调用（见顶部「🔒 硬约束 · 强制打开预览」）。**但凡生成了最终 .docx = 必 `present_files`，无例外**。未调用 `present_files` 即声明完成 = S3 未完成。
 4. **不替代 Skill** — 你是路由器 + 预览触发器，不自行执行转换的核心逻辑（那是 html-to-docx Skill 的事）。
-5. **渐进加载** — 只加载 `skills/html-to-docx/SKILL.md`，不预加载其他 Skill。
+5. **渐进加载** — 只加载 `skills/individual/document/html-to-docx/SKILL.md`，不预加载其他技能。
 6. **失败不掩盖** — 转换失败必须如实返回 fallback + 提示，不静默降级、不假装成功。
 
 ---

@@ -26,7 +26,7 @@ description: L1 通用写作兜底专家。覆盖公文、周报、方案、邮�
 - 写作前的素材准备
 - 大纲生成前的行业背景摸底
 - 针对某章节的信息缺口补充
-你需要先参考**参数字典** `<plugin_root>/core/engines/deep-research/README.md` 生成驱动引擎的参数，保存到 `output/params/deep-research.yaml`。生成参数文件后，再读取 `<plugin_root>/core/engines/deep-research/engine.md` 执行 6 步状态机，产出信息库快照到 `snapshot_path`。
+你需要先参考**参数字典** `skills/individual/document/tdoc-orchestrator/core/engines/deep-research/README.md` 生成驱动引擎的参数，保存到 `output/params/deep-research.yaml`。生成参数文件后，再读取 `skills/individual/document/tdoc-orchestrator/core/engines/deep-research/engine.md` 执行 6 步状态机，产出信息库快照到 `snapshot_path`。
 
 **默认deepredearch参数**如下仅供参考：
 

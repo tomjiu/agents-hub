@@ -1,10 +1,50 @@
 {
- "sha256": "b36a79fc24c7e33efe0d9ccd61f64efc20d782e928d2831a53bcd62bf8e7af46",
+ "sha256": "66c22bed5df03767250854b3efbb2cc6b3833849b9adf0adfac1201b6f85011f",
  "files": [
   {
    "path": "SKILL.md",
-   "bytes": 19881,
-   "sha256": "4ba9fea7edf3805f3500cff92da0f6fbc70a9a1e684d2ed9b7a7c6e89b9c0336"
+   "bytes": 21748,
+   "sha256": "ac90b56d9cf43c84158ac2e4e32af5c1ad9304463e2463abce74da877aa6d5bf"
+  },
+  {
+   "path": "agents/doc-converter.md",
+   "bytes": 13394,
+   "sha256": "153913bc0e2103e96823197f5bed3f2420454177aa653925efc92c6b71a5159e"
+  },
+  {
+   "path": "agents/doc-formatter.md",
+   "bytes": 15024,
+   "sha256": "a6381b9cacdf20a606b0f7b8613018a217f9c92254cffdc4ef6c2962eb208f72"
+  },
+  {
+   "path": "agents/doc-writer.md",
+   "bytes": 25882,
+   "sha256": "7618a05d10ddcccc3a635ebccc50649b936d8dd071b60780871d7e36733be4b3"
+  },
+  {
+   "path": "core/engines/critic-generator/README.md",
+   "bytes": 5783,
+   "sha256": "8bf43d5c2321a17d0de4bb168fc618903d84a2aaeeac6eafdc1b155846299412"
+  },
+  {
+   "path": "core/engines/critic-generator/engine.md",
+   "bytes": 15761,
+   "sha256": "3586c25ad43a095477b11f439069a37bf45054e8b6ceee2381f031680df813aa"
+  },
+  {
+   "path": "core/engines/deep-research/README.md",
+   "bytes": 5045,
+   "sha256": "d7fa159c7ad9d4e6948c573f3a1e52464c162a97ca0b72b45646ed957ac4e27d"
+  },
+  {
+   "path": "core/engines/deep-research/engine.md",
+   "bytes": 11823,
+   "sha256": "7c9f1bd91466fbffc4177ba5c984af63abdc5560ecc904bad2a8e8da072e1e04"
+  },
+  {
+   "path": "references/brief-compose.md",
+   "bytes": 7976,
+   "sha256": "43d661a09adcd926e19a19b5631b4f78b096c537cb07c4902ff185577fe4a107"
   },
   {
    "path": "references/log-schema.md",
@@ -13,11 +53,16 @@
   },
   {
    "path": "references/pipeline-state-protocol.md",
-   "bytes": 10702,
-   "sha256": "aa0a3ac03d391d0a4992a7793f663f01e2ec9980b860673571503e8a90d62e60"
+   "bytes": 10715,
+   "sha256": "ed453eba630ec339ca1ca73b21ac78398fb06e3e3f1d2ffab4a2b5c03bf3010e"
+  },
+  {
+   "path": "scripts/resolve_output_docx_path.py",
+   "bytes": 4423,
+   "sha256": "0b5de79489ca3ea0acea98cea42db7ea3e0eb90dce56ea0498c0563c945b9c0b"
   }
  ],
  "former_id": "workbuddy.tencent-docx.skills.tdoc-orchestrator",
  "integrated": "2026-11-25",
- "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/ | family-merge 2026-11-26: cross-skill references re-anchored to unified repo-root layout; tdoc-orchestrator absorbed tencent-docx entry + brief-compose branch (aliases registered)."
 }

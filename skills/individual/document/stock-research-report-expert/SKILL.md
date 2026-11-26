@@ -73,7 +73,7 @@ risk_level: "high"               # 券商研报默认 high
 
 证券研究报告**不存在"纯格式化跳过 Research"**的情形——即便是简单的动态点评，也必须检索最新行业动态和数据。因此本阶段**强制执行**。
 
-你需要先参考 **参数字典** `<plugin_root>/core/engines/deep-research/README.md` 生成驱动引擎的参数，保存到 `output/params/deep-research.yaml`。生成参数文件后，再读取 `<plugin_root>/core/engines/deep-research/engine.md` 执行 6 步状态机，产出信息库快照到 `snapshot_path`。
+你需要先参考 **参数字典** `skills/individual/document/tdoc-orchestrator/core/engines/deep-research/README.md` 生成驱动引擎的参数，保存到 `output/params/deep-research.yaml`。生成参数文件后，再读取 `skills/individual/document/tdoc-orchestrator/core/engines/deep-research/engine.md` 执行 6 步状态机，产出信息库快照到 `snapshot_path`。
 
 **默认 deep-research 参数**（L2 证券研报专用）：
 
@@ -124,7 +124,7 @@ force_mode: "per-section"        # ❌ L2 券商研报禁用 skip
 # ===== 评分标准 =====
 rubrics_files:
   - "experts/stock-research-report-expert/references/structure_contract.md"
-  - "experts/general-writer/references/quality-framework.md"
+  - "skills/individual/document/general-writer/references/quality-framework.md"
 pass_score: 85
 max_loops: 3
 

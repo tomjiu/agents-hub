@@ -6,6 +6,7 @@ path = "skills/individual/document/tdoc-orchestrator"
 integrated = "2026-11-25"
 former_id = "workbuddy.tencent-docx.skills.tdoc-orchestrator"
 directive = "issue #4 owner directive: vendor lane retired; unified individual layout"
+absorbed = "tencent-docx (plugin entry MUST rules), brief-compose (short-form branch) — family-merge 2026-11-26; husk (hooks/plugin.json/setup.sh) retired, vendor original in skills/collections/vendors/workbuddy/"
 original_source_kind = "workbuddy-installer"
 
 [source]
@@ -19,12 +20,12 @@ provenance = "skills/collections/vendors/workbuddy/README.md"
 [version]
 upstream = "5.4.2"
 commit = ""
-local = "integrated-2026-11-25"
-sha256 = "b36a79fc24c7e33efe0d9ccd61f64efc20d782e928d2831a53bcd62bf8e7af46"
+local = "family-merge-2026-11-26"
+sha256 = "66c22bed5df03767250854b3efbb2cc6b3833849b9adf0adfac1201b6f85011f"
 local_modified = "unknown"
 enabled = false
 
 [discovery]
 description = "\"文档创作与美化的统一编排入口（本地通道）。当用户意图涉及文档写作或排版美化时调用。职责：识别意图 → 编排 stage 能力链（S1 创作 / S2 美化 / S3 HTML→DOCX 转换）→ 委派 doc-writer/doc-formatter/doc-converter 执行；S3 产出 .docx 后**强制 `present_files` 打开预览**，本 skill 调用结束。⚠️"
-aliases = []
+aliases = ["tencent-docx", "brief-compose"]
 

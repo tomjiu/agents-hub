@@ -1,0 +1,80 @@
+{
+ "schema": 1,
+ "at": "2026-11-26",
+ "task": "issue #4 家族合并轮：tencent-docx 插件壳溶解、编排家族整合（用户指示：重复的合并重写、整体不零散）",
+ "trigger": "PR #29 把 workbuddy 超级插件（tencent-docx 壳 = 8 skills + 3 agents + hooks + engines + 共享 scripts）拆为独立技能后，插件壳残留为空壳技能：共享资源（agents/、core/engines/、scripts/wb/local/）留在壳目录，全家族 10 处 <plugin_root> 引用与 4 处旧布局路径断链（audit-resources MISSING 14 项）",
+ "before": {
+  "assets": 130,
+  "skills": 116,
+  "audit_resources_missing": 14,
+  "family": {
+   "tencent-docx": "插件壳技能（41 行入口 + agents×3 + engines×2 + hooks + plugin.json + scripts/wb/local×3）",
+   "tdoc-orchestrator": "编排大脑（SKILL.md + references×2）",
+   "brief-compose": "单文件技能（短篇分支，引用壳内脚本）"
+  }
+ },
+ "after": {
+  "assets": 128,
+  "skills": 114,
+  "audit_resources_missing": 2,
+  "usability_dsh": { "CONTENT_READY": 110, "CONDITIONAL": 5, "BLOCKED": 13 },
+  "family": "tdoc-orchestrator 单一技能（入口 MUST 规则 + 编排 + agents×3 + engines×2 + scripts + references/brief-compose.md 短篇分支）；aliases 吸收 tencent-docx / brief-compose"
+ },
+ "dispositions": {
+  "merged_into_tdoc_orchestrator": [
+   "tencent-docx（入口 MUST 规则 → SKILL.md「入口强制规则」节；空白文档例外路由保留）",
+   "brief-compose（SKILL.md 全文 → references/brief-compose.md，篇幅判据/转换约束/强制流程完整保留）",
+   "agents/{doc-writer,doc-formatter,doc-converter}.md（随迁，doc-writer 引擎路径改为 ../core/）",
+   "core/engines/{deep-research,critic-generator}（随迁；general-writer/legal-contract-expert/stock-research-report-expert 三位使用方改仓库根锚定引用）",
+   "scripts/wb/local/resolve_output_docx_path.py → scripts/（Stage 0 输出路径解析）"
+  ],
+  "moved_to_html_to_docx": [
+   "scripts/wb/local/setup-html-to-docx.sh → html-to-docx/scripts/setup.sh（该脚本本就是 html-to-docx 的 venv 引导，技能自此自持）"
+  ],
+  "retired": [
+   "hooks/hooks.json（CODEBUDDY_PLUGIN_ROOT 预热钩子，统一布局无插件根，无从执行）",
+   ".codebuddy-plugin/plugin.json（workbuddy 插件清单，统一体系以 catalog 登记）",
+   "scripts/wb/local/setup.sh（插件级聚合器：html-to-docx 链已由技能自持 setup.sh 承接，format-extract 链由其 references/node-install.md 承接）"
+  ],
+  "retirement_note": "退役件仅删迁移副本；厂商原件完整保留于 skills/collections/vendors/workbuddy/，git 历史可溯",
+  "reference_repair": {
+   "plugin_root_eliminated": "10 处（general-writer/legal-contract-expert/stock-research-report-expert 引擎引用×3、html-to-docx 自持路径×6、tdoc-orchestrator 协议文档×1）",
+   "wb_local_eliminated": "4 处（brief-compose×2、tdoc-orchestrator SKILL.md×1、pipeline-state-protocol×1 → 统一为技能内/仓库根锚定路径）",
+   "quality_framework_reanchored": "legal-contract-expert + stock-research-report-expert 的评分依据文件改指 skills/individual/document/general-writer/references/quality-framework.md（单一事实源，不复制分发）",
+   "tencent_docs_routing_updated": "3 处 tencent-docx plugin 引用改指 tdoc-orchestrator skill",
+   "expert_manager_example_fix": "铁律示例 design-expert → my-expert（与示例路径模式一致，消除字面误报）"
+  },
+  "audit_precision_fix": "resources.mjs local-resource 正则加负向后行断言：长路径字面量（skills/individual/.../references/x.md）不再被其子串（references/x.md）重复捕获为技能相对引用（222→193 显式引用，29 处子串重复消除）"
+ },
+ "mapping_repins": {
+  "discipline": "issue #4 G3：内容变化后映射须复审，不盲目重算哈希。本轮 5 项 reviewed_skill_sha256 重钉均附人工复审：改动仅为交叉引用路径修复与家族合并，不改任何 provider 的能力范围/适用理由（reason 与 limitations 未动）",
+  "repinned": [
+   { "route": "professional-writing", "id": "general-writer", "old": "567043caf2cc", "new": "8e0b6697d4ac" },
+   { "route": "professional-writing", "id": "legal-contract-expert", "old": "0552cd90f767", "new": "4867f478b268" },
+   { "route": "professional-writing", "id": "stock-research-report-expert", "old": "d03b4a5fd9f6", "new": "c520d567347a" },
+   { "route": "document-typesetting", "id": "html-to-docx", "old": "3a0001bf341c", "new": "49a993331f08" },
+   { "route": "document-typesetting", "id": "tdoc-orchestrator", "old": "4ba9fea7edf3", "new": "ac90b56d9cf4" }
+  ],
+  "provider_removed": "document-typesetting 路线的 brief-compose provider 撤除（其能力已并入同路线 provider tdoc-orchestrator，非覆盖回退）"
+ },
+ "adjudications": [
+  {
+   "id": "html-report:assets/charts.js + assets/chart-revenue.js",
+   "verdict": "非打包资源缺失：两处为生成报告的产物契约路径（报告产物内 assets/ 目录由技能产出时创建），读取上下文确认非技能自带依赖。保留 MISSING 信号 + 本裁定记录，不改审计器判定（其 interpretation 字段本就要求人工复核）"
+  }
+ ],
+ "guard_tests": "asset-manager/tests/family-merge-round.test.mjs 5 项守门（壳与分支溶解/资源随迁完整/全树零 plugin_root/断链修复后 audit-resources 无 MISSING/专家引用同步），红灯先行",
+ "regression": {
+  "root": "187/187（182 + 家族合并守门 5）",
+  "validate": "PASS 128 assets",
+  "conflicts_document_engineering": "structural 0 / semantic 1（pptx 上游原文已知保留项，全仓仍为 skill-creator 3 + pptx 1）",
+  "usability": "CONTENT_READY 110 / CONDITIONAL 5 / BLOCKED 13（4 Office 许可 + 9 MCP 待审，均不变）",
+  "routing": "探针复验：文档排版/专业写作/需求分析 命中且 selectable；生成Word文档 与主分支行为一致（docx 许可受限不选，非回归）；论文润色 NO_MATCH 为别名精确匹配的既有行为"
+ },
+ "repro": [
+  "node asset-manager/cli.mjs validate",
+  "node asset-manager/cli.mjs audit-resources（missing=2，均为已裁定产物契约路径）",
+  "npm test"
+ ],
+ "honesty": "许可审阅仍需逐项人工/法务（review-required 不因合并变为批准）；html-report 两处 MISSING 为裁定保留而非修复；Office 四项与 9 项 MCP 阻断不变；aliases 吸收是登记事实，不改变来源许可状态"
+}

@@ -52,44 +52,44 @@ disable-user-invocation: true
 **统一入口（推荐，workbuddy / local 通道一键装齐）**：
 
 ```bash
-bash <plugin_root>/scripts/wb/local/setup.sh
+bash <skill-dir>/scripts/setup.sh
 ```
 
 **单独准备本 Skill 的环境**：
 
 ```bash
-bash <plugin_root>/scripts/wb/local/setup-html-to-docx.sh
+bash <skill-dir>/scripts/setup.sh
 ```
 
-> 说明：环境安装脚本位于 plugin 根的 `scripts/wb/local/setup-html-to-docx.sh`（workbuddy 本地通道专属）。
+> 说明：环境安装脚本为本技能内置 `scripts/setup.sh`（family-merge 2026-11-26 从原插件共享目录迁入，原 setup-html-to-docx.sh）。
 
 脚本输出末尾会打印 `Python runner: <venv>/bin/python`，可直接 `export HTML_TO_DOCX_PY=<那个路径>` 供后续调用。
 
 **调用（首选：环境变量方式）**：
 
 ```bash
-bash <plugin_root>/scripts/wb/local/setup-html-to-docx.sh   # 幂等，已就绪则秒退
+bash <skill-dir>/scripts/setup.sh   # 幂等，已就绪则秒退
 export HTML_TO_DOCX_PY="${HTML_TO_DOCX_VENV:-$HOME/.venv-html-to-docx}/bin/python"
-cd <plugin_root>/skills/html-to-docx/scripts
+cd <skill-dir>/scripts
 "$HTML_TO_DOCX_PY" -m html_to_docx convert input.html -o output.docx [OPTIONS]
 ```
 
 **调用（备选：一行式，用于 subprocess）**：
 
 ```bash
-bash <plugin_root>/scripts/wb/local/setup-html-to-docx.sh \
+bash <skill-dir>/scripts/setup.sh \
   && "${HTML_TO_DOCX_VENV:-$HOME/.venv-html-to-docx}/bin/python" \
        -m html_to_docx convert input.html -o output.docx [OPTIONS]
 ```
 
 > **Agent 集成提示**：
 > - `setup-html-to-docx.sh` 是幂等的，可以每次调用前无脑跑一遍，已就绪时秒退。
-> - `cwd` 需要设为 `<plugin_root>/skills/html-to-docx/scripts`（`html_to_docx` 包在此），或用 `PYTHONPATH=<plugin_root>/skills/html-to-docx/scripts`。
+> - `cwd` 需要设为 `<skill-dir>/scripts`（`html_to_docx` 包在此），或用 `PYTHONPATH=<skill-dir>/scripts`。
 > - 需要把 venv 落到别处时，调用前 `export HTML_TO_DOCX_VENV=/自定义/路径` 即可。
-> - **禁止**在 `<plugin_root>/skills/html-to-docx/scripts/` 下自建 `.venv/`——那是过去踩过的坑（跨机器 shebang 失效、rm 被 safe-delete 拦）。
+> - **禁止**在 `<skill-dir>/scripts/` 下自建 `.venv/`——那是过去踩过的坑（跨机器 shebang 失效、rm 被 safe-delete 拦）。
 > - Plugin 部署态下，SessionStart hook 已经自动跑过一次安装脚本，agent 调用时通常无需再手动 bash。
 
-**依赖清单**：以 `<plugin_root>/skills/html-to-docx/scripts/requirements.txt` 为准，`setup-html-to-docx.sh` 用 `--only-binary=:all:` 强制装 wheel，规避 lxml 在无 libxml2/libxslt 环境下源码构建失败。
+**依赖清单**：以 `<skill-dir>/scripts/requirements.txt` 为准，`scripts/setup.sh` 用 `--only-binary=:all:` 强制装 wheel，规避 lxml 在无 libxml2/libxslt 环境下源码构建失败。
 
 **Python 版本要求**：Python 3.12（由 `setup-html-to-docx.sh` 通过 `uv` 自动安装并锁定）。
 
@@ -101,19 +101,19 @@ bash <plugin_root>/scripts/wb/local/setup-html-to-docx.sh \
 
 ```bash
 # 前置：确保环境就绪（幂等，可无脑跑）
-bash <plugin_root>/scripts/wb/local/setup-html-to-docx.sh
+bash <skill-dir>/scripts/setup.sh
 export HTML_TO_DOCX_PY="${HTML_TO_DOCX_VENV:-$HOME/.venv-html-to-docx}/bin/python"
 
 # 方式 1：cd 到 scripts 目录执行
-cd <plugin_root>/skills/html-to-docx/scripts
+cd <skill-dir>/scripts
 "$HTML_TO_DOCX_PY" -m html_to_docx convert input.html -o output.docx [OPTIONS]
 
 # 方式 2：用 PYTHONPATH
-PYTHONPATH=<plugin_root>/skills/html-to-docx/scripts "$HTML_TO_DOCX_PY" -m html_to_docx convert input.html -o output.docx [OPTIONS]
+PYTHONPATH=<skill-dir>/scripts "$HTML_TO_DOCX_PY" -m html_to_docx convert input.html -o output.docx [OPTIONS]
 ```
 
 **路径变量说明**：
-- `<plugin_root>` = plugin 根目录的绝对路径（即产物里的 `tencent-docx/` 所在位置）
+- `<skill-dir>` = 本技能目录（`skills/individual/document/html-to-docx/`）的绝对路径
 - `<workspace>` = 用户工作区目录（仅用于落盘产物路径，如 `<workspace>/output/<request_id>/output.docx`）
 
 > **Agent 集成提示**：在 subprocess 调用时，推荐使用 `cwd = path.join(pluginRoot, "skills/html-to-docx/scripts")` + `executable = $HTML_TO_DOCX_PY`，无需设置 PYTHONPATH。**不要**使用系统 `python` / `python3`——依赖装在托管 venv 里，系统解释器会 `ModuleNotFoundError`。
