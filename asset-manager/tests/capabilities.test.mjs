@@ -21,7 +21,7 @@ test('directory separates facets from paths and retains source restrictions',asy
  const dir=await listCapabilities(root);assert.equal(dir.classification_scope,'curated_subset');
  const ui=dir.routes.find(r=>r.id==='ui-design');assert.ok(ui.domains.includes('design'));assert.ok(ui.providers.find(p=>p.id==='frontend-design').path.includes('/document/'));
  const vendor=ui.providers.find(p=>p.id==='ardot-ui-design');assert.equal(vendor.usability,'CONTENT_READY','整合轮：去标识后 CONTENT_READY（许可仍 review-required，部署前需审阅）');assert.equal(vendor.blockers.length,0);assert.equal(vendor.source.kind,'workbuddy-installer','来源事实保留');
- const doc=dir.routes.find(r=>r.id==='word-document');assert.equal(doc.status,'UNAVAILABLE');assert.ok(doc.providers.some(p=>p.declared_restriction));
+ const doc=dir.routes.find(r=>r.id==='word-document');assert.ok(doc.providers.some(p=>p.declared_restriction),'docx 许可限制事实必须保留在路线登记中');assert.ok(doc.providers.some(p=>p.selectable_candidate),'映射补全轮：word-document 不再许可单点，存在无阻断替代 provider');
  assert.ok(dir.unmapped_asset_ids.length>0);assert.ok((await listCapabilities(root,{group:'office'})).routes.every(r=>r.group==='office'));
 });
 async function fixture(t){
