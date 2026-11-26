@@ -178,10 +178,6 @@ scoped表示限定任务范围，partial表示部分覆盖，none表示缺口。
   - 适用理由：按文档类型输出设计令牌。
   - 限制：按对应 SKILL.md 声明的适用范围与前置条件执行。
 
-- [brief-compose](<assets/brief-compose.toml>)（alternative）；[维护正文](<../skills/individual/document/brief-compose/SKILL.md>)。来源类型：workbuddy-installer；许可声明：review-required.
-  - 适用理由：短篇文档创作链。
-  - 限制：按对应 SKILL.md 声明的适用范围与前置条件执行。
-
 - [html-review](<assets/html-review.toml>)（alternative）；[维护正文](<../skills/individual/document/html-review/SKILL.md>)。来源类型：workbuddy-installer；许可声明：review-required.
   - 适用理由：HTML 质量门禁。
   - 限制：按对应 SKILL.md 声明的适用范围与前置条件执行。
@@ -366,6 +362,6 @@ scoped表示限定任务范围，partial表示部分覆盖，none表示缺口。
 
 ## 覆盖边界
 
-当前 20 条任务路线，映射 48 个不同Skill资产；82 项登记资产尚未进入此精选目录（含MCP/插件/规范）。不新增重复Skill，不改变资产ID、原始目录、Experts、许可或运行配置。
+当前 20 条任务路线，映射 47 个不同Skill资产；81 项登记资产尚未进入此精选目录（含MCP/插件/规范）。不新增重复Skill，不改变资产ID、原始目录、Experts、许可或运行配置。
 
 原Skill正文或有效版本变化需要重新审阅任务映射，不能盲目重算哈希。正文之外的脚本/参考材料仍需原资产完整性与使用前预检；本目录不是内容快照锁或自动部署许可。

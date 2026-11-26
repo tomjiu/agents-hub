@@ -208,7 +208,7 @@ python3 scripts/package_expert.py <path/to/expert-dir> [output-dir]
 ## 四、关键规则（铁律）
 
 1. **name 字段 kebab-case**：如 `my-expert`
-2. **agentName = MD 文件名**：如 `design-expert` → `agents/design-expert.md`
+2. **agentName = MD 文件名**：如 `my-expert` → `agents/my-expert.md`
 3. **agents 字段是路径数组**：如 `["./agents/my-expert.md"]`
 4. **tags 固定且只能 3 个、quickPrompts 固定 3 个**：新增前必须检查数量，超过 3 个必须提示用户替换或删除，第一条 quickPrompt = defaultInitPrompt
 5. **displayDescription 中文 40-50 字**

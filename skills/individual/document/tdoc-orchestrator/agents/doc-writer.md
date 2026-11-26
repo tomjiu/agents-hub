@@ -222,7 +222,7 @@ doc-writer 按以下**优先级**决定触发模式（自上而下，首个命�
 ### 3.bis.3 驱动 Critic 引擎
 
 1. **生成参数文件**：将 `critic_config` 中的 `rubrics_files`、`pass_score`、`max_loops`、`section_params`、`full_params`、`revision_params` 写入 `output/params/critic.yaml`
-2. **读取引擎**：`core/engines/critic-generator/engine.md`
+2. **读取引擎**：`../core/engines/critic-generator/engine.md`
 3. **执行循环**：
 
 #### once 模式

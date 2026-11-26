@@ -1,13 +1,6 @@
----
-name: brief-compose
-description: |
-  短篇文档创作（目标篇幅 <1000 字）：从零撰稿 → 生成 HTML → html-to-docx 转 .docx → present_files 预览。
-category: capability
-tags: [brief-compose, short-form, html-to-docx, docx]
-disable-user-invocation: true
----
+# brief-compose 分支（原独立技能，family-merge 2026-11-26 并入 tdoc-orchestrator）
 
-# brief-compose Skill
+> 本文件是 tdoc-orchestrator 的 P0 短篇分支，正文完整保留自原 brief-compose 技能。命中条件时以本文件为唯一执行依据。
 
 **何时走**：无已有文档 + 创作动词（写/起草/撰写/生成/重写）+ 模型判断目标篇幅 <1000 字。
 
@@ -23,7 +16,7 @@ disable-user-invocation: true
 - 「短篇 / 千字以内 / 简版」等表述
 - 体裁为简介 / 通知 / 备忘录 / 工作小结等典型短篇
 
-显式长篇（≥1000 字、万字、研报、论文等）→ 未命中本 skill，回到 `tdoc-orchestrator` SKILL.md 走常规编排。
+显式长篇（≥1000 字、万字、研报、论文等）→ 未命中本 skill，回到本技能主文件 SKILL.md 走常规编排（`../SKILL.md`）。
 ---
 
 ## 原则
@@ -42,7 +35,7 @@ disable-user-invocation: true
 ## 输出路径（`output_docx_path`）
 
 ```bash
-python3 <plugin_root>/scripts/wb/local/resolve_output_docx_path.py \
+python3 skills/individual/document/tdoc-orchestrator/scripts/resolve_output_docx_path.py \
   --workspace <workspace> \
   [--user-path "<路径>"] [--filename "<主题>.docx"]
 ```
@@ -121,16 +114,16 @@ python3 <plugin_root>/scripts/wb/local/resolve_output_docx_path.py \
 ## html-to-docx 转换
 
 ```bash
-bash <plugin_root>/scripts/wb/local/setup-html-to-docx.sh
+bash skills/individual/document/html-to-docx/scripts/setup.sh
 export HTML_TO_DOCX_PY="${HTML_TO_DOCX_VENV:-$HOME/.venv-html-to-docx}/bin/python"
-cd <plugin_root>/skills/html-to-docx/scripts
+cd skills/individual/document/html-to-docx/scripts
 "$HTML_TO_DOCX_PY" -m html_to_docx convert \
   "<html绝对路径>" \
   -o "<output_docx_path>" \
   --page-size A4
 ```
 
-- `<plugin_root>` = 本 plugin 根目录（`tencent-docx/`）
+- 上述路径为仓库根锚定（统一技能体系布局；转换器运行时目录为其技能内 `scripts/`）
 - **禁止**使用系统 `python` / `python3`；依赖在托管 venv 内
 - 成功 stdout：`{"success": true, "docx_path": "...", "warnings": []}`
 - 失败 stderr：含 `error` 与可选 `markdown_fallback`
@@ -141,7 +134,7 @@ cd <plugin_root>/skills/html-to-docx/scripts
 | `--orientation` | `portrait` | `portrait` / `landscape` |
 | `--margin-top/bottom/left/right` | 2.54 / 2.54 / 3.17 / 3.17 cm | 页边距 |
 
-私有化 / 无外网环境、脚本首跑失败 → 见 `<plugin_root>/skills/html-to-docx/SKILL.md` 镜像配置；否则提示用户手动另存。
+私有化 / 无外网环境、脚本首跑失败 → 见 `skills/individual/document/html-to-docx/SKILL.md` 镜像配置；否则提示用户手动另存。
 
 ---
 
@@ -178,4 +171,4 @@ cd <plugin_root>/skills/html-to-docx/scripts
 | 其他创作请求且 body 无可渲染正文 | 重新生成 HTML，禁止交付空 docx |
 | html-to-docx 失败 | 返回源 HTML 路径 + `markdown_fallback`（若有），提示手动另存 |
 | 用户事后要改内容/样式 | 属**下一轮请求**，转 `tencent-docs-routing` |
-| 用户事后要全文重新美化 | 未命中本 skill，回到 `tdoc-orchestrator` SKILL.md 走 `beautify_only` |
+| 用户事后要全文重新美化 | 未命中本 skill，回到本技能主文件 SKILL.md（`../SKILL.md`）走 `beautify_only` |

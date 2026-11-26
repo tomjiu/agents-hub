@@ -1,5 +1,5 @@
 {
- "sha256": "4eadab880ff7c234ff12995fc949d7d02dfdab337a181feb91b69f1cf031cbf3",
+ "sha256": "35fdb987a3716d264a03c9046d702401677be28fe1dd6b77aeb3509169bf463c",
  "files": [
   {
    "path": ".codebuddy-plugin/plugin.json",
@@ -8,11 +8,11 @@
   },
   {
    "path": "SKILL.md",
-   "bytes": 19933,
-   "sha256": "b8794d1d12bc46a416f393e4bc7f8ddc44d78beaa0fe4a8c330b3a90061a4198"
+   "bytes": 19996,
+   "sha256": "b39b638aa2c28890b030743949782044748b36b53b1852f17eb84d93cfe1590f"
   }
  ],
  "former_id": "workbuddy.tencent-docs-routing",
  "integrated": "2026-11-25",
- "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/ | family-merge 2026-11-26: cross-skill references re-anchored to unified repo-root layout; tdoc-orchestrator absorbed tencent-docx entry + brief-compose branch (aliases registered)."
 }

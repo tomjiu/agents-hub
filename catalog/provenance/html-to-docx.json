@@ -1,10 +1,10 @@
 {
- "sha256": "274d6b70a34f8d8a55297fb48bd0a505c1fc19c149700e6cd346bacff4ca7be9",
+ "sha256": "7fbefb872f9ffc5fa170c602377b6f2f2d088b0b59f87e7d66779f5e3aa10a73",
  "files": [
   {
    "path": "SKILL.md",
-   "bytes": 14712,
-   "sha256": "3a0001bf341c107284804555e01887ce8fda5102275453fd1c26eea4961493b5"
+   "bytes": 14471,
+   "sha256": "49a993331f0834d4eb3a7122fe5b8345be2f0633fa78edc207ad3118c58447d3"
   },
   {
    "path": "scripts/html_to_docx/__init__.py",
@@ -160,6 +160,11 @@
    "path": "scripts/requirements.txt",
    "bytes": 148,
    "sha256": "5fe8b7e1c2edebcd94edb33b847b50d13c04620e544d2dbf2c87a0e78dc9c05f"
+  },
+  {
+   "path": "scripts/setup.sh",
+   "bytes": 5865,
+   "sha256": "880c4f11a748af35c4773e28c2bfa62ce122dbdb64fa2cc8e2f97f9c3037169c"
   },
   {
    "path": "scripts/tests/__init__.py",
@@ -364,5 +369,5 @@
  ],
  "former_id": "workbuddy.tencent-docx.skills.html-to-docx",
  "integrated": "2026-11-25",
- "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+ "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/ | family-merge 2026-11-26: cross-skill references re-anchored to unified repo-root layout; tdoc-orchestrator absorbed tencent-docx entry + brief-compose branch (aliases registered)."
 }

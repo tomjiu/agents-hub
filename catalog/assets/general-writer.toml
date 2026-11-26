@@ -19,8 +19,8 @@ provenance = "skills/collections/vendors/workbuddy/README.md"
 [version]
 upstream = "5.4.2"
 commit = ""
-local = "integrated-2026-11-25"
-sha256 = "1242e7c652fa8571d5252aa65ce558fdc96c57c82b870a10515b372635a0bb1f"
+local = "family-merge-2026-11-26"
+sha256 = "7ef43c655fd35b33c238f4013d207228a15590725e0e6e4912167c6979879076"
 local_modified = "unknown"
 enabled = false
 
