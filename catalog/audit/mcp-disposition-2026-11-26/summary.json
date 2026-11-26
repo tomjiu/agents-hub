@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "at": "2026-11-26",
+  "task": "issue #4 MCP 生死判定轮：9 项 BLOCKED MCP 逐项判定（用户指示：继续做）",
+  "trigger": "映射补全轮后剩余 BLOCKED 13 = 4 Office 许可（法务挂账，本轮不动）+ 9 MCP 待审。逐项审查发现：多数登记为 2026-11-18 迁移导入的原 Windows 环境快照（E:\\Code 路径、cmd /c、node_repl.exe、C:\\Users\\yezi6），部分依赖未随仓捆绑的外部安装；registry.toml 中 playwright 的 cmd /c 使 POSIX 侧将 /c 判为绝对路径（build-entry 阻断）、@latest 浮动（unlocked-upstream）",
+  "verdicts": {
+    "retired_4": {
+      "mcp.brp": "死登记：adapter 未捆绑（external-install-required）、command=python 无 args（launch 不完整）、原环境机器专用路径；legacy 原件保留",
+      "mcp.codex": "死登记：外部二进制 codex-mcp-server 未捆绑，OpenCode 调 Codex 的开发工具不属于技能能力体系；legacy 原件保留",
+      "mcp.node-repl": "死登记：原 Codex 运行时平台托管二进制（node_repl.exe 路径在客户端配置）、launch 不完整、仓内无内容；legacy 原件保留",
+      "mcp.zen-browser": "死登记：第三方 npx 包装 zen-mcp@latest 浮动未钉、上游身份未验证、opencode 专用、浏览器车道与 playwright+firefox-devtools+browser-use 冗余；legacy 原件保留"
+    },
+    "fixed_2": {
+      "mcp.playwright": "cmd /c npx @latest（Windows 残留+浮动）→ npx -y @playwright/mcp@0.0.86（跨平台钉版，Apache-2.0）；--help 本机启动实测 exit 0；clients +dsh（browser-automation 路线运行时）；登记迁至 mcp/servers/playwright/（source: npm, version 0.0.86）；status=pinned-upstream",
+      "mcp.firefox-devtools": "npm install + tsup 构建成功，dist/index.js 随仓提交（项目级 .gitignore 例外，仿 memory-net pinned vendor 先例；tree() 跳过 dist 故基线哈希不变）；node dist/index.js --version 实测可执行（报告 0.7.1；package.json 0.9.5，与上游对照 20 改+12 本地新增见 firefox-upstream-comparison.json）；clients +dsh；status=local-modified-built"
+    },
+    "reviewed_2": {
+      "mcp.keenable": "匿名 HTTP 端点审阅通过：无凭据 POST initialize 握手成功（serverInfo keenable-mcp-server 0.2.1 \"Keenable Web Search\"，protocolVersion 2025-03-26）；GET 405 证实存活；env_names=[] 匿名免费层；clients +dsh（无 Key 前提下 g06 搜索主线的匿名外部引擎，与 search-core 互补）；登记迁至 mcp/servers/keenable/；status=reviewed-anonymous",
+      "mcp.tavily-hikari": "端点审阅通过：存活、401 鉴权强制与登记一致、URL 凭据无关 HTTPS；http+TAVILY_HIKARI_TOKEN 的 auth-mapping 策略阻断保留（凭据转发需先审阅适配器，治理要求非技术故障）；登记迁至 mcp/servers/tavily-hikari/；status=reviewed-credential-required"
+    },
+    "kept_1": {
+      "mcp.zai-bridge": "维持 build-required：本环境无 Go 工具链，不伪造已构建；源码树完整（go.mod/cmd/zai-bridge/main.go/internal）；ZAI_TOKEN 凭据适配阻断如实保留"
+    },
+    "untouched": "mcp.search-core（CONDITIONAL，g06 搜索主线自有车道）与 4 项 Office 许可阻断不动"
+  },
+  "evidence": [
+    "keenable 握手：POST https://api.keenable.ai/mcp initialize（无凭据）→ result.serverInfo keenable-mcp-server 0.2.1（2026-11-26 实测）",
+    "tavily 存活：GET https://tavily.ivanli.cc/mcp → 401（鉴权强制）",
+    "playwright 启动：npx -y @playwright/mcp@latest --help exit 0；npm view version 0.0.86 license Apache-2.0",
+    "firefox 构建：npm run build（tsup）→ dist/index.js 1.17MB ESM；node dist/index.js --version → 0.7.1 exit 0",
+    "Go 工具链：本机无 go（zai-bridge 维持 build-required 的依据）"
+  ],
+  "before": {
+    "assets": 128,
+    "mcp_servers": 10,
+    "usability_dsh": "CONTENT_READY 110 / CONDITIONAL 5 / BLOCKED 13（9 项 MCP 全 BLOCKED）"
+  },
+  "after": {
+    "assets": 124,
+    "mcp_servers": 6,
+    "usability_dsh": "CONTENT_READY 110 / CONDITIONAL 8 / BLOCKED 6",
+    "mcp_dsh_detail": "firefox-devtools/playwright/keenable/search-core CONDITIONAL 零阻断（dsh 可选）；tavily-hikari BLOCKED(host-mismatch+auth-mapping，凭据适配待审)；zai-bridge BLOCKED(auth-mapping)"
+  },
+  "integrity_notes": {
+    "originals_preserved": "4 项退役登记的 legacy 原件（README）完整保留于 catalog/audit/legacy/mcp/servers/{brp,codex,node_repl,zen-browser}/，git 历史可溯；G0-5 对原件的验证记录不回改",
+    "locks_unchanged": "catalog/locks/mcp.lock.toml 为历史基线记录（先例：PR #29 撤登记未动锁，Historical locks/provenance remain unchanged）",
+    "g0_5_accounting": "G0-5 验证身份资产 60→53（退役 4 + 迁移重定义 3）；证据文件 60 项保持为历史闭环记录；测试断言随判定轮演进并注明原因",
+    "package_lock_reverted": "firefox 构建期间 npm 11 对 package-lock.json 的 530 行平台专属可选依赖条目删除（格式差异非实质变化）已还原，不引入新基线漂移；mcp.firefox-devtools 的 local edits 警告为导入期既有",
+    "license_honesty": "playwright Apache-2.0（npm view 证实）；firefox MIT OR Apache-2.0（上游声明+本地修改树对照审计）；keenable/tavily 端点许可未知，license 维持 review-required；4 项 Office 许可阻断不变"
+  },
+  "guard_tests": "asset-manager/tests/mcp-round.test.mjs 7 项守门（退役完整性/playwright 钉版跨平台/firefox 产物随仓可部署/keenable 匿名零阻断/tavily 单一诚实阻断/zai 源码完整/总量 124 与 blocked 6），红灯先行（7/7 红确认后实施）",
+  "test_evolution": "usability.test.mjs 资产数 128→124；upstream-verification.test.mjs G0-5 计数 60→53（均附判定轮注释）；CAPABILITIES.md 重渲染（目录规模变化）",
+  "regression": {
+    "root": "200/200（193 + MCP 守门 7）",
+    "validate": "PASS 124 assets",
+    "preflight": "mcp.keenable,mcp.playwright,mcp.firefox-devtools 组合 CONDITIONAL（dsh）"
+  },
+  "repro": [
+    "node asset-manager/cli.mjs validate",
+    "node asset-manager/cli.mjs audit-usability",
+    "node asset-manager/cli.mjs preflight mcp.keenable,mcp.playwright,mcp.firefox-devtools",
+    "npm test"
+  ],
+  "honesty": "构建/启动/握手均为本机实测并留痕；keenable 匿名可用是端点行为事实，不构成服务条款许可批准（license review-required 保留）；tavily/zai-bridge 凭据适配与 4 项 Office 许可为治理挂账，本轮不越权解除； firefox dist 随仓提交使其在新 checkout 可启动，但不等于宿主运行验收（Firefox/Marionette 运行时依赖见登记 notes）；退役判定基于登记事实与能力需求（能力已由统一体系路线覆盖），原件与证据全部保留"
+}

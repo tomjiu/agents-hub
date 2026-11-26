@@ -18,6 +18,8 @@ sources/
 # Build outputs except pinned Console vendor artifacts
 **/dist/
 !plugins/memory-net/console/vendor/memory-net/dist/
+!mcp/servers/firefox-devtools-mcp/dist/
 !plugins/memory-net/console/vendor/memory-net/dist/**
+!mcp/servers/firefox-devtools-mcp/dist/**
 searchcore
 searchcore.exe
