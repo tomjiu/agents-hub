@@ -1,6 +1,6 @@
 id = "mcp.tavily-hikari"
 kind = "mcp"
-path = "catalog/audit/legacy/mcp/servers/tavily-hikari"
+path = "mcp/servers/tavily-hikari"
 registry_id = "tavily-hikari"
 
 [import]
@@ -9,20 +9,16 @@ provenance = "catalog/audit/migration-2026-11.json"
 commit_role = "local-import-baseline-not-upstream"
 
 [source]
-upstream_identity_status = "verified-upstream-match"
-location_role = "maintenance-or-service-location-not-proof-of-origin"
 kind = "http"
 url = "https://tavily.ivanli.cc/mcp"
 version = "unknown"
 license = "review-required"
-commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-upstream_commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-upstream_evidence = "catalog/audit/skills-g0-5-upstream-verification.json"
+review = "2026-11-26 端点存活+401 鉴权证实；凭据适配器待审（auth-mapping 保留）；见 mcp/servers/tavily-hikari/README.md"
 
 [version]
 upstream = "unknown"
-commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-local = "imported-2026-11-18"
-sha256 = "be81242d7172cb6ca134ddd8d2e24f8a3c524b7a480b5ac857773e86a90e500b"
-local_modified = "unknown"
+commit = ""
+local = "relocated-2026-11-26"
+sha256 = "6e2219a8e6a53e36199c6839cd4a350b59e5b43e0782f7c1551d0432342a232b"
+local_modified = true
 enabled = false

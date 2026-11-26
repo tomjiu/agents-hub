@@ -14,10 +14,13 @@ const SHA=/^[0-9a-f]{40}$/;
 async function readEvidence(){return JSON.parse(await fs.readFile(path.join(root,EVIDENCE),'utf8'));}
 async function realAssets(){const assets=await loadCatalog(root);return [...assets.values()].filter(a=>a.source?.upstream_identity_status?.startsWith('verified-upstream'));}
 
-test('G0-5: all 60 previously unverified assets now carry verified upstream identity with real commits',async()=>{
+test('G0-5: all previously unverified assets now carry verified upstream identity with real commits',async()=>{
   const evidence=await readEvidence();
   const assets=await realAssets();
-  assert.equal(assets.length,60,'expected the 60 G0-5 assets to be verified');
+  // MCP 判定轮 2026-11-26：60 项 G0-5 验证资产中，4 项死登记退役（mcp.brp/codex/node-repl/zen-browser），
+  // 3 项迁至活登记文档且源记录改为钉版/端点审阅（mcp.playwright/keenable/tavily-hikari）；
+  // 其 G0-5 验证的 legacy 原件完整保留于 catalog/audit/legacy/mcp/servers/，证据文件为历史闭环记录不回改。
+  assert.equal(assets.length,53,'expected 60 G0-5 assets minus 4 retired and 3 relocated (2026-11-26)');
   const verifiedBase=assets.filter(a=>a.source.upstream_identity_status==='verified-upstream-base').map(a=>a.id).sort();
   assert.deepEqual(verifiedBase,['mcp.search-core','memory-net'],'only locally-developed assets may keep base-status');
   for(const a of assets){

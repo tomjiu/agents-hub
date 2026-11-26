@@ -1,6 +1,6 @@
 id = "mcp.playwright"
 kind = "mcp"
-path = "catalog/audit/legacy/mcp/servers/playwright"
+path = "mcp/servers/playwright"
 registry_id = "playwright"
 
 [import]
@@ -9,20 +9,16 @@ provenance = "catalog/audit/migration-2026-11.json"
 commit_role = "local-import-baseline-not-upstream"
 
 [source]
-upstream_identity_status = "verified-upstream-match"
-location_role = "maintenance-or-service-location-not-proof-of-origin"
-kind = "local"
-url = "https://github.com/tomjiu/agents-hub"
-version = "unknown"
-license = "review-required"
-commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-upstream_commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-upstream_evidence = "catalog/audit/skills-g0-5-upstream-verification.json"
+kind = "npm"
+url = "https://registry.npmjs.org/@playwright/mcp"
+version = "0.0.86"
+license = "Apache-2.0"
+review = "2026-11-26 钉版审阅：npx 启动实测、Apache-2.0、跨平台命令；见 mcp/servers/playwright/README.md"
 
 [version]
-upstream = "unknown"
-commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-local = "imported-2026-11-18"
-sha256 = "2b45639610b310120a3b97eccf3e72c9edeacbedb7f31f3b94cd3773cdb36f27"
-local_modified = "unknown"
+upstream = "0.0.86"
+commit = ""
+local = "relocated-2026-11-26"
+sha256 = "495e08cd6cdc0fe1bb9da079c474358f942f9948d2430299e556d89860c3142c"
+local_modified = true
 enabled = false

@@ -1,6 +1,6 @@
 id = "mcp.keenable"
 kind = "mcp"
-path = "catalog/audit/legacy/mcp/servers/keenable"
+path = "mcp/servers/keenable"
 registry_id = "keenable"
 
 [import]
@@ -9,20 +9,16 @@ provenance = "catalog/audit/migration-2026-11.json"
 commit_role = "local-import-baseline-not-upstream"
 
 [source]
-upstream_identity_status = "verified-upstream-match"
-location_role = "maintenance-or-service-location-not-proof-of-origin"
 kind = "http"
 url = "https://api.keenable.ai/mcp"
-version = "unknown"
+version = "0.2.1"
 license = "review-required"
-commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-upstream_commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-upstream_evidence = "catalog/audit/skills-g0-5-upstream-verification.json"
+review = "2026-11-26 匿名 MCP initialize 握手实测（serverInfo keenable-mcp-server 0.2.1）；见 mcp/servers/keenable/README.md"
 
 [version]
-upstream = "unknown"
-commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-local = "imported-2026-11-18"
-sha256 = "09a968f7b576cb397449fee34a3e5f8e550dcc5f117cacc41c73a92c0282d997"
-local_modified = "unknown"
+upstream = "0.2.1"
+commit = ""
+local = "relocated-2026-11-26"
+sha256 = "bd3d6d1b7ea2a86ec5ae2b6898bf235fc61e99da5d582836e9fe4b02ccbbdd83"
+local_modified = true
 enabled = false

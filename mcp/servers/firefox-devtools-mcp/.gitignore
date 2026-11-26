@@ -175,3 +175,8 @@ docker-compose.override.yml
 # Test snapshots
 snapshot-*.txt
 temp/
+
+# agents-hub: ship the built adapter so fresh checkouts can launch the MCP
+# (registry entry runs node dist/index.js; precedent: memory-net pinned vendor dist)
+!dist/
+!dist/**

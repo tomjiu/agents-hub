@@ -4,10 +4,10 @@ schema = 1
 id = "keenable"
 transport = "http"
 enabled = false
-clients = [ "codex", "opencode" ]
+clients = [ "dsh", "codex", "opencode" ]
 env_names = []
-status = "review-required"
-notes = ""
+status = "reviewed-anonymous"
+notes = "2026-11-26 审阅：匿名 MCP initialize 握手实测通过（keenable-mcp-server 0.2.1，免费层无凭据）；登记文档 mcp/servers/keenable/README.md"
 url = "https://api.keenable.ai/mcp"
 
 [[servers]]
@@ -16,73 +16,32 @@ transport = "http"
 enabled = false
 clients = [ "codex", "opencode" ]
 env_names = [ "TAVILY_HIKARI_TOKEN" ]
-status = "review-required"
-notes = ""
+status = "reviewed-credential-required"
+notes = "2026-11-26 审阅：端点存活、401 鉴权强制与登记一致；http+凭据组合的 auth-mapping 策略阻断保留（凭据适配器待审）；登记文档 mcp/servers/tavily-hikari/README.md"
 url = "https://tavily.ivanli.cc/mcp"
 
 [[servers]]
 id = "playwright"
 transport = "stdio"
 enabled = false
-clients = [ "codex", "opencode" ]
+clients = [ "dsh", "codex", "opencode" ]
 env_names = []
-status = "unlocked-upstream"
-notes = ""
-command = "cmd"
-args = [ "/c", "npx", "-y", "@playwright/mcp@latest" ]
+status = "pinned-upstream"
+notes = "2026-11-26 审阅：钉版 @playwright/mcp@0.0.86（Apache-2.0），跨平台 npx 直启（原 cmd /c 为 Windows 残留），--help 启动实测通过；登记文档 mcp/servers/playwright/README.md"
+command = "npx"
+args = [ "-y", "@playwright/mcp@0.0.86" ]
 
 [[servers]]
 id = "firefox-devtools"
 transport = "stdio"
 enabled = false
-clients = [ "codex", "opencode" ]
+clients = [ "dsh", "codex", "opencode" ]
 env_names = []
-status = "local-modified-build-required"
-notes = "Compared with Mozilla 0.9.5 commit b0f4495336b36b875cee29480150e660088c3e1a: 20 changed and 12 local-only files; preserve local implementation. See catalog/audit/firefox-upstream-comparison.json."
+status = "local-modified-built"
+notes = "2026-11-26 构建完成并随仓提交 dist（tsup 产物，node dist/index.js --version 实测可执行，报告 0.7.1；package.json 0.9.5 与上游对照见 catalog/audit/firefox-upstream-comparison.json：基于 Mozilla 0.9.5 commit b0f4495 本地修改 20 文件+本地新增 12 文件，保留本地实现）"
 command = "node"
 args = [ "mcp/servers/firefox-devtools-mcp/dist/index.js", "--connectExisting", "--marionettePort", "2828" ]
 local_candidate = "mcp/servers/firefox-devtools-mcp"
-
-[[servers]]
-id = "zen-browser"
-transport = "stdio"
-enabled = false
-clients = [ "opencode" ]
-env_names = []
-status = "unlocked-upstream"
-notes = ""
-command = "npx"
-args = [ "-y", "zen-mcp@latest" ]
-
-[[servers]]
-id = "codex"
-transport = "stdio"
-enabled = false
-clients = [ "opencode" ]
-env_names = []
-status = "review-required"
-notes = ""
-command = "codex-mcp-server"
-args = []
-
-[[servers]]
-id = "node-repl"
-transport = "stdio"
-enabled = false
-clients = [ "codex", "opencode" ]
-env_names = []
-status = "review-required"
-notes = "path set in client config (Codex runtime)"
-
-[[servers]]
-id = "brp"
-transport = "stdio"
-enabled = false
-clients = [ "codex", "opencode" ]
-env_names = [ "BRP_WS_ADDR" ]
-status = "external-install-required"
-notes = "BRP adapter is not bundled; configure an explicit local executable path after installing extension and bridge."
-command = "python"
 
 [[servers]]
 id = "zai-bridge"

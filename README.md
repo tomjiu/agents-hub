@@ -81,7 +81,7 @@ node asset-manager/cli.mjs audit-usability --client dsh
 | [skills](skills/README.md) | individual 统一技能体系（工程/文档/安全/研究/设计/多媒体/业务/产品）、collections/archive 去重原件及 asset-management 工作流，唯一维护源 |
 | [experts](experts/README.md) | 组合配方，引用稳定 ID，不复制 Skill 内容 |
 | [asset-manager](asset-manager/README.md) | 来源检查、校验下载、三方差异、独立暂存、审核记录、显式启用、回滚和部署视图 |
-| [mcp 注册表](mcp/registry.toml) | 服务唯一运行配置；源码在 servers 中，保留 Search-core TS/Go 与 Zai-bridge |
+| [mcp 注册表](mcp/registry.toml) | 服务唯一运行配置；servers 中为 Search-core TS/Go、Zai-bridge、firefox-devtools-mcp（本地修改树+随仓构建产物）源码与 playwright/keenable/tavily-hikari 登记文档；2026-11-26 判定轮后共 6 个存活服务 |
 | [Memory-net](plugins/memory-net/README.md) | 完整 CLI、DSH Adapter、Console 与固定 vendor 产物 |
 | [agents-md](agents-md/README.md) | 共用规范、项目模板、可选片段、来源研究与候选拼接 |
 | [research/search-core](research/search-core/README.md) | Search-core 原有研究证据与工作记录；不是自动加载内容 |
