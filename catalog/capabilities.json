@@ -158,7 +158,7 @@
    ],
    "coverage": "scoped",
    "limitations": [
-    "许可声明限制；只有显式许可复核与运行审核后才考虑采用。"
+    "原生 docx 技能许可受限待复核；HTML 转换链与本地编辑通道作为替代，各自限制见 provider 条目。"
    ],
    "providers": [
     {
@@ -169,6 +169,24 @@
       "许可声明限制；只有显式许可复核与运行审核后才考虑采用。"
      ],
      "reviewed_skill_sha256": "1c4df72061111588437a86cd1551b8183c131048efb8861cab659804d5bdcbd4"
+    },
+    {
+     "id": "html-to-docx",
+     "fit": "alternative",
+     "reason": "HTML 中间格式转 docx 的转换生成链（自持 venv setup）。",
+     "limitations": [
+      "以 HTML 为中间产物，非 OOXML 直写范式；复杂排版能力受转换链限制。"
+     ],
+     "reviewed_skill_sha256": "49a993331f0834d4eb3a7122fe5b8345be2f0633fa78edc207ad3118c58447d3"
+    },
+    {
+     "id": "tencent-local-office-edit",
+     "fit": "alternative",
+     "reason": "本地 Office/WPS 文件实时读写编辑通道（doc 品类）。",
+     "limitations": [
+      "依赖本地 editor_sdk 进程（edsdk.py）；新建仅内置空白模板；宏格式可开不改。"
+     ],
+     "reviewed_skill_sha256": "787615017dfad0826898c385622f8448572846aca7d6b8b60b70726e631f72e5"
     }
    ]
   },
@@ -190,7 +208,7 @@
    ],
    "coverage": "scoped",
    "limitations": [
-    "PPTX制作参考不等于可默认部署；许可与渲染环境仍受限。"
+    "原生 pptx 技能许可受限待复核，采用前需显式许可复核；tencent-pptx 替代链可用。"
    ],
    "providers": [
     {
@@ -201,6 +219,15 @@
       "PPTX制作参考不等于可默认部署；许可与渲染环境仍受限。"
      ],
      "reviewed_skill_sha256": "5d91c30e63ef72cd1ff10446702401f9ebb3f32dd7b264f50959a95548a225bf"
+    },
+    {
+     "id": "tencent-pptx",
+     "fit": "alternative",
+     "reason": "从零或基于参考材料生成完整 PPTX（含风格预览与需求澄清流程）。",
+     "limitations": [
+      "生成后的编辑走 tencent-local-office-edit，不回退 JSX 源文件修改。"
+     ],
+     "reviewed_skill_sha256": "fba4814ab464decb5f3ff9cc4fc20e321ba365283596897d5c701d2ecd377cff"
     }
    ]
   },
@@ -221,7 +248,7 @@
    ],
    "coverage": "scoped",
    "limitations": [
-    "只覆盖以表格文件为主要产物，非通用数据库/金融结论保证。"
+    "只覆盖以表格文件为主要产物，非通用数据库/金融结论保证。原生 xlsx 技能许可受限待复核，替代链见各 provider 限制。"
    ],
    "providers": [
     {
@@ -232,6 +259,25 @@
       "只覆盖以表格文件为主要产物，非通用数据库/金融结论保证。"
      ],
      "reviewed_skill_sha256": "7de127f835149f9c755fdf70d2ce4320e78a720dacf9f82495165de63b52732d"
+    },
+    {
+     "id": "excel-generation",
+     "fit": "alternative",
+     "reason": "openpyxl 直写从零生成 xlsx 工作簿（含公式 recalc 零错误校验）。",
+     "limitations": [
+      "适用于无源文件的从零生成场景；本地附件仅支持 pdf/docx/pptx 作内容参考。",
+      "依赖本地 Python openpyxl 环境。"
+     ],
+     "reviewed_skill_sha256": "512ff51924ffb1c93bd70adf80f33508dab416cf39bbd021440e2b4ddc952c8a"
+    },
+    {
+     "id": "excel-handler",
+     "fit": "alternative",
+     "reason": "表格读写/查询/分析/公式/图表/透视等全操作（sheetagent 通道）。",
+     "limitations": [
+      "依赖宿主提供 sheetagent 子代理/MCP 通道；不可用时回退 openpyxl 生成链。"
+     ],
+     "reviewed_skill_sha256": "987c0c97e1eb69d0e06d2492fa3e255789aa7e2480debdc4d7ece3948b5e5b97"
     }
    ]
   },
@@ -411,6 +457,15 @@
       "原入口含Codex路径与npx工具，DSH需显式工具/路径适配；存在不代表已安装。"
      ],
      "reviewed_skill_sha256": "c52cc95125b720cdc3c9829b0294c2752d4ae9b85a5282aa153da8bba929af87"
+    },
+    {
+     "id": "browser-use",
+     "fit": "alternative",
+     "reason": "浏览器自动化操作指引（浏览/访问 URL/抓取/表单/多步操作）。",
+     "limitations": [
+      "依赖宿主浏览器自动化工具链；不可用于未授权站点。"
+     ],
+     "reviewed_skill_sha256": "1999fc07515a1e65de73c17f1a24632cd51ea29baffb3f6e1a871868cd805f81"
     }
    ]
   },
@@ -443,6 +498,33 @@
       "词法候选不是事实/最新版本认证；工具与网络能力必须实际验证。"
      ],
      "reviewed_skill_sha256": "32c1ba7745cd03f7b23dfdfbcd75d6902e8a69f2f16abf9f3febc76fb71a9a38"
+    },
+    {
+     "id": "research-guide",
+     "fit": "supporting",
+     "reason": "研究与分析场景主入口方法论（搜索/查证/对比/研报写作引导）。",
+     "limitations": [
+      "方法论引导技能；具体检索引擎按场景与凭据选择。"
+     ],
+     "reviewed_skill_sha256": "5272f7823edf69ad55c91a350baaf37e18a78527255dc21554f3167fbc093fae"
+    },
+    {
+     "id": "web-search-hikari",
+     "fit": "alternative",
+     "reason": "Tavily Hikari 池网页搜索/抽取/爬取（tvly-hikari CLI / tavily_hikari MCP）。",
+     "limitations": [
+      "依赖 TAVILY_HIKARI 凭据；无 Key 前提下优先匿名可用引擎。"
+     ],
+     "reviewed_skill_sha256": "c9ac6b91b1ace721cf67ebd1455ac0998768171aee2a76b46a6470ab5342deba"
+    },
+    {
+     "id": "exa-search",
+     "fit": "alternative",
+     "reason": "Exa AI 原生检索（研究/代码向邻近页发现）。",
+     "limitations": [
+      "依赖 EXA_API_KEY；无 Key 时不可用。"
+     ],
+     "reviewed_skill_sha256": "2daea7114620757c786de936231d9279f478caa8e9b4ab2f9b81ea73e33d33f1"
     }
    ]
   },
@@ -810,6 +892,15 @@
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
      "reviewed_skill_sha256": "13d5fc29af28cc573f2ea7b7eee996c15bd63651d912897f5a88d33055f04b61"
+    },
+    {
+     "id": "doc-writing-guide",
+     "fit": "supporting",
+     "reason": "文档写作主技能（PRD/MVP 规格/特性规格/技术提案/研究报告向）。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "9fda02c3c2a21b1fe715561dbd5f8a83b85dbff581ad7c3d83c94d011598c872"
     }
    ]
   },
@@ -896,6 +987,15 @@
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
      "reviewed_skill_sha256": "9ba033cbf0f89c48050d6175011c0693de4c2a54153f2cbccc5ab69aecc4700f"
+    },
+    {
+     "id": "theme-factory",
+     "fit": "alternative",
+     "reason": "成品主题化样式工具（10 预设主题：颜色/字体，应用于幻灯/文档/报告/HTML）。",
+     "limitations": [
+      "对已有成品应用主题，不生成内容本身。"
+     ],
+     "reviewed_skill_sha256": "7c765e6626bf61eca30224ceeb0da51ac003c7c2f1c1743ace9b3baa305ea632"
     }
    ]
   },
@@ -929,6 +1029,386 @@
       "数据源需另行接入。"
      ],
      "reviewed_skill_sha256": "a0441f732c75c1e6db49a21e3a0f840e261172cdb2721c64d8c7bc04bb59c41e"
+    }
+   ]
+  },
+  {
+   "id": "code-testing",
+   "title": "代码测试（TDD）",
+   "group": "engineering",
+   "domains": [
+    "engineering"
+   ],
+   "stages": [
+    "test"
+   ],
+   "aliases": [
+    "写测试",
+    "单元测试",
+    "测试驱动开发",
+    "TDD",
+    "先写测试",
+    "编写测试用例"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "覆盖测试先行方法论；具体测试框架与断言库按技能正文指引选择。"
+   ],
+   "providers": [
+    {
+     "id": "test-driven-development",
+     "fit": "primary",
+     "reason": "测试先行/红绿重构方法论主技能。",
+     "limitations": [
+      "实现任何功能或修复前先写测试；按正文流程执行。"
+     ],
+     "reviewed_skill_sha256": "4f090e919b7310192864f1d046910c53fa7ca353f5cc2b8d07717c7a897f0183"
+    }
+   ]
+  },
+  {
+   "id": "code-review",
+   "title": "代码审查",
+   "group": "engineering",
+   "domains": [
+    "engineering"
+   ],
+   "stages": [
+    "accept"
+   ],
+   "aliases": [
+    "代码审查",
+    "代码评审",
+    "审查代码",
+    "review 代码",
+    "处理评审意见"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "审查结论辅助判断，不替代人工合并责任。"
+   ],
+   "providers": [
+    {
+     "id": "requesting-code-review",
+     "fit": "primary",
+     "reason": "完成任务/大特性/合并前发起评审。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "52e9621c4d8a1c12c7ab779117eab8bfeaed3bbdfe3dfccf8e7c66dfb0eed888"
+    },
+    {
+     "id": "receiving-code-review",
+     "fit": "alternative",
+     "reason": "接收评审意见后的处理流程。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "bda6f19ebd6d4ec043e448c8d233de8308f76b72230de2297b306bc49b8a6e93"
+    }
+   ]
+  },
+  {
+   "id": "debugging",
+   "title": "调试排错",
+   "group": "engineering",
+   "domains": [
+    "engineering"
+   ],
+   "stages": [
+    "execute"
+   ],
+   "aliases": [
+    "调试",
+    "排错",
+    "定位bug",
+    "系统化调试",
+    "错误排查",
+    "排查故障",
+    "debug"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "按现象-假设-验证循环收敛；不保证一次定位到根因。"
+   ],
+   "providers": [
+    {
+     "id": "systematic-debugging",
+     "fit": "primary",
+     "reason": "系统化调试方法论（假设驱动收敛）。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "530855dfa2b10d5b9f92ac170fe41c5f8fbc4918957a564855b50a896ca625a2"
+    },
+    {
+     "id": "debugging-and-error-recovery",
+     "fit": "alternative",
+     "reason": "错误恢复与故障排查流程。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "a1887eb6a6b2cdb8fd003df3c55ccabeada23cd37bf2eeeff9874a7e2e0eb0de"
+    }
+   ]
+  },
+  {
+   "id": "device-automation",
+   "title": "桌面/电脑操控",
+   "group": "engineering",
+   "domains": [
+    "engineering"
+   ],
+   "stages": [
+    "execute"
+   ],
+   "aliases": [
+    "电脑操控",
+    "计算机操控",
+    "computer use",
+    "操控本地应用",
+    "桌面自动化",
+    "操作本机应用",
+    "操控电脑",
+    "电脑操作"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "依赖宿主提供对应 Computer Use 工具通道；不得用于绕过应用安全边界或未授权操作。"
+   ],
+   "providers": [
+    {
+     "id": "computer-use",
+     "fit": "primary",
+     "reason": "本地应用 UI 读取与操作（点击/键入/滚动/拖拽/设值）。",
+     "limitations": [
+      "依赖宿主 Computer Use 通道；截图与坐标操作按正文约束执行。"
+     ],
+     "reviewed_skill_sha256": "659e407bc1ca9a73cd96db987524cb56cb98f12c97a7d4bee9278dd84c97a7c4"
+    },
+    {
+     "id": "computer-use-windows",
+     "fit": "alternative",
+     "reason": "Windows 桌面环境专用操控通道。",
+     "limitations": [
+      "仅 Windows 宿主可用。"
+     ],
+     "reviewed_skill_sha256": "1a757f89b66ae565688d8b7fbeaae805c366e0376b5d4e3cf6b6d10b43dc1002"
+    }
+   ]
+  },
+  {
+   "id": "web-publishing",
+   "title": "发布上线",
+   "group": "engineering",
+   "domains": [
+    "engineering"
+   ],
+   "stages": [
+    "accept"
+   ],
+   "aliases": [
+    "发布应用",
+    "部署上线",
+    "生成分享链接",
+    "在线发布",
+    "发布网站",
+    "上线分享链接",
+    "取消发布",
+    "发布上线",
+    "分享链接"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "依赖宿主内置 sites 部署工具；产物须可作为单端口 HTTP 服务运行。"
+   ],
+   "providers": [
+    {
+     "id": "site-publish",
+     "fit": "primary",
+     "reason": "将本地项目发布为在线链接（静态站点/PDF/Node/Python/Go 单端口服务）。",
+     "limitations": [
+      "依赖 workbuddy_sites_deploy 工具；下线同一通道。"
+     ],
+     "reviewed_skill_sha256": "d1224551954280216fe41bbc0ce7fddbf230dfdbe3267d4cb8e6f66a5c0e824f"
+    }
+   ]
+  },
+  {
+   "id": "security-audit",
+   "title": "安全加固与审计",
+   "group": "security",
+   "domains": [
+    "security"
+   ],
+   "stages": [
+    "research",
+    "execute"
+   ],
+   "aliases": [
+    "安全加固",
+    "安全审计",
+    "安全最佳实践",
+    "安全检查",
+    "漏洞防护",
+    "安全工作流",
+    "代码安全",
+    "安全归属"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "仅限授权范围内使用；结论不构成正式安全认证或合规证明。"
+   ],
+   "providers": [
+    {
+     "id": "security-and-hardening",
+     "fit": "primary",
+     "reason": "输入处理/认证/存储/三方集成等攻击面加固。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "e3932b0ce169f4051055652e9616095f00f305ef5117b8e9e063989f70c67335"
+    },
+    {
+     "id": "security-best-practices",
+     "fit": "alternative",
+     "reason": "安全最佳实践清单。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "7a889544c0ae67982a918a4b28569cc93f7426ae39306a0cb786603445714162"
+    },
+    {
+     "id": "security-workflow",
+     "fit": "alternative",
+     "reason": "安全工作流。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "d81d85cc16fb3a3f1c7d37476b3b80748293ed8a5b032cb3c8c6c64af29683c8"
+    },
+    {
+     "id": "security-ownership-map",
+     "fit": "alternative",
+     "reason": "安全归属映射。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "7ba0f95722256d03eb0bfbde4520ffff12546dec12d166c50ed2ecf60a2ca199"
+    },
+    {
+     "id": "offensive-methodology",
+     "fit": "alternative",
+     "reason": "攻击视角方法论（授权红队场景）。",
+     "limitations": [
+      "仅在已确认授权范围内使用。"
+     ],
+     "reviewed_skill_sha256": "8e9f70587bde79ac8781e05390822fc7f1c5b4c8e89c70864704f778aa825f10"
+    },
+    {
+     "id": "authorized-analysis-scope",
+     "fit": "supporting",
+     "reason": "授权分析边界确认（用前先核）。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "30b2dbeb7d5a7b7afaf3fed87da955a275d5bd4b56f9396c5b489aa3df6e98fa"
+    }
+   ]
+  },
+  {
+   "id": "reverse-analysis",
+   "title": "逆向与取证分析",
+   "group": "security",
+   "domains": [
+    "security"
+   ],
+   "stages": [
+    "research"
+   ],
+   "aliases": [
+    "逆向分析",
+    "逆向工程",
+    "固件分析",
+    "取证",
+    "应急响应",
+    "DFIR"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "仅限授权样本与合法取得材料；产出用于防御目的。"
+   ],
+   "providers": [
+    {
+     "id": "reverse-engineering-workflow",
+     "fit": "primary",
+     "reason": "逆向工程工作流。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "9f8f7116616184a1e84f61586be0d04d18e301bfe721cf48e6cff27a387223c0"
+    },
+    {
+     "id": "firmware-analysis",
+     "fit": "alternative",
+     "reason": "固件分析专项。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "3ffbf566fd7f6df225d14ae2b7483dee201855501a9171958d17c9b8d3923a67"
+    },
+    {
+     "id": "dfir-workflow",
+     "fit": "alternative",
+     "reason": "应急响应/数字取证工作流。",
+     "limitations": [
+      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
+     ],
+     "reviewed_skill_sha256": "23b7d84d775d05f75d056557d27d0aae86025612c63fd3558725db4782026e07"
+    }
+   ]
+  },
+  {
+   "id": "online-docs",
+   "title": "在线文档（腾讯文档）",
+   "group": "office",
+   "domains": [
+    "document"
+   ],
+   "stages": [
+    "execute"
+   ],
+   "aliases": [
+    "在线文档",
+    "腾讯文档",
+    "云文档",
+    "docs.qq.com",
+    "企业文档",
+    "在线表格",
+    "在线幻灯片"
+   ],
+   "coverage": "scoped",
+   "limitations": [
+    "个人版与企业版账号互斥，按登录身份选择对应技能；需宿主提供腾讯文档 MCP 通道。"
+   ],
+   "providers": [
+    {
+     "id": "tencent-docs",
+     "fit": "primary",
+     "reason": "个人版腾讯文档（docs.qq.com）创建/编辑/管理。",
+     "limitations": [
+      "仅个人 QQ/微信登录账号；企业版身份会返回 identity_mismatch。"
+     ],
+     "reviewed_skill_sha256": "a306930a8b7b86a6e86cf5eb23d48e1951c6f4ff9a7088ce6ac44f5bad162c36"
+    },
+    {
+     "id": "tencent-saas-docs",
+     "fit": "alternative",
+     "reason": "企业版腾讯文档（saas.docs.qq.com，SaaS/OneID）。",
+     "limitations": [
+      "仅企业版账号可用。"
+     ],
+     "reviewed_skill_sha256": "c5ca3c79b59f273f22b74a9e1261694b4f0620e638cbba43b00b9c3eb4259fad"
     }
    ]
   }

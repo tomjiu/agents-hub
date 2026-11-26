@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "at": "2026-11-26",
+  "task": "issue #4 映射补全轮：能力矩阵（阶段×领域）缺口对照与闭合（用户指示：有没有需要补充的技能仓库缺口，继续做）",
+  "trigger": "能力矩阵对照发现：PR #29/#30 后 47 个技能映射入 20 条任务路线，而 67 个 CONTENT_READY 技能完全未进入精选目录——六成就绪能力对任务路由不可见；且 word/pptx/xlsx 三条生成路线单点依赖许可受限技能（docx/pptx/xlsx 均 license 阻断，路线状态 UNAVAILABLE）",
+  "matrix_findings": {
+    "stage_domain_gaps": [
+      "test×engineering：代码测试/TDD 无路线（webapp-testing 只覆盖 Web UI 测试）",
+      "accept×engineering：代码审查无路线（quality-acceptance 为通用验收）",
+      "execute×engineering：调试排错无路线",
+      "execute×engineering：桌面/电脑操控无路线（browser-automation 只覆盖浏览器）",
+      "accept×engineering：发布上线/分享链接无路线",
+      "research/execute×security：安全加固/审计/逆向取证无路线（threat-model 仅威胁建模）",
+      "execute×document：在线文档（腾讯文档个人版/企业版）无路线",
+      "execute×document：word/pptx/xlsx 生成单点且许可受限（UNAVAILABLE）"
+    ],
+    "capability_pool": "67 个 CONTENT_READY 未映射技能为现成能力池，无需新建技能即可闭合大部分缺口"
+  },
+  "before": {
+    "routes": 20,
+    "mapped_unique_skills": 47,
+    "ready_unmapped": 67,
+    "office_routes_unavailable": ["word-document", "pptx-work", "xlsx-work"]
+  },
+  "after": {
+    "routes": 28,
+    "mapped_unique_skills": 76,
+    "ready_unmapped": 38,
+    "office_routes_unavailable": [],
+    "usability_unchanged": "CONTENT_READY 110 / CONDITIONAL 5 / BLOCKED 13（许可与 MCP 阻断事实不变）"
+  },
+  "dispositions": {
+    "new_routes_8": {
+      "code-testing": ["test-driven-development"],
+      "code-review": ["requesting-code-review", "receiving-code-review"],
+      "debugging": ["systematic-debugging", "debugging-and-error-recovery"],
+      "device-automation": ["computer-use", "computer-use-windows"],
+      "web-publishing": ["site-publish"],
+      "security-audit": ["security-and-hardening", "security-best-practices", "security-workflow", "security-ownership-map", "offensive-methodology", "authorized-analysis-scope"],
+      "reverse-analysis": ["reverse-engineering-workflow", "firmware-analysis", "dfir-workflow"],
+      "online-docs": ["tencent-docs", "tencent-saas-docs"]
+    },
+    "extended_routes_7": {
+      "xlsx-work": "+excel-generation(openpyxl 直写生成), +excel-handler(sheetagent 通道, 依赖注明)",
+      "pptx-work": "+tencent-pptx(从零/基于材料生成)",
+      "word-document": "+html-to-docx(HTML 转换链), +tencent-local-office-edit(本地编辑通道)；路线限制条款同步改写（许可事实保留在 provider 级）",
+      "information-research": "+research-guide(方法论 supporting), +web-search-hikari, +exa-search(凭据依赖注明)",
+      "browser-automation": "+browser-use",
+      "professional-writing": "+doc-writing-guide(PRD/规格/提案向 supporting)",
+      "document-typesetting": "+theme-factory(成品主题化)"
+    },
+    "newly_mapped_count": 29,
+    "mapping_discipline": "全部 30 项 provider 登记（含跨路线 html-to-docx）附 reviewed_skill_sha256 逐个实测计算；G3 纪律——映射理由与限制逐项人工撰写，不盲目重算"
+  },
+  "remaining_unmapped_38": {
+    "categorization": {
+      "平台/产品域窄技能(12)": ["digital-avatar-creator", "online-library", "trae-doctor", "trae-feedback", "trae-product-knowledge", "weixinpay-pay", "weixinpay-register", "weixinpay-feedback", "geo-map-compliance-guard", "recommend-connectors", "recommend-experts", "expert-manager"],
+      "语言性能与专项开发(5)": ["go-performance", "rust-performance", "ts-performance", "performance-optimization", "godot-dev"],
+      "研究工具链底层细节(8)": ["keenable-cli", "source-index", "tavily-hikari-cli", "tavily-hikari-search", "tavily-hikari-extract", "tavily-hikari-research", "tavily-hikari-best-practices", "repository-skills"],
+      "工程流程次级技能(8)": ["finishing-a-development-branch", "using-git-worktrees", "source-driven-development", "browser-use-external", "automation-workflow", "code-mode-orchestrator", "mcp-builder", "marketplace-skill-installer"],
+      "元技能/管理与索引(5)": ["asset-management", "skill-creator", "using-superpowers", "skill-search", "tencent-docs-routing"]
+    },
+    "rationale": "窄域工具、流程次级环节、底层引擎细节与元技能暂不建路线：或由已映射主技能编排触达（tencent-docs-routing 由 tdoc-orchestrator 编排、tavily 细节由 web-search-hikari 覆盖），或任务语义尚无稳定中文用户用语；经 search-assets 库存检索可达。后续按需增补，不视为本轮缺口闭合失败"
+  },
+  "guard_tests": "asset-manager/tests/mapping-round.test.mjs 6 项守门（8 新路线全 CURRENT 且可选/Office 三路线不再许可单点/映射数≥76/8 条口语探针命中/既有路线扩容不丢旧 provider/CAPABILITIES.md 同步），红灯先行",
+  "test_evolution": "capabilities.test.mjs「word-document 必须 UNAVAILABLE」断言更新为「受限事实保留 + 存在无阻断替代」——旧断言固化的是许可单点状态，本轮治理决策即为消除该单点；守门意图（来源限制事实保留）不变",
+  "regression": {
+    "root": "193/193（187 + 映射守门 6）",
+    "validate": "PASS 128 assets",
+    "old_probes": "需求分析/办公验收/UI设计/自动化测试/浏览器自动化/文档排版/专业写作 全部保持命中；生成Word文档 由 UNAVAILABLE 变 CANDIDATES（能力改善非回归）",
+    "new_probes": "写单元测试→code-testing；调试定位bug→debugging；代码审查→code-review；安全加固→security-audit；逆向分析固件→reverse-analysis；发布上线分享链接→web-publishing；腾讯文档在线文档→online-docs；操控电脑本地应用→device-automation",
+    "conflicts": "document-engineering structural 0 / semantic 1（pptx 上游已知保留项，全仓 skill-creator 3 + pptx 1 不变）"
+  },
+  "repro": [
+    "node asset-manager/cli.mjs validate",
+    "node asset-manager/cli.mjs find-capability \"帮我写单元测试\"",
+    "node asset-manager/cli.mjs capabilities",
+    "npm test"
+  ],
+  "honesty": "映射是登记事实与任务路由可达性，不是运行验收；docx/pptx/xlsx/pdf 四项与 9 项 MCP 阻断不变，许可审阅仍需逐项人工/法务；excel-handler/browser-use/computer-use/site-publish 等替代 provider 的宿主工具依赖已在 limitations 注明，宿主缺对应通道时不可用；38 项剩余未映射为治理决策（窄域/次级/元技能），不是能力缺失被隐瞒"
+}
