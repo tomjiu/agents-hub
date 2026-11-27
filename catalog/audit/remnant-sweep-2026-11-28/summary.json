@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "at": "2026-11-28",
+  "task": "issue #4 第七轮深查：残留与漂移修复轮（R7 = F8/F9/F12）",
+  "trigger": "六轮全扫（PR #36）后用户指示继续探查可做项；第七轮深查发现 R6 漏网残留、文档计数漂移与早期基线漂移",
+  "rounds": {
+    "R7_remnant_and_drift_fix": {
+      "F8_source_index_remnants": {
+        "action": "三处 R6 漏网残留引用重指 skill-search 单入口",
+        "fixed": [
+          "skills/individual/research/reverse-engineering-workflow/SKILL.md 步骤1（'source-index → canonical tool URL'）",
+          "skills/individual/engineering/godot-dev/SKILL.md Related 区（'source-index for URLs'）",
+          "skills/README.md 双入口旧表述（'source-index查来源索引，skill-search查本地技能'）收敛为单入口+吸收声明"
+        ]
+      },
+      "F9_stale_count": {
+        "action": "README.md '137项库存' 旧计数移除",
+        "fix": "改为计数无关表述'登记资产不能全部同时安装'（防再漂移，先例 R2 skill-search 计数修复）"
+      },
+      "F12_skills_readme_drift": {
+        "action": "skills/README.md 三处漂移修复",
+        "counts": "'当前123个：individual 51、厂商71' → '当前110个：individual 109、asset-management 1'（与 skills-status 同源）",
+        "removed": ["'10个原厂商name不符合通用客户端命名规范'（厂商车道已退役失效）", "'docx/pdf/pptx/xlsx/skill-creator有同名提供方'（当前登记无同名 client name 对）", "'独立 docx 和 trae.docx' 失效例子"],
+        "agents_md": "'例如docx与trae.docx' 失效例子 → 如实声明'当前登记无同名对'；同名出现时用稳定ID选择"
+      },
+      "F14_baseline_drift_discovery": {
+        "finding": "validate 'Local edits since catalog baseline' 18 项：15 个技能 SKILL.md 自早期目录建立提交（2f8519e/9ef53f7/b0e549a 等）后内容漂移、catalog version.sha256 从未重钉；3 项（mcp.firefox-devtools/mcp.search-core/memory-net）为构建产物环境噪声（树哈希含 node_modules）",
+        "this_round_fixed": ["reverse-engineering-workflow", "godot-dev"],
+        "remaining_13": ["asset-management", "dfir-workflow", "executing-plans", "go-performance", "performance-optimization", "repository-skills", "requesting-code-review", "security-and-hardening", "security-ownership-map", "skill-creator", "using-superpowers", "writing-plans"],
+        "note": "capabilities.json reviewed_skill_sha256 与当前正文全量一致（0 漂移），审阅层健康；漂移仅 catalog version 层"
+      }
+    }
+  },
+  "before": {
+    "validate_drift_warnings": 18,
+    "skills_readme_claims": "123 个（individual 51/厂商 71）",
+    "guard_tests": "asset-manager/tests/remnant-fixes.test.mjs 9 红 1 绿（红灯先行）"
+  },
+  "after": {
+    "validate_drift_warnings": 16,
+    "skills_readme_claims": "110 个（individual 109/asset-management 1，与 skills-status 同源自同步守门）",
+    "guard_tests": "10/10 绿"
+  },
+  "repin": {
+    "reverse_engineering_workflow": {"version.local": "remnant-sweep-2026-11-28", "version.sha256": "f240c0d2bff7c9fea0e1b452e119e650b98d806e7861a8a3405328025382d05d", "provenance": "SKILL.md 2305B b0f7a5058164…", "capabilities.reviewed_skill_sha256": "b0f7a5058164…（reverse-analysis 路线）"},
+    "godot_dev": {"version.local": "remnant-sweep-2026-11-28", "version.sha256": "4be0d6c8022fb5341d6fea3a2400f30d90dfacf13467fb0a7f5b7b851b6923bb", "provenance": "SKILL.md 1766B e9eec06959a4…", "capabilities": "无路线归属，无需重钉"},
+    "capabilities_md": "经 renderCapabilityDirectory 重渲染（diff 为空，摘要不进渲染面）"
+  },
+  "regression": {
+    "npm_test": "238/238（228 基线 + 10 守门）",
+    "validate": "PASS 117（漂移警告 18→16）",
+    "audit_usability": "117 = 103/8/6（不变：本轮无溶解，117 保持）",
+    "skills_status": "110 total / 107 registered / 0 invalid / 0 unregistered"
+  },
+  "repro": {
+    "gatekeeping": "node --test asset-manager/tests/remnant-fixes.test.mjs",
+    "full": "npm test && npm run validate && node asset-manager/cli.mjs audit-usability --client dsh"
+  },
+  "honesty": "两技能正文改动均重钉 toml version.sha256 + provenance + capabilities digest（先例 R1）；余 13 项早期漂移为 F14 遗留待后续轮处理，3 项构建产物漂移为环境性（构建后 tree 含 node_modules），不越权消除；locks 历史基线不回改",
+  "next": "R8 镜像对仲裁补强（browser-use 双子互指+TRAE 原名清除 / computer-use 确认策略唯一源化 / performance 通用版语言路由）；R9 基线重钉清扫（F14 余 13 项）"
+}

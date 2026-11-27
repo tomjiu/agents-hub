@@ -38,7 +38,7 @@ Primary single skill file often at:
 
 ## Related
 
-- `source-index` for URLs
+- `skill-search`（来源索引同入口）for URLs
 - `web-search-hikari` / Context7 if docs offline mirror missing
 
 Portability: resolve upstream URLs from catalog/sources.toml at the agents-hub root. Optional mirrors are not bundled or assumed installed; review versions and licenses before enabling.
