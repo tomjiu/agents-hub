@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Use when encountering any bug, test failure, build error, or unexpected behavior — the single systematic debugging entry for this repo: root cause before fixes, triage checklist, bisection, and recovery guards. Absorbs the former debugging-and-error-recovery skill (2026-11-28).
+description: Use when encountering any bug, test failure, build error, or unexpected behavior — the single systematic debugging entry for this repo (root cause before fixes, triage checklist, bisection, recovery guards). Absorbs the former debugging-and-error-recovery skill (2026-11-28).
 ---
 
 # Systematic Debugging
