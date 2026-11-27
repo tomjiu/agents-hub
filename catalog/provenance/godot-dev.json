@@ -1,11 +1,11 @@
 {
-  "sha256": "e329072361aef5180399fddeef52576a86864bdf3969c1fa64fd5c74abef0b9a",
+  "sha256": "4be0d6c8022fb5341d6fea3a2400f30d90dfacf13467fb0a7f5b7b851b6923bb",
   "files": [
     {
       "path": "SKILL.md",
-      "bytes": 1570,
-      "sha256": "b1e0f1bd20f1fcd65a45b4542bed57687726230f9249a61f69f87cf4977bb221"
+      "bytes": 1766,
+      "sha256": "e9eec06959a46e8d7ee4b00807e71491ed16e8fdcdf53f73b58e4594e06c8e90"
     }
   ],
-  "bytes": 1570
+  "bytes": 1766
 }

@@ -1337,7 +1337,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "9f8f7116616184a1e84f61586be0d04d18e301bfe721cf48e6cff27a387223c0"
+     "reviewed_skill_sha256": "b0f7a50581644318aa720c331caede31883f6d25a6fa372a44991cd35f129edf"
     },
     {
      "id": "firmware-analysis",

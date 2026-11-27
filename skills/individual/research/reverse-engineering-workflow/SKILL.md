@@ -9,7 +9,7 @@ description: Use for reverse engineering, malware analysis, Android APK static a
 
 Large “awesome” lists and official orgs often **omit** niche RE skills. Community packs fill gaps but quality varies. Always:
 
-1. `source-index` → canonical tool URL
+1. `skill-search`（来源索引同入口）→ canonical tool URL
 2. Use official tools (Ghidra/Frida/JADX) via terminal
 3. Load community skill packs only when they match the platform
 

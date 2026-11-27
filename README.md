@@ -72,7 +72,7 @@ node asset-manager/cli.mjs preflight skill-search,mcp.search-core,memory-net --c
 node asset-manager/cli.mjs audit-usability --client dsh
 ~~~
 
-索引返回障碍与下一步。preflight只读检查重名、声明依赖/冲突、宿主/配置/许可；BLOCKED非零、不自动启用。137项库存不能全部同时安装，CONTENT_READY只指内容可读。详见 [使用审核](asset-manager/USABILITY.md)。
+索引返回障碍与下一步。preflight只读检查重名、声明依赖/冲突、宿主/配置/许可；BLOCKED非零、不自动启用。登记资产不能全部同时安装，CONTENT_READY只指内容可读。详见 [使用审核](asset-manager/USABILITY.md)。
 
 ## 目录职责
 
