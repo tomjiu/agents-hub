@@ -1,9 +1,15 @@
 ---
 name: html-deck
-description: Create stunning, animation-rich HTML slide decks from scratch. Outputs a self-contained HTML file that opens in any browser, agent-friendly, visually impressive and pixel-perfect across all platforms. Use when the user says "演示文稿", "presentation", "slides", or "deck" WITHOUT explicitly mentioning "PPT" or "ppt" — if the user says "PPT"/"ppt", route to the `pptx` skill instead. Covers building a brand-new presentation from a topic, outline, document, or Markdown — i.e. no existing .pptx file is involved. The deliverable is always HTML.
+description: Create stunning, animation-rich HTML slide decks from scratch. Outputs a self-contained HTML file that opens in any browser, agent-friendly, visually impressive and pixel-perfect across all platforms. Use when the user says "演示文稿", "presentation", "slides", or "deck" WITHOUT explicitly mentioning "PPT" or "ppt" — if the user says "PPT"/"ppt", route to a .pptx-capable skill instead. Covers building a brand-new presentation from a topic, outline, document, or Markdown — i.e. no existing .pptx file is involved. The deliverable is always HTML.
 ---
 
 ## Workflow — 5 steps
+
+> **PPT routing note (consolidation-sweep 2026-11-28):** when the user explicitly says
+> "PPT"/"ppt" and needs a real `.pptx` file, the Anthropic `pptx` skill is license-restricted
+> (BLOCKED for deployment in this repo until reviewed) — use the usable alternative
+> `tencent-pptx` (full .pptx generation from topic/outline/materials) instead. This skill
+> remains the entry for HTML decks only (the deliverable is always HTML).
 
 **Do not start writing slides until you complete steps 1-3.**
 

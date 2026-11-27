@@ -715,7 +715,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "9741ca9c9fe67a066313be641c27c068d9e16e937247d80483b9f5d2eac27b2e"
+     "reviewed_skill_sha256": "eb4eaddb341c244aac6247fd6cfd3ad2a554ad10b000bb3dcf432aff23bef750"
     },
     {
      "id": "html-report",
@@ -900,7 +900,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "9fda02c3c2a21b1fe715561dbd5f8a83b85dbff581ad7c3d83c94d011598c872"
+     "reviewed_skill_sha256": "9f95b0eb57e8500306c1323e798d3bc339da90ec48dc15a63217dbdf03a8071d"
     }
    ]
   },

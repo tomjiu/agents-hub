@@ -10,9 +10,9 @@ upstream_identity_status = "self-maintained"
 
 [version]
 upstream = "self-maintained"
-local = "1.0.0"
+local = "consolidation-sweep-2026-11-28"
 commit = ""
-sha256 = "57d0713e58117a8809c1b3122df9613b19f1cc7f503f7c0fe5d36cad2d4db625"
+sha256 = "76ebfcf8aacd6cf2bd2d18c23102cedd0d2ca8f8f069d88aa51f7ad57d644413"
 enabled = false
 
 [discovery]

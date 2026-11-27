@@ -20,8 +20,8 @@ snapshot = "2026-09-05"
 [version]
 upstream = "0.0.1"
 commit = ""
-local = "integrated-2026-11-25"
-sha256 = "ced25179a44ca2b58e5324ab095804096979b268e649425b97e4f0d6ec1597e6"
+local = "consolidation-sweep-2026-11-28"
+sha256 = "7d69d49f0506ccd976c86ece7d6e4c127ac5b71154121779311bd743331d2c96"
 local_modified = "unknown"
 enabled = false
 

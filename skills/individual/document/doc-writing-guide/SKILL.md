@@ -72,12 +72,12 @@ Examples:
 **Default artifact rule for report-type tasks** (research reports, whitepapers, PRDs, proposals, competitive analyses, feasibility studies, technical documents, and any structured written deliverable):
 
 > **Default → `html-report` skill.** Unless the user **explicitly** states that the final deliverable must be a `.docx` or `.pdf` file, route the artifact production to the `html-report` skill (which produces a self-contained HTML report). Keywords that trigger format-specific routing:
-> - `.docx` / Word / DOCX → route to `docx` skill
-> - `.pdf` / PDF → route to `pdf` skill
+> - `.docx` / Word / DOCX → the Anthropic `docx` skill is license-restricted (BLOCKED for deployment in this repo until reviewed); use the usable creation chain `tdoc-orchestrator` (compose → typeset → HTML→DOCX) or the local editing channel `tencent-local-office-edit` instead
+> - `.pdf` / PDF → the Anthropic `pdf` skill is license-restricted (BLOCKED for deployment in this repo until reviewed) and no reviewed local PDF chain exists yet — state this limitation honestly and agree on an alternative deliverable format with the user
 >
 > Vague requests like "write a report", "draft a PRD", "do a research report" **without** mentioning a specific file format → always use the `html-report` skill as the artifact format.
 
-When the output format **is** explicitly specified (PDF, DOCX, Lark doc, Markdown, webpage), adapt formatting conventions accordingly and delegate format-specific rendering to the appropriate sub-Skill or tool Skill (e.g., `pdf`, `docx`, `pptx`).
+When the output format **is** explicitly specified, adapt formatting conventions accordingly and delegate format-specific rendering to the appropriate usable skill: DOCX → `tdoc-orchestrator` / `tencent-local-office-edit`; PPTX → `tencent-pptx`; HTML reports/decks → `html-report` / `html-deck`. The Anthropic Office skills (`pdf`, `docx`, `pptx`, `xlsx`) are license-restricted (BLOCKED for deployment in this repo until reviewed) — do not default to them.
 
 ***
 

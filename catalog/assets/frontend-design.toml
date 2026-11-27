@@ -1,6 +1,6 @@
 id = "frontend-design"
 kind = "skills"
-path = "skills/individual/document/frontend-design"
+path = "skills/individual/design/frontend-design"
 
 [import]
 baseline_commit = "4f1911081477b49a6610e52537bea1057f216530"
@@ -23,7 +23,7 @@ upstream_evidence = "catalog/audit/skills-g0-5-upstream-verification.json"
 [version]
 upstream = "unknown"
 commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-local = "imported-2026-11-18"
+local = "consolidation-sweep-2026-11-28"
 sha256 = "990ba922e877c88e04e6b6746e5af20b07149fda18855a74a69c05483bf2db18"
 local_modified = "unknown"
 enabled = false

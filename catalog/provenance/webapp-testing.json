@@ -1,5 +1,5 @@
 {
-  "sha256": "c1a752df5ca2de0508aef56a997121fa0a835ab2dc4c576c0997627980e3e8cf",
+  "sha256": "86f3736e1bbd8f33a3b68a5b093377aa9b0050ebf630fd7cc46f48c6b42ffb04",
   "files": [
     {
       "path": "LICENSE.txt",
@@ -8,8 +8,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 4008,
-      "sha256": "8bc27790f6e6dfc2bfa6692326d4518baacf6a31dcc646d963c729adad2f7e34"
+      "bytes": 5760,
+      "sha256": "e9a472c8ed7d67328e527d5cfa508a96f383669ecab204f7749f74ca114590fa"
     },
     {
       "path": "examples/console_logging.py",
@@ -28,9 +28,9 @@
     },
     {
       "path": "scripts/with_server.py",
-      "bytes": 3798,
-      "sha256": "529b5f10f6ecf2e6234747be6d6601be7ef9011ee29a3eee0879e7823f608238"
+      "bytes": 11356,
+      "sha256": "67fefe8307b0dd8942efc5c1ed0c140e0ae6c5668227154b37568d85a02872cf"
     }
   ],
-  "bytes": 22900
+  "bytes": 32210
 }
