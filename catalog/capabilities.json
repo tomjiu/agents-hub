@@ -1135,20 +1135,11 @@
     {
      "id": "systematic-debugging",
      "fit": "primary",
-     "reason": "系统化调试方法论（假设驱动收敛）。",
+     "reason": "唯一系统化调试入口（根因先行/分诊/bisect/防复发守卫；吸收原 debugging-and-error-recovery）。",
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "530855dfa2b10d5b9f92ac170fe41c5f8fbc4918957a564855b50a896ca625a2"
-    },
-    {
-     "id": "debugging-and-error-recovery",
-     "fit": "alternative",
-     "reason": "错误恢复与故障排查流程。",
-     "limitations": [
-      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
-     ],
-     "reviewed_skill_sha256": "a1887eb6a6b2cdb8fd003df3c55ccabeada23cd37bf2eeeff9874a7e2e0eb0de"
+     "reviewed_skill_sha256": "b42edc085d0ee4c6b38edc5e16884b5520556b3e96ac35eb1c1268370f242dfc"
     }
    ]
   },

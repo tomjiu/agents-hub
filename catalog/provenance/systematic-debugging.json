@@ -1,5 +1,5 @@
 {
-  "sha256": "74cd8ddd839ef982a44a785860eb333fed880c1385c7ca379ce9a3d6e50dd41f",
+  "sha256": "4323786cfac83e1858f4c9f25c001b5dc0c1a76fc3efc9dc77bd62cc59ef8bd9",
   "files": [
     {
       "path": "CREATION-LOG.md",
@@ -8,8 +8,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 10180,
-      "sha256": "530855dfa2b10d5b9f92ac170fe41c5f8fbc4918957a564855b50a896ca625a2"
+      "bytes": 19206,
+      "sha256": "b42edc085d0ee4c6b38edc5e16884b5520556b3e96ac35eb1c1268370f242dfc"
     },
     {
       "path": "condition-based-waiting-example.ts",
@@ -57,5 +57,5 @@
       "sha256": "69ed6a5a59dac92d58d284519991a46b90978bc40a229776dac0ffa3a6123bfe"
     }
   ],
-  "bytes": 42006
+  "bytes": 51032
 }

@@ -21,7 +21,11 @@ upstream_evidence = "catalog/audit/skills-g0-5-upstream-verification.json"
 [version]
 upstream = "unknown"
 commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-local = "imported-2026-11-18"
-sha256 = "74cd8ddd839ef982a44a785860eb333fed880c1385c7ca379ce9a3d6e50dd41f"
+local = "consolidation-sweep-2026-11-28"
+sha256 = "4323786cfac83e1858f4c9f25c001b5dc0c1a76fc3efc9dc77bd62cc59ef8bd9"
 local_modified = "unknown"
 enabled = false
+
+[discovery]
+description = "唯一系统化调试入口：根因先行、四阶段流程、分诊清单、git bisect、不可复现分支处理、防复发回归守卫、错误输出当不可信数据；2026-11-28 吸收原 debugging-and-error-recovery。"
+aliases = [ "debugging-and-error-recovery", "错误恢复", "故障排查" ]
