@@ -20,13 +20,34 @@
       "F12_skills_readme_drift": {
         "action": "skills/README.md 三处漂移修复",
         "counts": "'当前123个：individual 51、厂商71' → '当前110个：individual 109、asset-management 1'（与 skills-status 同源）",
-        "removed": ["'10个原厂商name不符合通用客户端命名规范'（厂商车道已退役失效）", "'docx/pdf/pptx/xlsx/skill-creator有同名提供方'（当前登记无同名 client name 对）", "'独立 docx 和 trae.docx' 失效例子"],
+        "removed": [
+          "'10个原厂商name不符合通用客户端命名规范'（厂商车道已退役失效）",
+          "'docx/pdf/pptx/xlsx/skill-creator有同名提供方'（当前登记无同名 client name 对）",
+          "'独立 docx 和 trae.docx' 失效例子"
+        ],
         "agents_md": "'例如docx与trae.docx' 失效例子 → 如实声明'当前登记无同名对'；同名出现时用稳定ID选择"
       },
       "F14_baseline_drift_discovery": {
         "finding": "validate 'Local edits since catalog baseline' 18 项：15 个技能 SKILL.md 自早期目录建立提交（2f8519e/9ef53f7/b0e549a 等）后内容漂移、catalog version.sha256 从未重钉；3 项（mcp.firefox-devtools/mcp.search-core/memory-net）为构建产物环境噪声（树哈希含 node_modules）",
-        "this_round_fixed": ["reverse-engineering-workflow", "godot-dev"],
-        "remaining_13": ["asset-management", "dfir-workflow", "executing-plans", "go-performance", "performance-optimization", "repository-skills", "requesting-code-review", "security-and-hardening", "security-ownership-map", "skill-creator", "using-superpowers", "writing-plans"],
+        "this_round_fixed": [
+          "reverse-engineering-workflow",
+          "godot-dev"
+        ],
+        "remaining_13": [
+          "asset-management",
+          "dfir-workflow",
+          "executing-plans",
+          "go-performance",
+          "performance-optimization",
+          "repository-skills",
+          "requesting-code-review",
+          "rust-performance",
+          "security-and-hardening",
+          "security-ownership-map",
+          "skill-creator",
+          "using-superpowers",
+          "writing-plans"
+        ],
         "note": "capabilities.json reviewed_skill_sha256 与当前正文全量一致（0 漂移），审阅层健康；漂移仅 catalog version 层"
       }
     }
@@ -42,8 +63,18 @@
     "guard_tests": "10/10 绿"
   },
   "repin": {
-    "reverse_engineering_workflow": {"version.local": "remnant-sweep-2026-11-28", "version.sha256": "f240c0d2bff7c9fea0e1b452e119e650b98d806e7861a8a3405328025382d05d", "provenance": "SKILL.md 2305B b0f7a5058164…", "capabilities.reviewed_skill_sha256": "b0f7a5058164…（reverse-analysis 路线）"},
-    "godot_dev": {"version.local": "remnant-sweep-2026-11-28", "version.sha256": "4be0d6c8022fb5341d6fea3a2400f30d90dfacf13467fb0a7f5b7b851b6923bb", "provenance": "SKILL.md 1766B e9eec06959a4…", "capabilities": "无路线归属，无需重钉"},
+    "reverse_engineering_workflow": {
+      "version.local": "remnant-sweep-2026-11-28",
+      "version.sha256": "f240c0d2bff7c9fea0e1b452e119e650b98d806e7861a8a3405328025382d05d",
+      "provenance": "SKILL.md 2305B b0f7a5058164…",
+      "capabilities.reviewed_skill_sha256": "b0f7a5058164…（reverse-analysis 路线）"
+    },
+    "godot_dev": {
+      "version.local": "remnant-sweep-2026-11-28",
+      "version.sha256": "4be0d6c8022fb5341d6fea3a2400f30d90dfacf13467fb0a7f5b7b851b6923bb",
+      "provenance": "SKILL.md 1766B e9eec06959a4…",
+      "capabilities": "无路线归属，无需重钉"
+    },
     "capabilities_md": "经 renderCapabilityDirectory 重渲染（diff 为空，摘要不进渲染面）"
   },
   "regression": {
@@ -57,5 +88,8 @@
     "full": "npm test && npm run validate && node asset-manager/cli.mjs audit-usability --client dsh"
   },
   "honesty": "两技能正文改动均重钉 toml version.sha256 + provenance + capabilities digest（先例 R1）；余 13 项早期漂移为 F14 遗留待后续轮处理，3 项构建产物漂移为环境性（构建后 tree 含 node_modules），不越权消除；locks 历史基线不回改",
-  "next": "R8 镜像对仲裁补强（browser-use 双子互指+TRAE 原名清除 / computer-use 确认策略唯一源化 / performance 通用版语言路由）；R9 基线重钉清扫（F14 余 13 项）"
+  "next": "R8 镜像对仲裁补强（browser-use 双子互指+TRAE 原名清除 / computer-use 确认策略唯一源化 / performance 通用版语言路由）；R9 基线重钉清扫（F14 余 13 项）",
+  "errata": [
+    "R7 留档补正：remaining_13 初稿漏列 rust-performance（R8 轮补正，13 项完整）"
+  ]
 }

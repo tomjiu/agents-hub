@@ -17,6 +17,8 @@ Measure before optimizing. Performance work without measurement is guessing — 
 - You suspect a change introduced a regression
 - Building features that handle large datasets or high traffic
 
+**Language-specific deep dives:** for Go services use `go-performance`, for Rust use `rust-performance`, and for TypeScript/Node/frontend use `ts-performance`. This skill is the general, cross-stack entry (frontend, backend, queries, databases); the language siblings defer to it for broader checklists and route back here.
+
 **When NOT to use:** Don't optimize before you have evidence of a problem. Premature optimization adds complexity that costs more than the performance it gains.
 
 ## Core Web Vitals Targets

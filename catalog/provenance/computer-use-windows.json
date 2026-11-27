@@ -1,13 +1,11 @@
 {
- "sha256": "719cfba95f85f1d318330c7bf589d86ec0e1a169334b41c9a881b7b2a1e0f5c7",
- "files": [
-  {
-   "path": "SKILL.md",
-   "bytes": 14859,
-   "sha256": "1a757f89b66ae565688d8b7fbeaae805c366e0376b5d4e3cf6b6d10b43dc1002"
-  }
- ],
- "former_id": "trae.trae-computer-use-ptc",
- "integrated": "2026-11-25",
- "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+  "sha256": "d1c6e312a6388c16bc755aeb3806cc1283c7ee646e8f171553052fbc3a27d662",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 12075,
+      "sha256": "9aa15714f82c539dd526919f7b626f5fd137f4feca464baa0747cabf5a0b296d"
+    }
+  ],
+  "bytes": 12075
 }

@@ -1,11 +1,16 @@
 {
-  "sha256": "7d5b285b1ae34d0baff45882972da11500402774b171696b53b9a667b5b0c1f8",
+  "sha256": "3852a97d75716c08a666f2298a900d3dc7d6ae0b044a21644e0641c8887356fe",
   "files": [
     {
       "path": "SKILL.md",
-      "bytes": 12008,
-      "sha256": "079ce62bb978ef049984b3db4dc50c4845276f433eeb66ddb309138707d18b9b"
+      "bytes": 11983,
+      "sha256": "c29e066d18cc1b3a2e41460d6a4541afb7ec8c8b221b046ee6f064ba0f46a0f2"
+    },
+    {
+      "path": "references/performance-checklist.md",
+      "bytes": 1333,
+      "sha256": "b51c59307319b32b2066ae6d8e56f914713ecb42a79aaaccc6cbe84792df8d01"
     }
   ],
-  "bytes": 12008
+  "bytes": 13316
 }

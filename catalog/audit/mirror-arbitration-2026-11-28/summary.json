@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "at": "2026-11-28",
+  "task": "issue #4 第七轮深查：镜像对仲裁补强轮（R8 = F10/F11/F13）",
+  "trigger": "第七轮深查三对高相似镜像/家族技能缺仲裁或双份维护；用户批准 R7→R8 顺序执行",
+  "rounds": {
+    "R8_mirror_arbitration": {
+      "F10_browser_pair": {
+        "action": "browser 双子（内置沙箱 vs 用户本机 Chrome）单向仲裁补齐 + 厂商原名清除",
+        "browser_use": "内置侧新增 Target routing 段：操作用户本机 Chrome（TRAE 扩展）改用 browser-use-external 及 external_browser_* 工具",
+        "browser_use_external": "第 57 行改选内置浏览器时指回 `browser-use`（repo 登记ID；厂商原名 TRAE-browseruse 只保留在 catalog aliases/来源字段，先例 R1）",
+        "why_not_merge": "目标镜像对（内置沙箱/用户本机 Chrome，691 行平行文本、工具前缀互斥），非内容重复；先例 tencent-docs/saas-docs 身份镜像对保留双子+互指护栏"
+      },
+      "F11_computer_use_pair": {
+        "action": "确认策略唯一源化（computer-use 通用版为唯一维护源；windows 版 43 行策略复述收敛为指针）",
+        "computer_use": "新增 Host variant routing 段：Windows 宿主管线见 computer-use-windows；声明 Confirmations Policy 为双变体唯一维护源",
+        "computer_use_windows": "第 153-195 行整段复述（Modes/Hygiene/Types of Instruction）替换为 single-source 指针段，保留四模式名与『冲突时 computer-use 胜』的防漂移规则",
+        "why_not_merge": "Windows 版 1-152 行为宿主专属工具管线（ide_mcp.config.ext.computer-use 绑定、get_app_state 深度、File Explorer 约束），与通用版职责正交；仅策略段为有损压缩副本，收敛为指针即可（先例 R4 分工语句）"
+      },
+      "F13_performance_family": {
+        "action": "通用版 When to Use 新增语言路由",
+        "routing": "go-performance（Go 服务）/ rust-performance（Rust）/ ts-performance（TypeScript/Node/前端）；通用版定位 cross-stack 总入口（前端/后端/查询/数据库）",
+        "completion": "三语言版已互指通用版（前向路由已存在）；本轮补齐反向路由，四技能触发面分工闭环",
+        "why_not_merge": "四技能内容互不重叠（通用版 350 行 Web 性能/数据库；语言版各为语言专属诊断管线），Jaccard 0.27 属家族词表共享"
+      }
+    }
+  },
+  "before": {
+    "browser_pair_arbitration": "单向（仅 external 侧指回，且指厂商原名 TRAE-browseruse）",
+    "computer_use_policy_copies": "2（通用版 94 行全策略 + windows 版 43 行有损复述，零互指）",
+    "performance_routing": "单向（语言版→通用版；通用版无反向路由）",
+    "guard_tests": "asset-manager/tests/mirror-arbitration.test.mjs 7 红 1 绿（红灯先行）"
+  },
+  "after": {
+    "browser_pair_arbitration": "双向互指 + repo ID 正名",
+    "computer_use_policy_copies": "1（唯一维护源 computer-use；windows 版指针化）",
+    "performance_routing": "双向闭环",
+    "guard_tests": "8/8 绿"
+  },
+  "repin": {
+    "five_skills": ["browser-use", "browser-use-external", "computer-use", "computer-use-windows", "performance-optimization"],
+    "fields": "toml version.local=mirror-arbitration-2026-11-28 + version.sha256（树哈希）；provenance 顶层+逐文件（performance-optimization 首次纳入 references/performance-checklist.md，即其 F14 漂移成因）；capabilities reviewed_skill_sha256 ×3（browser-automation/browser-use、device-automation/computer-use、device-automation/computer-use-windows）",
+    "performance_optimization": "兼修 F14 早期漂移（validate 漂移 16→15）"
+  },
+  "errata": "同轮补正 R7 留档：remaining_13 初稿漏列 rust-performance，已补齐 13 项",
+  "regression": {
+    "npm_test": "246/246（238 基线 + 8 守门）",
+    "validate": "PASS 117（漂移警告 16→15）",
+    "audit_usability": "117 = 103/8/6 不变（无溶解）",
+    "capabilities_md": "重渲染无 diff（摘要不进渲染面）"
+  },
+  "repro": {
+    "gatekeeping": "node --test asset-manager/tests/mirror-arbitration.test.mjs",
+    "full": "npm test && npm run validate && node asset-manager/cli.mjs audit-usability --client dsh"
+  },
+  "honesty": "五技能正文改动全部重钉（先例 R1）；computer-use-windows 保留 CRLF 原行尾风格；策略唯一源化不移除任何 Windows 专属内容（1-152 行管线原样保留）；不合并三对镜像/家族（分工正交，仅补仲裁）",
+  "next": "R9 基线重钉清扫（F14 余 12 技能 + 3 构建产物环境噪声项如实留档）"
+}

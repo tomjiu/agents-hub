@@ -465,7 +465,7 @@
      "limitations": [
       "依赖宿主浏览器自动化工具链；不可用于未授权站点。"
      ],
-     "reviewed_skill_sha256": "1999fc07515a1e65de73c17f1a24632cd51ea29baffb3f6e1a871868cd805f81"
+     "reviewed_skill_sha256": "a6b65cc3c3acd5d9d06ce520e089c3810ebc4dca463f37edc72d3f98d443a973"
     }
    ]
   },
@@ -1175,7 +1175,7 @@
      "limitations": [
       "依赖宿主 Computer Use 通道；截图与坐标操作按正文约束执行。"
      ],
-     "reviewed_skill_sha256": "659e407bc1ca9a73cd96db987524cb56cb98f12c97a7d4bee9278dd84c97a7c4"
+     "reviewed_skill_sha256": "fe8a180841d58b0deb206ac8d9932a63c2cd2f8a0bc09535f3ff65326e416d64"
     },
     {
      "id": "computer-use-windows",
@@ -1184,7 +1184,7 @@
      "limitations": [
       "仅 Windows 宿主可用。"
      ],
-     "reviewed_skill_sha256": "1a757f89b66ae565688d8b7fbeaae805c366e0376b5d4e3cf6b6d10b43dc1002"
+     "reviewed_skill_sha256": "9aa15714f82c539dd526919f7b626f5fd137f4feca464baa0747cabf5a0b296d"
     }
    ]
   },

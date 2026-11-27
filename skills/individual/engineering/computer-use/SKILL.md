@@ -6,6 +6,8 @@ description: Control local apps through Computer Use. Use for tasks that require
 # Computer Use
 Computer Use lets you interact with local apps by reading the screen and performing UI actions. Unless the user explicitly requires you to use Computer Use, prefer a dedicated plugin or skill when one can complete the task. Use Computer Use for app interactions that are not exposed through a more specific interface. Because Computer Use operates directly in the user's local environment and can affect apps, files, accounts, or third-party services, follow the confirmation policy below before taking risky actions.
 
+**Host variant routing:** on Windows hosts where Computer Use is bound as `ide_mcp.config.ext.computer-use`, see the `computer-use-windows` skill for the host-specific tool-call plumbing. The Confirmations Policy below is the single maintained source for both variants — Windows does not keep a second copy.
+
 # Computer Use Confirmations Policy
 Because Computer Use and Browser Use MCPs can trigger external side effects through live UI actions, follow the below policy and request user confirmation before risky actions. Normal terminal commands do not need the same policy.
 
