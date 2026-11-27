@@ -3,6 +3,9 @@
 // 判定依据 catalog/audit/mcp-disposition-2026-11-26/summary.json：
 // 退役 4（brp/codex/node-repl/zen-browser 死登记）；修复 2（playwright 跨平台钉版、firefox-devtools 构建）；
 // 审阅通过 2（keenable 匿名端点实测握手、tavily-hikari 端点实测存活）；维持 1（zai-bridge 无 Go 工具链，诚实 build-required）。
+// 2026-11-27 续轮（issue #4 技能可用性审查）：安装官方 go1.24.10 工具链后 zai-bridge
+// build-required → built-verified（真实构建 + go test 3 包 + 结构性 stdio 握手 19 工具，零上游调用）；
+// 依据 catalog/audit/zai-bridge-build-2026-11-27/summary.json；凭据适配器 auth-mapping 阻断如实保留。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -74,12 +77,30 @@ test('mcp: tavily-hikari reviewed; credential adapter is the only policy blocker
   assert.ok(u.blockers.some(b => b.code === 'auth-mapping'), '凭据适配器审阅仍需（http+token 策略性诚实阻断）')
 })
 
-test('mcp: zai-bridge unchanged with complete source tree', async () => {
+test('mcp: zai-bridge built and verified with real Go toolchain (2026-11-27 follow-up round)', async () => {
   const s = (await registry()).servers.find(x => x.id === 'zai-bridge')
-  assert.equal(s.status, 'build-required', 'build-required 保持诚实（本环境无 Go 工具链，不伪造已构建）')
+  // 2026-11-27 续轮：PR #32 判定时本机无 Go 工具链故诚实维持 build-required；
+  // 本轮安装官方 go1.24.10 后完成真实构建验证，状态演进为 built-verified（证据闭合于审计留档）。
+  assert.equal(s.status, 'built-verified', '构建已实测验证（go build + go test 3 包 + 结构性握手），实际 ' + s.status)
   for (const f of ['go.mod', 'cmd/zai-bridge/main.go', 'internal']) {
     assert.ok(await fs.access(path.join(root, 'mcp/servers/zai-bridge', f)).then(() => true, () => false), '源码必须完整：' + f)
   }
+  // 证据留档必须闭合：构建工具链、探针结果与历史记录一致性
+  const evidence = JSON.parse(await fs.readFile(path.join(root, 'catalog/audit/zai-bridge-build-2026-11-27/summary.json'), 'utf8'))
+  assert.equal(evidence.after.status, 'built-verified')
+  assert.ok(evidence.build.toolchain.startsWith('go1.24.10'), '真实官方工具链，实际 ' + evidence.build.toolchain)
+  assert.equal(evidence.build.exit_code, 0)
+  assert.equal(evidence.tests.packages_ok, 3, 'go test 三个包全过（config/mcp/zai）')
+  const versionProbe = evidence.probes.find(p => p.name === 'version-check')
+  assert.equal(versionProbe.output, 'zai-bridge 0.3.1', '二进制版本与登记 version 0.3.1 一致')
+  const handshake = evidence.probes.find(p => p.name === 'mcp-handshake')
+  assert.equal(handshake.tools, 19, '结构性握手 19 工具（单 token 模式）与 0.3.1 历史 DSH 验证记录一致')
+  assert.equal(handshake.upstream_calls, 0, '占位凭据仅驱动本地协议层，零上游调用')
+  assert.equal(evidence.after.blocked, 6, 'auth-mapping 凭据适配阻断如实保留（治理项，构建验证不解锁）')
+  // 凭据适配器审阅不越权解除：dsh 审计下 zai-bridge 仍 BLOCKED 且唯一阻断码为 auth-mapping
+  const [u] = await describeAssetUsability(root, ['mcp.zai-bridge'], { client: 'dsh' })
+  assert.equal(u.status, 'BLOCKED', 'built-verified 不等于凭据适配解锁')
+  assert.deepEqual(u.blockers.map(b => b.code), ['auth-mapping'], '构建验证不越权解除凭据适配器审阅')
 })
 
 test('mcp: dsh audit blocked shrinks 13 → 6, registry has 6 live servers', async () => {
