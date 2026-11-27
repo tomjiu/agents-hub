@@ -467,7 +467,7 @@ scoped表示限定任务范围，partial表示部分覆盖，none表示缺口。
   - 限制：方法论引导技能；具体检索引擎按场景与凭据选择。
 
 - [web-search-hikari](<assets/web-search-hikari.toml>)（alternative）；[维护正文](<../skills/individual/research/web-search-hikari/SKILL.md>)。来源类型：local；许可声明：review-required.
-  - 适用理由：Tavily Hikari 池网页搜索/抽取/爬取（tvly-hikari CLI / tavily&#95;hikari MCP）。
+  - 适用理由：Tavily Hikari 池单一入口：网页搜索/抽取/爬取/站点地图/多步研究（tavily&#95;hikari MCP / tvly-hikari CLI / HTTP）。2026-11-27 搜索家族合并轮吸收 5 个薄包装后重钉。
   - 限制：依赖 TAVILY&#95;HIKARI 凭据；无 Key 前提下优先匿名可用引擎。
 
 - [exa-search](<assets/exa-search.toml>)（alternative）；[维护正文](<../skills/individual/research/exa-search/SKILL.md>)。来源类型：local；许可声明：review-required.
@@ -539,6 +539,6 @@ scoped表示限定任务范围，partial表示部分覆盖，none表示缺口。
 
 ## 覆盖边界
 
-当前 28 条任务路线，映射 76 个不同Skill资产；48 项登记资产尚未进入此精选目录（含MCP/插件/规范）。不新增重复Skill，不改变资产ID、原始目录、Experts、许可或运行配置。
+当前 28 条任务路线，映射 76 个不同Skill资产；43 项登记资产尚未进入此精选目录（含MCP/插件/规范）。不新增重复Skill，不改变资产ID、原始目录、Experts、许可或运行配置。
 
 原Skill正文或有效版本变化需要重新审阅任务映射，不能盲目重算哈希。正文之外的脚本/参考材料仍需原资产完整性与使用前预检；本目录不是内容快照锁或自动部署许可。

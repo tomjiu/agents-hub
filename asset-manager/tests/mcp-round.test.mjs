@@ -105,10 +105,10 @@ test('mcp: zai-bridge built and verified with real Go toolchain (2026-11-27 foll
 
 test('mcp: dsh audit blocked shrinks 13 → 6, registry has 6 live servers', async () => {
   const audit = await auditAssetUsability(root, { client: 'dsh' })
-  assert.equal(audit.counts.total, 124, '资产 128 - 退役 4')
+  assert.equal(audit.counts.total, 119, '资产 128 - 退役 4（MCP 轮）- 5（搜索家族合并轮：tavily 薄包装并入 web-search-hikari）')
   assert.equal(audit.counts.blocked, 6, 'BLOCKED：4 Office 许可 + tavily 凭据适配 + zai-bridge 凭据适配')
   assert.equal(audit.counts.conditional, 8, 'CONDITIONAL：3 agents-md + memory-net + search-core + keenable + playwright + firefox')
-  assert.equal(audit.counts.content_ready, 110)
+  assert.equal(audit.counts.content_ready, 105)
   const servers = (await registry()).servers
   assert.deepEqual(servers.map(x => x.id).sort(), ['firefox-devtools', 'keenable', 'playwright', 'search-core', 'tavily-hikari', 'zai-bridge'])
 })

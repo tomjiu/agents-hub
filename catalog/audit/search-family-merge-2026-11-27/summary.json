@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "at": "2026-11-27",
+  "task": "issue #4 技能汇总合并轮（用户指示：技能重复性太高，clone 后技能打架/不知道用哪个，需整合为有机整体）",
+  "trigger": "全量 116 技能 frontmatter 2-gram Jaccard 交叉分析 + 触发描述竞争审查：发现 research 赛道 6 个技能竞争同一触发空间——web-search-hikari（总入口）与 5 个 tavily-hikari-* 子命令薄包装（各 <1.2KB、仅 SKILL.md、零脚本/参考资源）。PR #30 曾判'保留观察'，本轮按用户指示吸收合并",
+  "cluster_adjudication": {
+    "merged": {
+      "direction": "5 个薄包装全部并入 web-search-hikari 单一技能",
+      "absorbed_content": [
+        "tvly-hikari doctor 自检（原 cli）",
+        "子命令选择表 search/extract/crawl/map/research（原 cli/search/extract）",
+        "research 异步 status/poll follow-up（原 research）",
+        "wrapper 契约 TAVILY_API_BASE_URL/TAVILY_API_KEY（原 cli）",
+        "token 规则 th- 前缀 + configure + /mcp vs /api/tavily 区分（原 best-practices）",
+        "快速冒烟（原 best-practices）"
+      ],
+      "dissolved": ["tavily-hikari-cli", "tavily-hikari-search", "tavily-hikari-extract", "tavily-hikari-research", "tavily-hikari-best-practices"],
+      "routing": "web-search-hikari description 声明 single entry（终结触发歧义）；aliases 吸收 5 个旧名保持可检索"
+    },
+    "kept_deliberate": {
+      "tencent-docs × tencent-saas-docs": "身份路由变体（个人版 vs 企业版账号，刻意设计非重复）",
+      "tencent-docs-routing → excel-handler/excel-generation/tdoc-orchestrator": "路由器 + 通道桩 + 编排器分层（routing 决定单选，无触发竞争）",
+      "ardot router/core/domains": "显式决策树路由（single best-matching domain skill），分层设计",
+      "browser-use × browser-use-external": "代理沙箱浏览器 vs 用户本机 Chrome，description 明确互斥触发词",
+      "computer-use × computer-use-windows": "通用确认策略 vs Windows 平台 overlay（supported_os 声明）",
+      "search-core/exa-search/keenable-cli/web-search-hikari": "不同 provider 各自独立，路由表已明确 primary/alternative 分工"
+    }
+  },
+  "before": {
+    "assets": 124,
+    "skills": 116,
+    "competing_triggers_for_tavily_pool": 6
+  },
+  "after": {
+    "assets": 119,
+    "skills": 111,
+    "competing_triggers_for_tavily_pool": 1,
+    "usability_dsh": "CONTENT_READY 105 / CONDITIONAL 8 / BLOCKED 6（blocked 不变：4 Office 许可 + 2 凭据适配）"
+  },
+  "mapping_repin": {
+    "route": "information-research",
+    "provider": "web-search-hikari",
+    "basis": "合并仅吸收同池指导内容（doctor/子命令/research follow-up/契约/冒烟），能力范围不变；route reason 重述为单一入口表述",
+    "old_sha256": "c9ac6b91b1ace721cf67ebd1455ac0998768171aee2a76b46a6470ab5342deba",
+    "new_sha256": "7e8884eef5a2f5da11985712f19d38a7cef03309f20804877339aed8ebf7decf"
+  },
+  "integrity_notes": {
+    "originals": "5 个薄包装原件 git 历史可溯（无脚本/参考资源随迁需要；目录仅含 SKILL.md）；G0-5 逐文件验证记录为历史闭环记录不回改",
+    "hashes": "web-search-hikari 树哈希重算（吸收后 4662B 单文件）；provenance 记录同步重写；CRLF 约定与原件一致",
+    "locks_unchanged": "catalog/locks/skills.lock.toml 历史基线不动（先例：PR #29/#30 撤登记未动锁）",
+    "g0_5_accounting": "G0-5 验证资产 53→48（5 项薄包装溶解；测试断言随轮次演进并注释原因）"
+  },
+  "guard_tests": "asset-manager/tests/search-family-merge.test.mjs 5 项守门红灯先行（4 红 → 5/5 绿）：溶解完整性/内容吸收闭合/单一入口声明/计数与误伤防护（identity 变体+路由器+编排器+不同 provider 不得误伤）/capabilities 无溶解引用",
+  "regression": {
+    "root": "205/205（200 + 守门 5）",
+    "validate": "PASS 119 assets",
+    "audit_usability": "CONTENT_READY 105 / CONDITIONAL 8 / BLOCKED 6"
+  },
+  "repro": [
+    "node asset-manager/cli.mjs search-assets \"tavily\" --kind skills（期望仅 web-search-hikari 及旧名 alias 命中）",
+    "node asset-manager/cli.mjs validate（PASS 119）",
+    "node asset-manager/cli.mjs audit-usability --client dsh",
+    "npm test"
+  ],
+  "honesty": "合并消除的是同一 CLI 的子命令碎片（6 触发→1），不是消除 provider 级多源（search-core/keenable/exa/web-search-hikari 仍为不同 provider 并存，由路由表 primary/alternative 分工）；'保留观察'判定（PR #30）在用户明确指示重复合并后失效重判；description 声明 single entry 只终结家族内触发歧义，不是宣称全库唯一搜索技能"
+}

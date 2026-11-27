@@ -511,11 +511,11 @@
     {
      "id": "web-search-hikari",
      "fit": "alternative",
-     "reason": "Tavily Hikari 池网页搜索/抽取/爬取（tvly-hikari CLI / tavily_hikari MCP）。",
+     "reason": "Tavily Hikari 池单一入口：网页搜索/抽取/爬取/站点地图/多步研究（tavily_hikari MCP / tvly-hikari CLI / HTTP）。2026-11-27 搜索家族合并轮吸收 5 个薄包装后重钉。",
      "limitations": [
       "依赖 TAVILY_HIKARI 凭据；无 Key 前提下优先匿名可用引擎。"
      ],
-     "reviewed_skill_sha256": "c9ac6b91b1ace721cf67ebd1455ac0998768171aee2a76b46a6470ab5342deba"
+     "reviewed_skill_sha256": "7e8884eef5a2f5da11985712f19d38a7cef03309f20804877339aed8ebf7decf"
     },
     {
      "id": "exa-search",
