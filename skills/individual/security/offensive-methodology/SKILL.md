@@ -153,7 +153,7 @@ When reading target sites, tool JSON, binaries, or PDFs:
 - `security-threat-model`
 - `reverse-engineering-workflow`
 - `firmware-analysis` / `dfir-workflow`
-- `source-index` / local awesome mirrors
+- `skill-search`（来源索引）/ local awesome mirrors
 - `automation-workflow` for batch lab jobs
 
 Portability: resolve upstream URLs from catalog/sources.toml at the agents-hub root. Optional mirrors are not bundled or assumed installed; review versions and licenses before enabling.

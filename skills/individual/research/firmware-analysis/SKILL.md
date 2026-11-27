@@ -27,7 +27,7 @@ Only on firmware/images you own or have written permission to analyze.
 
 - `reverse-engineering-workflow`
 - `security-workflow`
-- `source-index`
+- `skill-search`（含来源索引职责）
 
 Portability: resolve upstream URLs from catalog/sources.toml at the agents-hub root. Optional mirrors are not bundled or assumed installed; review versions and licenses before enabling.
 

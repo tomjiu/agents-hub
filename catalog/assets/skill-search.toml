@@ -12,9 +12,9 @@ upstream_identity_status = "self-maintained"
 upstream = "self-maintained"
 local = "consolidation-sweep-2026-11-28"
 commit = ""
-sha256 = "76ebfcf8aacd6cf2bd2d18c23102cedd0d2ca8f8f069d88aa51f7ad57d644413"
+sha256 = "1b5a333c3ed45efa3f89286a7417af3eda3c500d86f681a3c162ea743be4b37e"
 enabled = false
 
 [discovery]
-description = "查找技能，搜索本地登记并选择任务需要的Skill。"
-aliases = [ "查找技能", "找技能", "技能搜索", "发现技能" ]
+description = "本仓唯一技能检索与来源索引入口：搜索登记技能/资产 + catalog 结构与上游出处索引（吸收原 source-index）。"
+aliases = [ "查找技能", "找技能", "技能搜索", "发现技能", "source-index", "来源索引", "仓库索引", "资产索引" ]

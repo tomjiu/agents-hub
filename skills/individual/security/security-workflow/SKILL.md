@@ -17,7 +17,7 @@ Goal: when building software, the agent knows **which tools exist, where to down
 | Checklist hardening (OWASP-style) | `security-and-hardening` |
 | Incident / forensics | `dfir-workflow` |
 | Firmware images | `firmware-analysis` |
-| Find URLs | `source-index` + `catalog/sources.yaml` |
+| Find URLs | `skill-search`（来源索引入口）+ `catalog/sources.yaml` |
 
 ## Tool map (download + use)
 

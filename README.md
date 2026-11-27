@@ -68,7 +68,7 @@ node asset-manager/cli.mjs capabilities --group office
 ~~~sh
 node asset-manager/cli.mjs search-assets "记忆插件" --kind plugins
 node asset-manager/cli.mjs preflight --expert research --client dsh
-node asset-manager/cli.mjs preflight skill-search,source-index,mcp.search-core,memory-net --client dsh
+node asset-manager/cli.mjs preflight skill-search,mcp.search-core,memory-net --client dsh
 node asset-manager/cli.mjs audit-usability --client dsh
 ~~~
 

@@ -1276,7 +1276,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "d81d85cc16fb3a3f1c7d37476b3b80748293ed8a5b032cb3c8c6c64af29683c8"
+     "reviewed_skill_sha256": "c8402cf4815afed749b578442e60b63800daabf645f6fa05ab85bb3b02552f60"
     },
     {
      "id": "security-ownership-map",
@@ -1294,7 +1294,7 @@
      "limitations": [
       "仅在已确认授权范围内使用。"
      ],
-     "reviewed_skill_sha256": "8e9f70587bde79ac8781e05390822fc7f1c5b4c8e89c70864704f778aa825f10"
+     "reviewed_skill_sha256": "c3bb014b1cb51b6756f27d45c8027f0e3ece2d88bf0122a5888e497e87a13107"
     },
     {
      "id": "authorized-analysis-scope",
@@ -1346,7 +1346,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "3ffbf566fd7f6df225d14ae2b7483dee201855501a9171958d17c9b8d3923a67"
+     "reviewed_skill_sha256": "56042cf7d0064da261721f6b20d13115e9a94828979d52e226bf87ff41233816"
     },
     {
      "id": "dfir-workflow",
