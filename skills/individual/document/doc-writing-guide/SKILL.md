@@ -67,7 +67,7 @@ Examples:
 - Business analysis → reference **Harvard Business Review**'s analytical rigor with accessible language.
 - Product launch → emulate **Apple Newsroom**'s concise, benefit-led storytelling.
 
-### 2.3 Multi-Format Awareness & Default Artifact Routing
+### 2.3 Multi-Format Awareness & Default Artifact Routing（研究类任务的证据收集与多源交叉验证方法论由 research-guide 承接；研报/金融文体由 stock-research-report-expert 承接）
 
 **Default artifact rule for report-type tasks** (research reports, whitepapers, PRDs, proposals, competitive analyses, feasibility studies, technical documents, and any structured written deliverable):
 

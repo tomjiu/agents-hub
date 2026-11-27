@@ -7,7 +7,9 @@ description: >
   producing any evidence-based deliverable. Provides source-hierarchy rules,
   cross-validation methodology, search paradigms, and
   sub-scenario routing. For deliverable generation (research reports, competitive analyses), routes to specialized references in the references/ directory.
----
+---> **写作栈分工件裁（consolidation-sweep 2026-11-28）**：本技能是研究**方法论与流程入口**（证据收集/交叉验证/冲突处理）；研报/金融文体与专业深度结构由 stock-research-report-expert 承接；产物通道按用户指定选择—Word 链 tdoc-orchestrator（创作排版转换）、HTML 交付物 html-report （或写作总入口 doc-writing-guide 路由）。不把方法论、文体、通道三层混在一个技能里争抢触发。
+
+
 
 ## 1. Role Definition
 

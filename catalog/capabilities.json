@@ -506,7 +506,7 @@
      "limitations": [
       "方法论引导技能；具体检索引擎按场景与凭据选择。"
      ],
-     "reviewed_skill_sha256": "5272f7823edf69ad55c91a350baaf37e18a78527255dc21554f3167fbc093fae"
+     "reviewed_skill_sha256": "36e42bf2561c01bd1eb6b5ee9c8c80bb9933a8da6d0b5f7cdb4478ff3dcc6e71"
     },
     {
      "id": "web-search-hikari",
@@ -837,7 +837,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "c520d567347ac979deceea1f3e43baec67655e3959e477efb1ce2d1d58a47832"
+     "reviewed_skill_sha256": "9098f66290570e3259ba43aabf0e0e6f57babeb8a63d8c6a8128fdeed5dbc179"
     },
     {
      "id": "business-copy-expert",
@@ -900,7 +900,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "9f95b0eb57e8500306c1323e798d3bc339da90ec48dc15a63217dbdf03a8071d"
+     "reviewed_skill_sha256": "92a85de8eec13ecb9cbae135a4a413fbf473c36284871b2fe69f7c45f9e9c841"
     }
    ]
   },

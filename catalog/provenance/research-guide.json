@@ -1,23 +1,21 @@
 {
- "sha256": "2ae15688792dc44a422bad67bf3bfd02646989d9fa0fd1f1840ea50718010afe",
- "files": [
-  {
-   "path": "SKILL.md",
-   "bytes": 8022,
-   "sha256": "5272f7823edf69ad55c91a350baaf37e18a78527255dc21554f3167fbc093fae"
-  },
-  {
-   "path": "references/comparison-analysis.md",
-   "bytes": 15690,
-   "sha256": "d5cfa7cbbfb676d7000612a9c7340558a40a7f5f3afa3fb38accc64b7fbbd814"
-  },
-  {
-   "path": "references/research-report.md",
-   "bytes": 12549,
-   "sha256": "9523be7f6bf017d07e98192f24de98314ac9ab655bbd8dff90eb3e71e039722f"
-  }
- ],
- "former_id": "trae.research-guide",
- "integrated": "2026-11-25",
- "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+  "sha256": "7966967c98afdbf286df226e9e1dd5e1df1c5855371c1ef3c288c105fe1318a6",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 8510,
+      "sha256": "36e42bf2561c01bd1eb6b5ee9c8c80bb9933a8da6d0b5f7cdb4478ff3dcc6e71"
+    },
+    {
+      "path": "references/comparison-analysis.md",
+      "bytes": 15690,
+      "sha256": "d5cfa7cbbfb676d7000612a9c7340558a40a7f5f3afa3fb38accc64b7fbbd814"
+    },
+    {
+      "path": "references/research-report.md",
+      "bytes": 12549,
+      "sha256": "9523be7f6bf017d07e98192f24de98314ac9ab655bbd8dff90eb3e71e039722f"
+    }
+  ],
+  "bytes": 36749
 }

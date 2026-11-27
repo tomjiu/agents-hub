@@ -1,10 +1,10 @@
 {
-  "sha256": "7d69d49f0506ccd976c86ece7d6e4c127ac5b71154121779311bd743331d2c96",
+  "sha256": "7327aed75c4147d525de98cba27e74662b70935ec6d7405f2999b9cd13f5c695",
   "files": [
     {
       "path": "SKILL.md",
-      "bytes": 23421,
-      "sha256": "9f95b0eb57e8500306c1323e798d3bc339da90ec48dc15a63217dbdf03a8071d"
+      "bytes": 23573,
+      "sha256": "92a85de8eec13ecb9cbae135a4a413fbf473c36284871b2fe69f7c45f9e9c841"
     },
     {
       "path": "references/interact-prd-document.md",
@@ -17,5 +17,5 @@
       "sha256": "5204c4f35507b81397d147ff8d71b16dceed1cf902bc905a7abb75a8584591bd"
     }
   ],
-  "bytes": 68630
+  "bytes": 68782
 }

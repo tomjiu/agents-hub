@@ -21,7 +21,7 @@ snapshot = "2026-09-05"
 upstream = "0.0.1"
 commit = ""
 local = "consolidation-sweep-2026-11-28"
-sha256 = "7d69d49f0506ccd976c86ece7d6e4c127ac5b71154121779311bd743331d2c96"
+sha256 = "7327aed75c4147d525de98cba27e74662b70935ec6d7405f2999b9cd13f5c695"
 local_modified = "unknown"
 enabled = false
 
