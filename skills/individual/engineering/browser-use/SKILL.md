@@ -9,6 +9,8 @@ user-invocable: false
 
 Browser tools allow you to navigate the web, interact with pages, and extract data programmatically. Use this for browsing websites, accessing URLs, frontend/webapp development, and testing code changes.
 
+**Target routing:** this skill drives the **built-in sandbox browser**. To operate the user's own external Chrome browser on their machine (via the TRAE Chrome extension), use the `browser-use-external` skill and its `external_browser_*` tools instead; it routes back here when the user chooses the built-in browser.
+
 Most browser operations are executed through the Exec tool (V8 sandbox), but some tools **must** be called as standalone toolcalls. See [Tool Calling Mode Reference](#tool-calling-mode-reference) for the complete classification.
 
 ---

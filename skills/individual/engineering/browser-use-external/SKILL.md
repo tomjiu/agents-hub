@@ -54,7 +54,7 @@ Before using any external browser tools for the first time in a session, you MUS
 2. If `browser_connect_plugin` returns `connected: false`, immediately call `browser_setup_plugin` to guide the user through setup.
 3. Only proceed with browser operations after `browser_connect_plugin` succeeds or `browser_setup_plugin` completes.
 
-If `browser_setup_plugin` returns that the user chose the built-in browser, stop using `external_*` tools and follow the `TRAE-browseruse` skill for standard browser usage.
+If `browser_setup_plugin` returns that the user chose the built-in browser, stop using `external_*` tools and follow the `browser-use` skill (repo registration ID; built-in sandbox browser) for standard browser usage.
 
 > **CRITICAL**: `browser_connect_plugin` and `browser_setup_plugin` MUST each be called **alone** in a single turn — do NOT combine them with any other tool calls in the same response. Mixing them with other tools causes judgment issues because the AI cannot properly evaluate the connection/initialization result before deciding the next step.
 

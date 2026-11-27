@@ -20,8 +20,8 @@ snapshot = "2026-09-05"
 [version]
 upstream = "0.0.6"
 commit = ""
-local = "integrated-2026-11-25"
-sha256 = "d2fdc74abd0b093cb5201e9dfbfb236373d99082849e6b6c49e297dff2ef4c7c"
+local = "mirror-arbitration-2026-11-28"
+sha256 = "45798918b4a860a335b739f93082738f516c4f9eb80f0dfd9a393da0b646ee1e"
 local_modified = "unknown"
 enabled = false
 

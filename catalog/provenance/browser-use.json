@@ -1,13 +1,11 @@
 {
- "sha256": "36b29e01edd95b2b4813fc6575fdfe24a69e03c8a2d4e7a952b723740b2a2228",
- "files": [
-  {
-   "path": "SKILL.md",
-   "bytes": 28933,
-   "sha256": "1999fc07515a1e65de73c17f1a24632cd51ea29baffb3f6e1a871868cd805f81"
-  }
- ],
- "former_id": "trae.trae-browseruse",
- "integrated": "2026-11-25",
- "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/"
+  "sha256": "2a9cd5c04f9911abfa5bd2ec83d2f108eb10a4b1a97959709dee00468fc2b59a",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 29251,
+      "sha256": "a6b65cc3c3acd5d9d06ce520e089c3810ebc4dca463f37edc72d3f98d443a973"
+    }
+  ],
+  "bytes": 29251
 }
