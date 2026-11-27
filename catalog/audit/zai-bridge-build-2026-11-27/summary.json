@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "at": "2026-11-27",
+  "task": "issue #4 技能可用性审查续轮：PR #32 遗留的 zai-bridge build-required 项真实构建验证（无授权越权解除凭据适配审阅）",
+  "trigger": "PR #32 判定轮维持 zai-bridge build-required（当时本机无 Go 工具链，不伪造已构建）；本轮安装官方 go1.24.10 工具链后完成真实构建、单元测试与结构性 MCP 握手验证，其余 5 项 BLOCKED（4 Office 许可 + tavily 凭据适配）复核留档",
+  "build": {
+    "toolchain": "go1.24.10 linux/amd64",
+    "toolchain_source": "https://dl.google.com/go/go1.24.10.linux-amd64.tar.gz",
+    "toolchain_sha256": "dd52b974e3d9c5a7bbfb222c685806def6be5d6f7efd10f9caa9ca1fa2f47955",
+    "command": "go build -o <tmp>/zai-bridge-probe ./cmd/zai-bridge",
+    "exit_code": 0,
+    "binary_bytes": 9609967,
+    "binary_committed": false
+  },
+  "tests": {
+    "command": "go test ./...",
+    "packages_ok": 3,
+    "packages": ["internal/config", "internal/mcp", "internal/zai"],
+    "exit_code": 0
+  },
+  "probes": [
+    {
+      "name": "version-check",
+      "command": "zai-bridge --version",
+      "output": "zai-bridge 0.3.1",
+      "exit_code": 0
+    },
+    {
+      "name": "help-check",
+      "command": "zai-bridge --help",
+      "exit_code": 0
+    },
+    {
+      "name": "credential-less-check",
+      "command": "zai-bridge check（无凭据环境）",
+      "exit_code": 1,
+      "output": "自检失败: 缺少 Z.ai token。三种方式任选其一：ZAI_TOKEN / ~/.zai-bridge/config.json / accounts.json",
+      "note": "诚实失败：凭据治理行为验证（缺失凭据时明确报告而非伪造成功）"
+    },
+    {
+      "name": "mcp-handshake",
+      "command": "stdio initialize + tools/list（ZAI_TOKEN=placeholder-structural-probe-not-real）",
+      "server_info": { "name": "zai-bridge", "version": "0.3.1" },
+      "protocol_version": "2024-11-05",
+      "tools": 19,
+      "tool_names": ["list_chats", "list_tags", "get_chat", "get_messages", "create_chat", "send_message", "wait_for_reply", "get_usage", "list_files", "download_file", "upload_file", "delete_file", "list_chat_files", "download_chat_file", "list_models", "rename_chat", "pin_chat", "archive_chat", "delete_chat"],
+      "upstream_calls": 0,
+      "stderr_bytes": 0,
+      "note": "单 token 模式 19 工具与 0.3.1 历史 DSH MCP SDK 验证记录（单 token 19 / 配置账户 20）一致；占位凭据仅驱动本地协议层（initialize/tools_list 均为本地处理），零上游调用"
+    }
+  ],
+  "endpoint_reprobes_2026_11_27": [
+    {
+      "endpoint": "https://tavily.ivanli.cc/mcp",
+      "method": "GET",
+      "status": 401,
+      "conclusion": "存活且鉴权强制，与 2026-11-26 PR #32 判定一致（host-mismatch + auth-mapping 阻断维持）"
+    },
+    {
+      "endpoint": "https://api.keenable.ai/mcp",
+      "method": "POST initialize（匿名）",
+      "server_info": "keenable-mcp-server 0.2.1 Keenable Web Search",
+      "conclusion": "匿名握手仍可用，PR #32 判定证据仍然有效"
+    }
+  ],
+  "office_license_records_verified": {
+    "ids": ["docx", "pdf", "pptx", "xlsx"],
+    "conclusion": "四项 license_evidence（LICENSE.txt）与 restricted-declared 状态记录完好，许可阻断维持（治理挂账，需权利方/法务输入，本轮不动）"
+  },
+  "before": {
+    "status": "build-required",
+    "usability_dsh": "CONTENT_READY 110 / CONDITIONAL 8 / BLOCKED 6"
+  },
+  "after": {
+    "status": "built-verified",
+    "usability_dsh": "CONTENT_READY 110 / CONDITIONAL 8 / BLOCKED 6",
+    "blocked": 6,
+    "blocked_unchanged_reason": "zai-bridge 唯一剩余阻断 auth-mapping（凭据适配器审阅，治理项）不因构建验证解除；tavily 凭据适配与 4 项 Office 许可阻断不变"
+  },
+  "integrity_notes": {
+    "tree_unchanged": "构建与测试产物均在仓库外或 .gitignore 覆盖范围（accounts.json/config.json/二进制/data/）；git status 干净；mcp.zai-bridge 资产树哈希不变（未修改任何 Go 源文件）",
+    "launch_contract_unchanged": "registry 启动命令保持 go run ./cmd/zai-bridge；消费者需自备 Go 工具链（或自行编译）；二进制不入库",
+    "historical_records_unchanged": "catalog/audit/mcp-disposition-2026-11-26/summary.json 的 kept_1 记录保持原样（该轮本机确实无 Go，历史判定不改写）"
+  },
+  "guard_tests": "asset-manager/tests/mcp-round.test.mjs zai-bridge 断言由 build-required 演进为 built-verified + 证据闭合断言（红灯先行：断言先写先红 6 pass/1 fail，实施后转绿 7/7）",
+  "regression": {
+    "root": "见 PR 描述（合并前全量复跑）",
+    "validate": "见 PR 描述（合并前全量复跑）"
+  },
+  "repro": [
+    "安装 go1.24.10 官方 tarball（dl.google.com，sha256 dd52b97…47955）",
+    "cd mcp/servers/zai-bridge && go build ./cmd/zai-bridge",
+    "cd mcp/servers/zai-bridge && go test ./...",
+    "zai-bridge --version（期望 zai-bridge 0.3.1）",
+    "结构性握手：ZAI_TOKEN=<占位> 下 stdio initialize + tools/list（期望 19 工具）",
+    "node asset-manager/cli.mjs audit-usability --client dsh（期望 BLOCKED 6 维持）"
+  ],
+  "honesty": "构建验证 ≠ 凭据适配器审阅通过 ≠ 上游可用；19 工具为本地协议层结构枚举（占位凭据零上游调用），不证明真实 token 在线有效；built-verified 不改变 dsh 审计 BLOCKED（auth-mapping 如实保留为治理挂账）；源码树 upstream_match=88faeb3 不变，未修改任何 Go 源文件"
+}
