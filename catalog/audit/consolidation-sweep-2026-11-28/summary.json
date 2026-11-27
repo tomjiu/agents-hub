@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "at": "2026-11-28",
+  "task": "issue #4 技能汇总合并·六轮全扫（用户指示：R1–R6 全部执行）：深入探查轮 F1–F7 裁定落地",
+  "trigger": "PR #35 表层 Jaccard 去重后的内容级/路由级探查发现 7 项残留问题（见 issue #4 评论 7037）；用户裁决全做",
+  "rounds": {
+    "R1_debugging_pair": {
+      "action": "debugging-and-error-recovery 并入 systematic-debugging 唯一调试入口",
+      "absorbed": ["Stop-the-Line 规则", "分诊清单（不可复现处理树/分层定位/Reduce）", "git bisect", "防复发回归守卫", "端到端验证清单", "错误特定分诊模式（test/build/runtime）", "安全回退模式", "插桩指南", "错误输出当不可信数据", "合理化借口表合并"],
+      "dissolved": ["debugging-and-error-recovery"],
+      "detection_basis": "frontmatter 不同词表述使 Jaccard 漏检；全文比对 296/300 行两套平行方法论，同一触发面（any bug/test failure/unexpected behavior），核心纪律同构"
+    },
+    "R2_stale_refs_and_relocation": {
+      "action": "BLOCKED 路由补注可用替代链 + 计数漂移修复 + 领域错放迁组",
+      "html_deck": "PPT 路由补注 pptx 许可受限（BLOCKED）→ 可用替代 tencent-pptx",
+      "doc_writing_guide": "docx/pdf 路由补注许可受限；docx 可用链 tdoc-orchestrator/tencent-local-office-edit；pdf 如实说明无已审本地链",
+      "skill_search": "137 旧计数漂移改为以实际输出为准",
+      "relocated": {"webapp-testing": "document/ → engineering/", "frontend-design": "document/ → design/"}
+    },
+    "R3_expert_recipe_fix": {
+      "action": "document-engineering 必选/可选对调",
+      "before": "skills=[docx,pdf,xlsx,pptx] 全 BLOCKED 恒红，可用链全 optional",
+      "after": "skills=[tdoc-orchestrator,tencent-docs-routing,excel-generation,tencent-pptx]（全部非 BLOCKED）；Office 四件套移 optional（许可复核后启用）",
+      "verification": "preflight --expert document-engineering：BLOCKED → CONTENT_READY"
+    },
+    "R4_writer_stack_arbitration": {
+      "action": "研报四重触发竞争终结：三层分工语句（方法论→文体→产物通道）",
+      "research_guide": "声明研究方法论与流程入口；研报文体指 stock-research-report-expert；产物通道指 tdoc-orchestrator/html-report",
+      "stock_research_report_expert": "指回 research-guide 方法论 + 产物通道由用户指定",
+      "doc_writing_guide": "写作总入口指明研究方法论路由 research-guide"
+    },
+    "R5_search_provider_convergence": {
+      "action": "四 provider description 按可用条件收窄 + 删除矛盾指引",
+      "search_core": "声明本仓默认主选入口（免 key，先构建 mcp.search-core）",
+      "keenable_cli": "收窄为免 key 匿名备用通道（search-core 未构建且无凭据时）",
+      "exa_search": "删除'use Tavily Hikari or Keenable for general agent search MCP'矛盾指引；Prefer order 重排为 search-core > hikari > keenable > exa（带 key 细分场景）",
+      "web_search_hikari": "frontmatter 指明默认主选为 search-core"
+    },
+    "R6_index_shim_merge": {
+      "action": "source-index 并入 skill-search 唯一检索/索引入口",
+      "absorbed": ["catalog 结构导览（assets/sources.toml/locks/updates）", "experts/<name>.toml 组合指引", "旧镜像不作前置声明", "候选输出契约"],
+      "dissolved": ["source-index"],
+      "downstream_repointed": ["experts/core.toml（撤预选）", "AGENTS.md 路由表合并行", "security-workflow", "offensive-methodology", "firmware-analysis", "README.md", "asset-manager/USABILITY.md（preflight 示例）"]
+    }
+  },
+  "before": {"total": 119, "skills": 111, "content_ready": 105, "conditional": 8, "blocked": 6, "expert_preflight_document_engineering": "BLOCKED"},
+  "after": {"total": 117, "skills": 109, "content_ready": 103, "conditional": 8, "blocked": 6, "expert_preflight_document_engineering": "CONTENT_READY"},
+  "counts_unchanged_reason": "BLOCKED 6 项均为治理/法务性质（4 Office 许可 + tavily/zai-bridge 凭据适配），合并轮不越权解除；被吸收 2 项原为 CONTENT_READY 故 content_ready -2",
+  "guard_tests": "asset-manager/tests/consolidation-sweep.test.mjs 23 项（红灯先行 21 红 → 全绿）：R1 吸收内容断言/唯一入口声明、R2 替代链与迁组断言、R3 配方必选非 BLOCKED、R4 三层分工互指、R5 矛盾指引删除与主选声明、R6 撤登记+别名吸收+交叉引用重指、总账 117/103/8/6 + capability digest 重钉一致性 + provenance 一致性",
+  "historical_assertion_sync": "9 处旧守门断言按新状态同步（mcp-round/search-family-merge/usability 总数与 content_ready、deployment core 8→7、capabilities frontend-design 路径 /design/、discovery source-index 查询对与 core 预选、mapping ≥76→≥75、upstream-verification G0-5 48→46）——计数性断言随合并演进同步，先例 PR #35",
+  "regression": {"npm_test": "228/228（205 基线 + 23 守门）", "validate": "PASS 117", "audit_usability": "117 = 103/8/6", "skills_status": "110 total / 107 registered / 0 invalid / 0 unregistered"},
+  "repro": {
+    "gatekeeping": "node --test asset-manager/tests/consolidation-sweep.test.mjs",
+    "full": "npm test && npm run validate && node asset-manager/cli.mjs audit-usability --client dsh && node asset-manager/cli.mjs preflight --expert document-engineering --client dsh",
+    "render": "CAPABILITIES.md 经 renderCapabilityDirectory 重渲染（capabilities.test.mjs 同步断言保持绿）"
+  },
+  "honesty": "改动的 15 个技能正文均重钉 catalog version.sha256 + provenance 基线 + capabilities reviewed_skill_sha256；locks 历史基线保留不回改（先例 PR #35）；G0-5 逐文件验证记录为历史闭环不回改；probe-research-memory 测试依赖 memory-net build-entry 产物（新克隆按 README DSH构建前置重建后测试才绿，未构建时 build-entry BLOCKED 为诚实模型非回归）"
+}

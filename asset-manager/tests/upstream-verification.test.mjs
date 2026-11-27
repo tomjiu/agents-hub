@@ -22,7 +22,7 @@ test('G0-5: all previously unverified assets now carry verified upstream identit
   // 其 G0-5 验证的 legacy 原件完整保留于 catalog/audit/legacy/mcp/servers/，证据文件为历史闭环记录不回改。
   // 搜索家族合并轮 2026-11-27：5 项 tavily-hikari 薄包装并入 web-search-hikari（53-5）；
   // 其 G0-5 逐文件验证记录完整保留于证据文件（历史闭环记录不回改），合并吸收方 web-search-hikari 仍在册。
-  assert.equal(assets.length,48,'expected 60 G0-5 assets minus 4 retired and 3 relocated (2026-11-26) minus 5 dissolved thin wrappers (2026-11-27)');
+  assert.equal(assets.length,46,'expected 60 G0-5 assets minus 4 retired and 3 relocated (2026-11-26) minus 5 dissolved thin wrappers (2026-11-27) minus 2 absorbed in consolidation-sweep (2026-11-28: debugging-and-error-recovery, source-index)');
   const verifiedBase=assets.filter(a=>a.source.upstream_identity_status==='verified-upstream-base').map(a=>a.id).sort();
   assert.deepEqual(verifiedBase,['mcp.search-core','memory-net'],'only locally-developed assets may keep base-status');
   for(const a of assets){

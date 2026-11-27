@@ -56,7 +56,7 @@ test('search-merge: umbrella description states single-entry scope without sibli
 
 test('search-merge: total asset count 124 → 119 and catalog stays consistent', async () => {
   const catalog = await loadCatalog(root)
-  assert.equal(catalog.size, 119, '资产 124 - 退役 5 个薄包装')
+  assert.equal(catalog.size, 117, '资产 124 - 退役 5 个薄包装（本轮）- 2（consolidation-sweep 2026-11-28 续轮：调试双子 + 索引垫片）')
   // 保留对照层（裁定为分层设计非重复）：identity 变体 + 路由器 + 编排器不误伤
   for (const kept of ['tencent-docs', 'tencent-saas-docs', 'tencent-docs-routing', 'tdoc-orchestrator', 'excel-handler', 'excel-generation', 'search-core', 'exa-search', 'keenable-cli']) {
     assert.ok(catalog.has(kept), kept + ' 不得误伤（分层设计/身份变体/不同 provider）')
