@@ -497,7 +497,7 @@
      "limitations": [
       "词法候选不是事实/最新版本认证；工具与网络能力必须实际验证。"
      ],
-     "reviewed_skill_sha256": "32c1ba7745cd03f7b23dfdfbcd75d6902e8a69f2f16abf9f3febc76fb71a9a38"
+     "reviewed_skill_sha256": "be9db4a8b5c72147889993eb4e35d20270520d5a8c9c2cf55a5675d89a3d1f23"
     },
     {
      "id": "research-guide",
@@ -515,7 +515,7 @@
      "limitations": [
       "依赖 TAVILY_HIKARI 凭据；无 Key 前提下优先匿名可用引擎。"
      ],
-     "reviewed_skill_sha256": "7e8884eef5a2f5da11985712f19d38a7cef03309f20804877339aed8ebf7decf"
+     "reviewed_skill_sha256": "08bb515cb94cbd3b9553c93243a1d459229b87cb651920487b9a7836a185126e"
     },
     {
      "id": "exa-search",
@@ -524,7 +524,7 @@
      "limitations": [
       "依赖 EXA_API_KEY；无 Key 时不可用。"
      ],
-     "reviewed_skill_sha256": "2daea7114620757c786de936231d9279f478caa8e9b4ab2f9b81ea73e33d33f1"
+     "reviewed_skill_sha256": "83aec60bb396ed5b30b88f29857055fa63c3834b77f009b07f2f5d9b61d5a2aa"
     }
    ]
   },

@@ -1,6 +1,6 @@
 ---
 name: keenable-cli
-description: Install and use the Keenable CLI for fast web search and page fetching from the terminal. Use when you need to search the web, fetch a page as clean markdown, or configure Keenable as the search provider (MCP) for AI clients like Claude Code or Cursor.
+description: Install and use the Keenable CLI for keyless anonymous web search and page fetching from the terminal. Use as the repo fallback lane for search/fetch when the default primary search-core is not built and no key/token is available (repo default primary is search-core; keenable MCP is registered as an anonymous reviewed endpoint).
 ---
 
 # Keenable CLI
