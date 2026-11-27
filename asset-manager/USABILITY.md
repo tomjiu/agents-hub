@@ -13,7 +13,7 @@ node asset-manager/cli.mjs search-assets "记忆插件" --kind plugins --limit 3
 node asset-manager/cli.mjs search-assets "搜索插件" --kind mcp
 node asset-manager/cli.mjs search-assets "查找技能" --kind skills
 node asset-manager/cli.mjs preflight --expert research --client dsh
-node asset-manager/cli.mjs preflight skill-search,source-index,mcp.search-core,memory-net --client dsh
+node asset-manager/cli.mjs preflight skill-search,mcp.search-core,memory-net --client dsh
 node asset-manager/cli.mjs audit-usability --client dsh
 ~~~
 

@@ -254,7 +254,7 @@ scoped表示限定任务范围，partial表示部分覆盖，none表示缺口。
 任务用语：UI设计、UI 设计、界面设计、frontend design.
 - 前端视觉代码与厂商画布是不同产物/宿主；提供方是备选，不应全部混装。
 
-- [frontend-design](<assets/frontend-design.toml>)（primary）；[维护正文](<../skills/individual/document/frontend-design/SKILL.md>)。来源类型：local；许可声明：Apache-2.0.
+- [frontend-design](<assets/frontend-design.toml>)（primary）；[维护正文](<../skills/individual/design/frontend-design/SKILL.md>)。来源类型：local；许可声明：Apache-2.0.
   - 适用理由：独立技能生成视觉风格明确的前端代码。
   - 限制：不是Ardot画布工作流；无专业设计效果认证。
 
@@ -363,7 +363,7 @@ scoped表示限定任务范围，partial表示部分覆盖，none表示缺口。
 任务用语：自动化测试、Web应用测试、webapp testing、web application testing.
 - 测试本地应用，不等同一般网页操作；具体用例和应用身份仍需检查。
 
-- [webapp-testing](<assets/webapp-testing.toml>)（primary）；[维护正文](<../skills/individual/document/webapp-testing/SKILL.md>)。来源类型：local；许可声明：Apache-2.0.
+- [webapp-testing](<assets/webapp-testing.toml>)（primary）；[维护正文](<../skills/individual/engineering/webapp-testing/SKILL.md>)。来源类型：local；许可声明：Apache-2.0.
   - 适用理由：Python Playwright测试本地应用，含受控server生命周期。
   - 限制：需要Python/Playwright/浏览器；TCP就绪不等于应用健康，不接管已运行服务。
 
@@ -416,11 +416,7 @@ scoped表示限定任务范围，partial表示部分覆盖，none表示缺口。
 - 按现象-假设-验证循环收敛；不保证一次定位到根因。
 
 - [systematic-debugging](<assets/systematic-debugging.toml>)（primary）；[维护正文](<../skills/individual/engineering/systematic-debugging/SKILL.md>)。来源类型：local；许可声明：review-required.
-  - 适用理由：系统化调试方法论（假设驱动收敛）。
-  - 限制：按对应 SKILL.md 声明的适用范围与前置条件执行。
-
-- [debugging-and-error-recovery](<assets/debugging-and-error-recovery.toml>)（alternative）；[维护正文](<../skills/individual/engineering/debugging-and-error-recovery/SKILL.md>)。来源类型：local；许可声明：review-required.
-  - 适用理由：错误恢复与故障排查流程。
+  - 适用理由：唯一系统化调试入口（根因先行/分诊/bisect/防复发守卫；吸收原 debugging-and-error-recovery）。
   - 限制：按对应 SKILL.md 声明的适用范围与前置条件执行。
 
 ### 桌面/电脑操控（device-automation）
@@ -539,6 +535,6 @@ scoped表示限定任务范围，partial表示部分覆盖，none表示缺口。
 
 ## 覆盖边界
 
-当前 28 条任务路线，映射 76 个不同Skill资产；43 项登记资产尚未进入此精选目录（含MCP/插件/规范）。不新增重复Skill，不改变资产ID、原始目录、Experts、许可或运行配置。
+当前 28 条任务路线，映射 75 个不同Skill资产；42 项登记资产尚未进入此精选目录（含MCP/插件/规范）。不新增重复Skill，不改变资产ID、原始目录、Experts、许可或运行配置。
 
 原Skill正文或有效版本变化需要重新审阅任务映射，不能盲目重算哈希。正文之外的脚本/参考材料仍需原资产完整性与使用前预检；本目录不是内容快照锁或自动部署许可。

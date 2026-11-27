@@ -1,6 +1,6 @@
 id = "webapp-testing"
 kind = "skills"
-path = "skills/individual/document/webapp-testing"
+path = "skills/individual/engineering/webapp-testing"
 
 [import]
 baseline_commit = "4f1911081477b49a6610e52537bea1057f216530"
@@ -14,7 +14,7 @@ kind = "local"
 url = "https://github.com/tomjiu/agents-hub"
 commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
 license = "Apache-2.0"
-license_evidence = "skills/individual/document/webapp-testing/LICENSE.txt"
+license_evidence = "skills/individual/engineering/webapp-testing/LICENSE.txt"
 license_status = "declared-file-not-legal-approval"
 provenance = "catalog/audit/migration-2026-11.json"
 upstream_commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
@@ -23,7 +23,7 @@ upstream_evidence = "catalog/audit/skills-g0-5-upstream-verification.json"
 [version]
 upstream = "unknown"
 commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-local = "imported-2026-11-18"
-sha256 = "c1a752df5ca2de0508aef56a997121fa0a835ab2dc4c576c0997627980e3e8cf"
+local = "consolidation-sweep-2026-11-28"
+sha256 = "86f3736e1bbd8f33a3b68a5b093377aa9b0050ebf630fd7cc46f48c6b42ffb04"
 local_modified = "unknown"
 enabled = false

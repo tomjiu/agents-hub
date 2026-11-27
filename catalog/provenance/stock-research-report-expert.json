@@ -1,18 +1,16 @@
 {
- "sha256": "bd900e1ae3d57ea28456d45908ab46d9abae72714dbee2afe33bbbec31136128",
- "files": [
-  {
-   "path": "SKILL.md",
-   "bytes": 9508,
-   "sha256": "c520d567347ac979deceea1f3e43baec67655e3959e477efb1ce2d1d58a47832"
-  },
-  {
-   "path": "references/structure_contract.md",
-   "bytes": 7267,
-   "sha256": "fece3e0413ead00e6c32bc190f5f562fb8e3ad52ab5823b61d4c436f72a81eed"
-  }
- ],
- "former_id": "workbuddy.tencent-docx.experts.stock-research-report-expert",
- "integrated": "2026-11-25",
- "note": "integration round: vendor lane retired, content preserved (name slug + host-adaptation rewrites), baseline = integrated tree; original import provenance archived in catalog/audit/integration-2026-11-25/ | family-merge 2026-11-26: cross-skill references re-anchored to unified repo-root layout; tdoc-orchestrator absorbed tencent-docx entry + brief-compose branch (aliases registered)."
+  "sha256": "ef912e908604814ea4c8f84bfd4684149cad0051bde5aebc25eedda401084f45",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 9703,
+      "sha256": "9098f66290570e3259ba43aabf0e0e6f57babeb8a63d8c6a8128fdeed5dbc179"
+    },
+    {
+      "path": "references/structure_contract.md",
+      "bytes": 7267,
+      "sha256": "fece3e0413ead00e6c32bc190f5f562fb8e3ad52ab5823b61d4c436f72a81eed"
+    }
+  ],
+  "bytes": 16970
 }

@@ -497,7 +497,7 @@
      "limitations": [
       "词法候选不是事实/最新版本认证；工具与网络能力必须实际验证。"
      ],
-     "reviewed_skill_sha256": "32c1ba7745cd03f7b23dfdfbcd75d6902e8a69f2f16abf9f3febc76fb71a9a38"
+     "reviewed_skill_sha256": "be9db4a8b5c72147889993eb4e35d20270520d5a8c9c2cf55a5675d89a3d1f23"
     },
     {
      "id": "research-guide",
@@ -506,7 +506,7 @@
      "limitations": [
       "方法论引导技能；具体检索引擎按场景与凭据选择。"
      ],
-     "reviewed_skill_sha256": "5272f7823edf69ad55c91a350baaf37e18a78527255dc21554f3167fbc093fae"
+     "reviewed_skill_sha256": "36e42bf2561c01bd1eb6b5ee9c8c80bb9933a8da6d0b5f7cdb4478ff3dcc6e71"
     },
     {
      "id": "web-search-hikari",
@@ -515,7 +515,7 @@
      "limitations": [
       "依赖 TAVILY_HIKARI 凭据；无 Key 前提下优先匿名可用引擎。"
      ],
-     "reviewed_skill_sha256": "7e8884eef5a2f5da11985712f19d38a7cef03309f20804877339aed8ebf7decf"
+     "reviewed_skill_sha256": "08bb515cb94cbd3b9553c93243a1d459229b87cb651920487b9a7836a185126e"
     },
     {
      "id": "exa-search",
@@ -524,7 +524,7 @@
      "limitations": [
       "依赖 EXA_API_KEY；无 Key 时不可用。"
      ],
-     "reviewed_skill_sha256": "2daea7114620757c786de936231d9279f478caa8e9b4ab2f9b81ea73e33d33f1"
+     "reviewed_skill_sha256": "83aec60bb396ed5b30b88f29857055fa63c3834b77f009b07f2f5d9b61d5a2aa"
     }
    ]
   },
@@ -715,7 +715,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "9741ca9c9fe67a066313be641c27c068d9e16e937247d80483b9f5d2eac27b2e"
+     "reviewed_skill_sha256": "eb4eaddb341c244aac6247fd6cfd3ad2a554ad10b000bb3dcf432aff23bef750"
     },
     {
      "id": "html-report",
@@ -837,7 +837,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "c520d567347ac979deceea1f3e43baec67655e3959e477efb1ce2d1d58a47832"
+     "reviewed_skill_sha256": "9098f66290570e3259ba43aabf0e0e6f57babeb8a63d8c6a8128fdeed5dbc179"
     },
     {
      "id": "business-copy-expert",
@@ -900,7 +900,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "9fda02c3c2a21b1fe715561dbd5f8a83b85dbff581ad7c3d83c94d011598c872"
+     "reviewed_skill_sha256": "92a85de8eec13ecb9cbae135a4a413fbf473c36284871b2fe69f7c45f9e9c841"
     }
    ]
   },
@@ -1135,20 +1135,11 @@
     {
      "id": "systematic-debugging",
      "fit": "primary",
-     "reason": "系统化调试方法论（假设驱动收敛）。",
+     "reason": "唯一系统化调试入口（根因先行/分诊/bisect/防复发守卫；吸收原 debugging-and-error-recovery）。",
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "530855dfa2b10d5b9f92ac170fe41c5f8fbc4918957a564855b50a896ca625a2"
-    },
-    {
-     "id": "debugging-and-error-recovery",
-     "fit": "alternative",
-     "reason": "错误恢复与故障排查流程。",
-     "limitations": [
-      "按对应 SKILL.md 声明的适用范围与前置条件执行。"
-     ],
-     "reviewed_skill_sha256": "a1887eb6a6b2cdb8fd003df3c55ccabeada23cd37bf2eeeff9874a7e2e0eb0de"
+     "reviewed_skill_sha256": "cfdd1d90a653e9d215a0e81b85ba394a22b51cd6f0211f51488e06d0f90bb8a3"
     }
    ]
   },
@@ -1285,7 +1276,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "d81d85cc16fb3a3f1c7d37476b3b80748293ed8a5b032cb3c8c6c64af29683c8"
+     "reviewed_skill_sha256": "c8402cf4815afed749b578442e60b63800daabf645f6fa05ab85bb3b02552f60"
     },
     {
      "id": "security-ownership-map",
@@ -1303,7 +1294,7 @@
      "limitations": [
       "仅在已确认授权范围内使用。"
      ],
-     "reviewed_skill_sha256": "8e9f70587bde79ac8781e05390822fc7f1c5b4c8e89c70864704f778aa825f10"
+     "reviewed_skill_sha256": "c3bb014b1cb51b6756f27d45c8027f0e3ece2d88bf0122a5888e497e87a13107"
     },
     {
      "id": "authorized-analysis-scope",
@@ -1355,7 +1346,7 @@
      "limitations": [
       "按对应 SKILL.md 声明的适用范围与前置条件执行。"
      ],
-     "reviewed_skill_sha256": "3ffbf566fd7f6df225d14ae2b7483dee201855501a9171958d17c9b8d3923a67"
+     "reviewed_skill_sha256": "56042cf7d0064da261721f6b20d13115e9a94828979d52e226bf87ff41233816"
     },
     {
      "id": "dfir-workflow",

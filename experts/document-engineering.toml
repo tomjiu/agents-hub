@@ -1,7 +1,7 @@
 name = "document-engineering"
 extends = [ "core" ]
-skills = [ "docx", "pdf", "xlsx", "pptx" ]
+skills = [ "tdoc-orchestrator", "tencent-docs-routing", "excel-generation", "tencent-pptx" ]
 mcp = []
 plugins = []
-optional_skills = [ "doc-writing-guide", "doc-typeset", "html-to-docx", "format-extract", "html-review", "doc-design-token", "generate-fillable-contract-html", "tdoc-orchestrator", "general-writer", "excel-generation", "excel-handler" ]
-notes = "Office 四件套本地许可受限（restricted-declared，部署仍阻断）；整合轮 2026-11-25 后厂商重复副本已归档去重，文档排版/写作/Excel 链技能作为可选候选加入，需逐项审查后选用。"
+optional_skills = [ "docx", "pdf", "xlsx", "pptx", "doc-writing-guide", "doc-typeset", "html-to-docx", "format-extract", "html-review", "doc-design-token", "generate-fillable-contract-html", "general-writer", "excel-handler", "tencent-local-office-edit", "tencent-docs", "tencent-saas-docs" ]
+notes = "必选为可用链（consolidation-sweep 2026-11-28）：Word 创作编排 tdoc-orchestrator + 本地 Office 编辑路由 tencent-docs-routing + Excel 从零生成 excel-generation + PPT 生成 tencent-pptx，均为非 BLOCKED 状态。Anthropic Office 四件套（docx/pdf/xlsx/pptx）许可受限（restricted-declared，部署 BLOCKED）移入 optional，仅显式许可复核后选用；整合轮 2026-11-25 后厂商重复副本已归档去重；排版/转换/写作/编辑链技能同在 optional 待逐项审查选用。"

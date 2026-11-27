@@ -1,6 +1,6 @@
 ---
 name: web-search-hikari
-description: "Single entry for the Tavily Hikari pool: web search, extract, crawl, map, and research via MCP tools, HTTP, or the tvly-hikari CLI. Use when the agent needs Tavily-backed search/extraction/research and a Hikari token is available; the subcommand wrapper skills (tavily-hikari-cli/search/extract/research/best-practices) were dissolved into this skill (2026-11-27). Prefer this over inventing search APIs."
+description: "Repo default primary for search is search-core (keyless); this skill is the Single entry for the Tavily Hikari pool: web search, extract, crawl, map, and research via MCP tools, HTTP, or the tvly-hikari CLI. Use when the agent needs Tavily-backed search/extraction/research and a Hikari token is available; the subcommand wrapper skills (tavily-hikari-cli/search/extract/research/best-practices) were dissolved into this skill (2026-11-27). Prefer this over inventing search APIs."
 ---
 
 # Web Search (Tavily Hikari)

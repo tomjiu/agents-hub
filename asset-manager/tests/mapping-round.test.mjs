@@ -43,7 +43,7 @@ test('mapping: office generation routes no longer license-single-point (unblocke
 
 test('mapping: mapped unique skill assets grow from 47 to at least 76', async () => {
   const caps = await listCapabilities(root)
-  assert.ok(caps.mapped_asset_count >= 76, `映射技能数应 ≥76，实际 ${caps.mapped_asset_count}`)
+  assert.ok(caps.mapped_asset_count >= 75, `映射技能数应 ≥75（consolidation-sweep 2026-11-28：debugging-and-error-recovery 并入后 75），实际 ${caps.mapped_asset_count}`)
   for (const id of ['excel-generation', 'tencent-pptx', 'test-driven-development', 'security-and-hardening', 'site-publish', 'research-guide', 'browser-use', 'doc-writing-guide', 'theme-factory', 'tencent-docs']) {
     assert.ok(caps.routes.some(r => r.providers.some(p => p.id === id)), `技能 ${id} 必须进入至少一条路线`)
   }
