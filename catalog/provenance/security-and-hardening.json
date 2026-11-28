@@ -1,11 +1,16 @@
 {
-  "sha256": "2ba512487db7ab87709d5157c515c97fe59da4104d0508bda1de054f3fa1d63e",
+  "sha256": "3add7c02d331d2caac06ddac5da06e1b3b454e811f93f8588674b129e8e7daf4",
   "files": [
     {
       "path": "SKILL.md",
       "bytes": 20978,
       "sha256": "e3932b0ce169f4051055652e9616095f00f305ef5117b8e9e063989f70c67335"
+    },
+    {
+      "path": "references/security-checklist.md",
+      "bytes": 2213,
+      "sha256": "cf34a5a7f7f1edc5db0be214f761a4b01772fed26bba50e2723be8bdc07b624a"
     }
   ],
-  "bytes": 20978
+  "bytes": 23191
 }

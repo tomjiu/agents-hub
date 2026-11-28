@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "at": "2026-11-28",
+  "task": "issue #4 第七轮深查：基线重钉清扫轮（R9 = F14 余项）",
+  "trigger": "F14 基线漂移发现（R7 留档）后续：validate 漂移警告 15 项 = 12 技能早期漂移 + 3 构建产物环境噪声；用户指示继续（批准 R9）",
+  "scope": {
+    "repinned_12": ["asset-management", "dfir-workflow", "executing-plans", "go-performance", "repository-skills", "requesting-code-review", "rust-performance", "security-and-hardening", "security-ownership-map", "skill-creator", "using-superpowers", "writing-plans"],
+    "drift_origin": "SKILL.md 内容自早期目录建立提交（2f8519e/9ef53f7/b0e549a 等）后演进，catalog version.sha256 与 provenance 从未随之重钉（历史各轮重钉均只覆盖当轮改动资产；早期演进无守门）",
+    "multi_file_note": "重钉 provenance 全量走当前目录实况：requesting-code-review(2)/security-and-hardening(2)/security-ownership-map(8)/skill-creator(18)/using-superpowers(5)/writing-plans(2) 文件（旧 provenance 是否全量含这些文件以各轮 git 历史为准，重钉后即长期守门）",
+    "build_noise_3": {
+      "ids": ["mcp.firefox-devtools", "mcp.search-core", "memory-net"],
+      "nature": "基线钉在干净检出态（无 node_modules）；本地构建后树哈希偏离 → validate 警告为环境噪声非真实漂移",
+      "decision": "不越权重钉（重钉会把 node_modules 烘焙进基线，破坏干净检出核对）；先例 catalog/audit/fresh-checkout-verification.json",
+      "guard_encoding": "守门测试编码该边界：技能层漂移必须为 0，漂移只允许是这 3 项已留档噪声"
+    }
+  },
+  "before": {
+    "validate_drift_warnings": 15,
+    "guard_tests": "asset-manager/tests/baseline-resweep.test.mjs 2 红 1 绿（红灯先行：树哈希与漂移收敛两项红；digest 项即绿——审阅层本就一致，佐证漂移仅在 catalog version 层）"
+  },
+  "after": {
+    "validate_drift_warnings": 3,
+    "guard_tests": "3/3 绿（长期守门：12 项树哈希一致性 + 路线 digest 一致性 + 漂移白名单收敛）"
+  },
+  "capabilities_layer": "reviewed_skill_sha256 与正文全量一致（R7 深查已证 0 漂移；本轮守门复证 12 项中 6 项在路线者全部一致）——无需重钉 capabilities.json；CAPABILITIES.md 重渲染无 diff",
+  "regression": {
+    "npm_test": "249/249（246 基线 + 3 守门）",
+    "validate": "PASS 117（漂移警告 15→3，技能层清零）",
+    "audit_usability": "117 = 103/8/6 不变（无溶解无启用）",
+    "skills_status": "110 total / 107 registered / 0 invalid / 0 unregistered"
+  },
+  "repro": {
+    "gatekeeping": "node --test asset-manager/tests/baseline-resweep.test.mjs",
+    "full": "npm test && npm run validate && node asset-manager/cli.mjs audit-usability --client dsh"
+  },
+  "honesty": "重钉 = 把 catalog 基线对齐到当前正文实况（正文演进早已发生且经各轮审阅，基线滞后是记录债非内容债）；不改动任何技能正文；locks 历史基线不回改；3 项构建产物噪声如实保留不伪装清零",
+  "cumulative": "F14 处置闭环：R7 顺修 2 项（reverse-engineering-workflow/godot-dev）+ R8 顺修 1 项（performance-optimization）+ R9 清扫 12 项 = 15 项技能层全部重钉，F14 关闭；validate 技能层漂移警告从 18→0（仅余 3 项环境噪声）"
+}

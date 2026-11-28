@@ -10,8 +10,8 @@ license = "review-required"
 [version]
 upstream = "self-maintained"
 commit = ""
-local = "2.0.0"
-sha256 = "7b79b0f7219cb3938db6d5b6bd892ac288e6273bba2fd563d86889fadd4a650f"
+local = "baseline-resweep-2026-11-28"
+sha256 = "4898dd826129587e26e9bef25f1d1c189e26d11e8cfc9d8f71af9a06dcfb1413"
 local_modified = false
 enabled = false
 

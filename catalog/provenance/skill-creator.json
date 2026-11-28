@@ -1,5 +1,5 @@
 {
-  "sha256": "44351cb9b5d44254f1ca4cff196c09988b29f55626db677a6607eb2049ec5ea4",
+  "sha256": "33de8ee928cf505200adef6f463ce1ffcc36047c453453e805d5f672203b1a21",
   "files": [
     {
       "path": "LICENSE.txt",
@@ -8,8 +8,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 33653,
-      "sha256": "e030e7685e26283b4a76f5202aa3ae8516fb41dde799be5ae8ea6393ec009fe9"
+      "bytes": 34589,
+      "sha256": "a0aa22c36e424bc0ad197988fe19f650d56269565bc46b8c0df592b938b40e26"
     },
     {
       "path": "agents/analyzer.md",
@@ -68,13 +68,13 @@
     },
     {
       "path": "scripts/package_skill.py",
-      "bytes": 4370,
-      "sha256": "2cd9a9891844516fd30466eae30e4a9b9a199802522de3fb12f59a063fba58ab"
+      "bytes": 7927,
+      "sha256": "e66f3a750eeb9dd71877b865b5f0026d56326cad9ca7dc8a94407ba4a2c5e408"
     },
     {
       "path": "scripts/quick_validate.py",
-      "bytes": 4074,
-      "sha256": "99f76b23da5882ccc9301890e4c31837e4a9262bd1a9a75dc729df0b12459d52"
+      "bytes": 5147,
+      "sha256": "b91871aa66554412e9aba132eed9b687fca7f96ef2a140e5328b22ffb00e4d44"
     },
     {
       "path": "scripts/run_eval.py",
@@ -92,5 +92,5 @@
       "sha256": "b396f920bfbb422822427d800656ab125876e1e42ae242ed3c9380338f9d0833"
     }
   ],
-  "bytes": 230646
+  "bytes": 236212
 }

@@ -21,7 +21,7 @@ upstream_evidence = "catalog/audit/skills-g0-5-upstream-verification.json"
 [version]
 upstream = "unknown"
 commit = "88faeb3935a3d185847cfef0f69d04cf37f7c6ef"
-local = "imported-2026-11-18"
-sha256 = "7521169d61e315f9cf0f1952e61a0ffd345bee1b4729c68d97029b111707f442"
+local = "baseline-resweep-2026-11-28"
+sha256 = "b188533a2a9fa443608cbe54e49eac507c58eae56ec4dc128dc6f7f44423cd57"
 local_modified = "unknown"
 enabled = false

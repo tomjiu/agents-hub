@@ -1,10 +1,10 @@
 {
-  "sha256": "7521169d61e315f9cf0f1952e61a0ffd345bee1b4729c68d97029b111707f442",
+  "sha256": "b188533a2a9fa443608cbe54e49eac507c58eae56ec4dc128dc6f7f44423cd57",
   "files": [
     {
       "path": "SKILL.md",
-      "bytes": 5541,
-      "sha256": "f85a019a5fce0adb17eb66496f301b3909f6ef93fddbe51b6b316eecee23b735"
+      "bytes": 5976,
+      "sha256": "fd7bce10ef2fe6b11c605286a779b6b5061f4cb0b2a38c7475d03d1acc5fb5bd"
     },
     {
       "path": "agents/openai.yaml",
@@ -27,5 +27,5 @@
       "sha256": "4655cf1ec46ac965366b5648ac46d181ffafeebb1adcf08516c063ba6efc3e3c"
     }
   ],
-  "bytes": 13528
+  "bytes": 13963
 }
