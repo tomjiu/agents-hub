@@ -1,10 +1,10 @@
 {
-  "sha256": "89424832c7cb031b7dc169c8bf1bfffa449fd08af4efaaf16aba5a087e9f4f79",
+  "sha256": "1881014132a8cff5013bb5a80a0564e78046c65734f990f3e4226a222565df7e",
   "files": [
     {
       "path": "SKILL.md",
-      "bytes": 3040,
-      "sha256": "fb1c965693e9b71799462b4bf445f65c82806c32aff1cd041acacb552a7da9ca"
+      "bytes": 3618,
+      "sha256": "52e9621c4d8a1c12c7ab779117eab8bfeaed3bbdfe3dfccf8e7c66dfb0eed888"
     },
     {
       "path": "code-reviewer.md",
@@ -12,5 +12,5 @@
       "sha256": "7736646295a45cb0ea1b607842c1ebebf28ee36ae6facc5e1c373adf745e40af"
     }
   ],
-  "bytes": 6571
+  "bytes": 7149
 }

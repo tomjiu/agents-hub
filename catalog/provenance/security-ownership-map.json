@@ -1,5 +1,5 @@
 {
-  "sha256": "d7d746d49adb3fd54b1e7ddf4e783cf332bd6fe5f34411d97d046158b2ebd8f4",
+  "sha256": "952371e8041f9a17f48859d660c68fbed06ef07caa5e02f9fa9bb1bd63bbe3cc",
   "files": [
     {
       "path": "LICENSE.txt",
@@ -8,8 +8,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 8942,
-      "sha256": "f855af8ef91e173adf931c82b0fe21931d5e32b661eeb3d95fed18df46c0ef6e"
+      "bytes": 9614,
+      "sha256": "7ba0f95722256d03eb0bfbde4520ffff12546dec12d166c50ed2ecf60a2ca199"
     },
     {
       "path": "agents/openai.yaml",
@@ -23,8 +23,8 @@
     },
     {
       "path": "scripts/build_ownership_map.py",
-      "bytes": 35286,
-      "sha256": "d34be76b879699131aad9a996bad4f6c791fa0b5659d473100a80f70f5eb627c"
+      "bytes": 35690,
+      "sha256": "cd69106ad25dd5d9436cea27ae19192b8bb526f89afbcb424f9807cc141a925f"
     },
     {
       "path": "scripts/community_maintainers.py",
@@ -42,5 +42,5 @@
       "sha256": "58182cdf3484b86543e545e84654352c729a99d77eb367aecb80edb9d7738bfe"
     }
   ],
-  "bytes": 101180
+  "bytes": 102256
 }
