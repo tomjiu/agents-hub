@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "at": "2026-11-28",
+  "task": "issue #4 追问核查：用户问'我们有个插件专门做搜索的？之前可能合并错了？office许可是什么？'——针对性实证核查",
+  "question_1_search_plugin": {
+    "identified_as": "mcp.search-core（discovery aliases 字面含'搜索插件'；kind=mcp；TS+Go 双实现；registry_id=search-core，status=build-required——构建后即可用）",
+    "merge_error_verdict": "无合并错误。搜索插件从未被合并/溶解，登记/注册表/技能三层完好",
+    "what_was_actually_merged": [
+      "PR #35 溶解的是 5 个 tavily-hikari CLI 薄包装技能（kind=skills，非插件），并入 web-search-hikari——不同 provider 池（Tavily），与 search-core 无关",
+      "R5 只重排 provider description 分工：search-core 声明为全仓默认主选（免 key），keenable 收窄备用、exa 删矛盾指引、hikari 指明默认主选——提升而非吸收",
+      "PR #35 留档 honesty 原文：'合并消除的是同一 CLI 的子命令碎片，不是消除 provider 级多源（search-core/keenable/exa/web-search-hikari 仍为不同 provider 并存）'"
+    ],
+    "live_verification": {
+      "build": "mcp/servers/search-core/typescript npm ci --ignore-scripts + npm run build 成功（dist/mcp.js + cli.js）",
+      "audit_usability": "构建后 mcp.search-core=CONDITIONAL（无 blockers）、search-core 技能=CONTENT_READY",
+      "smoke_test": "真实 CLI 搜索执行成功：多引擎并行（bingrss+keenable+wikipedia+wiby 出结果），免 key keenable 车道返回 7+ 条真实引用；降级如实报告（google blocked / duckduckgo timeout 等 + DEGRADED 标注 + 'candidate refs still require source verification'），符合该插件诚实输出纪律",
+      "guard_coverage": "R5 守门断言默认主选声明；mcp-round 守门断言注册表 6 服务含 search-core、总账 103/8/6——插件地位已被测试锁定"
+    },
+    "residue_scan": "tavily 溶解名全库扫描：仅 2 处命中且均为合法吸收声明（web-search-hikari toml aliases+description、SKILL.md merge note），无误导性残留"
+  },
+  "question_2_office_license": {
+    "what_it_is": "docx/pdf/pptx/xlsx 四技能为 Anthropic 官方 Office 技能（© 2025 Anthropic, PBC），LICENSE.txt 声明 proprietary-restricted-declared",
+    "restrictions_from_license": [
+      "使用受与 Anthropic 的协议约束（Consumer/Commercial Terms of Service）",
+      "不得从服务中提取/在服务外保留副本",
+      "不得复制（临时副本除外）、不得创作衍生作品",
+      "不得分发/再许可/转让给第三方",
+      "不得反向工程"
+    ],
+    "why_blocked": "本仓作为资产管理中枢分发/启用这些资产，落入上述限制范围——属法务裁定项，非技术缺陷。asset-manager 如实标 BLOCKED(license) 并拒绝自动启用（'Resolve listed blockers without overwriting original asset'）",
+    "usable_alternatives": "R3 已把 document-engineering 配方切到可用链：tdoc-orchestrator / tencent-docs-routing / excel-generation / tencent-pptx（必选）+ doc-typeset / tencent-local-office-edit（可选），preflight CONTENT_READY 不再恒红"
+  },
+  "regression": {
+    "npm_test": "249/249",
+    "validate": "PASS 117（漂移仅余 3 项构建产物环境噪声）",
+    "audit_usability": "117 = 103/8/6",
+    "environment_note": "本轮在全新克隆上重建（根 npm ci + memory-net 两级构建 + search-core TS 构建）后复跑全绿"
+  },
+  "honesty": "冒烟测试为真实执行（非纸面推断）；降级模式为沙箱网络实况（部分引擎 blocked/timeout），不代表插件缺陷——keenable 免 key 车道正常出结果即为功能证据；本核查未改动任何资产（除本留档文件）",
+  "conclusion": "搜索插件完好且功能实证通过；Office 许可为 Anthropic 专有许可法务门（有可用替代链）；无需修复项"
+}
