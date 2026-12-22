@@ -120,7 +120,7 @@ func (c *Client) headers(chatID string) map[string]string {
 		"x-kl-kfa-ajax-request": "Ajax_Request",
 		"x-region":              c.cfg.Region,
 		"origin":                c.baseURL(),
-		"x-fe-version":          "prod-fe-1.2.8",
+		"x-fe-version":          "prod-fe-1.2.110",
 		"user-agent":            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:160.0) Gecko/20100101 Firefox/160.0",
 		"accept-language":       "zh-CN,zh;q=0.9,en;q=0.8",
 	}
